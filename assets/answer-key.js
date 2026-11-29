@@ -57,6 +57,7 @@
       if(code === null) return;
       BM_CODE_OK(code).then(function(__ok){ if(__ok){
         try{ sessionStorage.setItem("teacherAreaUnlocked", "1"); }catch(e){}
+        keyCode = code;
         fill();
       } else {
         alert("קוד שגוי. נסו שוב.");
@@ -86,12 +87,39 @@
     f.parentNode.insertBefore(s, f.nextSibling);
   }
 
+  /* דף מבחן: התשובות לדוגמה לא כתובות בדף אלא בקובץ מוצפן (assets/exam-keys.js, tools/exam-keys.js).
+     נפתחות רק עם קוד המחוונים. הקוד לא נשמר. */
+  var keyCode = null, modelsLocked = false;
+  var mySrc = document.currentScript && document.currentScript.src;
+  function ensureModels(){
+    if(!document.querySelector('meta[name="bm-exam-key"]')) return Promise.resolve();
+    return new Promise(function(res){
+      var s = document.createElement("script");
+      s.src = (mySrc || "assets/answer-key.js").replace(/answer-key\.js.*$/, "exam-keys.js?v=1");
+      s.onload = res; s.onerror = res;
+      if(window.BM_EXAM_KEY_LOAD) res(); else document.head.appendChild(s);
+    }).then(function(){
+      if(!window.BM_EXAM_KEY_LOAD){ modelsLocked = true; return; }
+      if(!window.BM_EXAM_KEY_NEEDED()) return;
+      var c = keyCode || prompt("כדי לראות את התשובות לדוגמה של המבחן, הקלידו את קוד המחוונים:");
+      if(c === null || !String(c).trim()){ modelsLocked = true; return; }
+      return BM_EXAM_KEY_LOAD(c).then(function(ok){
+        if(!ok){ modelsLocked = true; alert("הקוד שגוי. התשובות לדוגמה לא נפתחו."); }
+      });
+    });
+  }
+
   var done = false;
   function fill(){
     if(done) return;
     done = true;
+    banner.textContent = "🗝️ פותח את התשובות לדוגמה…";
+    ensureModels().then(fillNow, fillNow);
+  }
+  function fillNow(){
     root.classList.add("ak-on");
     banner.innerHTML = '<span>🗝️ <b>מחוון למורה</b> - אותו דף כמו אצל התלמידים, עם כל התשובות. השדות נעולים, ושום דבר לא נשמר.</span>' +
+      (modelsLocked ? '<span>🔒 התשובות לדוגמה לשאלות הפתוחות נעולות. כדי לראות אותן – רעננו את הדף והקלידו את קוד המחוונים.</span>' : '') +
       '<a href="' + esc(plain) + '">לדף של התלמידים ›</a>';
     var CA = null;
     try{ CA = (typeof CORRECT_ANSWERS !== "undefined") ? CORRECT_ANSWERS : null; }catch(e){ CA = null; }
