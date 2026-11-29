@@ -182,6 +182,8 @@ function doPost(e) {
       case 'returnOrdinaryWork': return json_(setGrade_(data.fileId, data.grade, data.comment, true, true));
       case 'answers':         return json_(answersGet_(data.fileId));
       case 'setAuto':         return json_(setAuto_(data.fileId, data.correct, data.total));
+      case 'examKeySave':     return json_(examKeySave_(data.page, data.key));
+      case 'examKeysInfo':    return json_(examKeysInfo_(data.pages));
       case 'acceptSuggested': return json_(acceptSuggested_(data.ids));
       case 'feedbackGet':     return json_(feedbackTeacher_(data.fileId));
       case 'feedbackEdit':    return json_(feedbackEdit_(data.fileId, data.summary, data.items));
@@ -251,7 +253,8 @@ function saveSubmission_(d) {
   } finally {
     lock.releaseLock();
   }
-  var auto = autoScore_(d.autoScore);
+  // מבחן שמפתח הבדיקה שלו שמור בשרת - השרת בודק (בדף עצמו אין תשובות)
+  var auto = autoScore_(serverScore_(d.answers) || d.autoScore);
   if (auto) PropertiesService.getScriptProperties().setProperty('auto_' + file.getId(), JSON.stringify(auto));
   var redo = redoLink_(d.redoOf, file.getId());
   // התשובות עצמן (לא רק ה-PDF) - כדי שאפשר יהיה לבדוק שוב אחרי תיקון בבדיקה. לא נשמר לכיתות אחרות.
@@ -673,6 +676,116 @@ function markChecked_(fileId, checked) {
   var props = PropertiesService.getScriptProperties();
   if (checked) props.setProperty('chk_' + fileId, '1'); else props.deleteProperty('chk_' + fileId);
   return { ok: true };
+}
+
+// ---------- מפתחות בדיקה למבחנים - נשמרים רק בשרת ----------
+// במבחנים עם תשובות סגורות (פעלים, גזרות, משקלים, בגרות בעברית) התשובות לא כתובות בדף.
+// המורה מעלה אותן פעם אחת (teacher-exam-keys.html, אחרי קוד המחוונים) - והשרת בודק כל הגשה.
+// הקובץ examkey_<דף>.json נשמר בתיקיית התשובות. מבנה (tools/closed-keys.js):
+//   f:  { id: { a:[חלופות], s:1 בחירה מרשימה, r:1 שורש, w:1 מילה עם אות שימוש } }   (כמו assets/gzara-bagrut.js)
+//   ca: { id: תשובה }, al: { תשובה: [כינויים] }                                       (כמו checkAnswer בדף)
+//   mc: { מספר קבוצה: [מספרי האפשרויות הנכונות] }                                       (כמו assets/autoscore.js)
+var EXAMKEY_MAX_BYTES = 300000;
+function examKeyName_(page) { return 'examkey_' + page.replace(/\.html$/, '') + '.json'; }
+function examKeyPageOk_(page) { return /^[\w.-]+\.html$/.test(String(page || '')) && String(page).length <= 80; }
+function examKeySave_(page, key) {
+  if (!examKeyPageOk_(page)) return { ok: false, error: 'שם דף לא תקין' };
+  if (!key || typeof key !== 'object') return { ok: false, error: 'מפתח לא תקין' };
+  var body = JSON.stringify({ v: 1, page: page, t: Date.now(), f: key.f || {}, ca: key.ca || {}, al: key.al || {}, mc: key.mc || {} });
+  if (body.length > EXAMKEY_MAX_BYTES) return { ok: false, error: 'המפתח גדול מדי' };
+  var folder = answersFolder_(), name = examKeyName_(page), it = folder.getFilesByName(name);
+  if (it.hasNext()) it.next().setContent(body); else folder.createFile(name, body, 'application/json');
+  try { CacheService.getScriptCache().remove(name); } catch (e) {}
+  var n = Object.keys(key.f || {}).length + Object.keys(key.ca || {}).length + Object.keys(key.mc || {}).length;
+  return { ok: true, page: page, count: n };
+}
+function examKeyGet_(page) {
+  if (!examKeyPageOk_(page)) return null;
+  var name = examKeyName_(page), cache = CacheService.getScriptCache(), hit = null;
+  try { hit = cache.get(name); } catch (e) {}
+  if (hit === '-') return null;
+  if (hit) { try { return JSON.parse(hit); } catch (e) {} }
+  var it = answersFolder_().getFilesByName(name), key = null, raw = '';
+  if (it.hasNext()) { raw = it.next().getBlob().getDataAsString(); try { key = JSON.parse(raw); } catch (e) { key = null; } }
+  try { cache.put(name, key && raw.length < 90000 ? raw : (key ? '' : '-'), 600); } catch (e) {}
+  return key;
+}
+function examKeysInfo_(pages) {
+  var out = {};
+  (pages || []).forEach(function (p) {
+    if (!examKeyPageOk_(p)) return;
+    var k = examKeyGet_(p);
+    out[p] = k ? { t: k.t || 0, n: Object.keys(k.f || {}).length + Object.keys(k.ca || {}).length + Object.keys(k.mc || {}).length } : null;
+  });
+  return { ok: true, keys: out };
+}
+// ---- הבדיקה עצמה: אותם כללים בדיוק כמו בדפדפן ----
+var EK_FINALS_ = { 'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ' };
+function ekLetters_(s) {
+  return String(s || '').replace(/[֑-ׇ]/g, '').replace(/[^א-ת]/g, '')
+    .replace(/[ךםןףץ]/g, function (c) { return EK_FINALS_[c]; });
+}
+function ekSlashVariants_(str) {
+  str = String(str || '').replace(/[֑-ׇ]/g, '');
+  var m = str.match(/()([א-ת])\s*[\/\\]\s*([א-ת])/);
+  if (!m || !/^(יו|וי|הי|יה)$/.test(m[2] + m[3])) return [str];
+  var i = m.index + m[1].length, rest = str.slice(m.index + m[0].length);
+  if (/ה/.test(m[2] + m[3]) && /[א-ת]/.test(rest)) return [str];
+  return ekSlashVariants_(str.slice(0, i) + m[2] + rest).concat(ekSlashVariants_(str.slice(0, i) + m[3] + rest));
+}
+function ekPairVariants_(s) {
+  var out = [s];
+  for (var i = 0; i < s.length - 1; i++) {
+    if (/^(יו|וי)$/.test(s[i] + s[i + 1]) || (i === s.length - 2 && /^(יה|הי)$/.test(s[i] + s[i + 1])))
+      out.push(s.slice(0, i) + s[i] + s.slice(i + 2), s.slice(0, i) + s[i + 1] + s.slice(i + 2));
+  }
+  return out;
+}
+function ekMatches_(k, got) {
+  return (k.a || []).some(function (a) {
+    var want = ekLetters_(a);
+    if (got === want) return true;
+    return !!k.w && /^[ושהכלבמ]{1,2}$/.test(got.slice(0, got.length - want.length)) && got.slice(-want.length) === want;
+  });
+}
+function ekFieldRight_(k, v) {
+  v = String(v == null ? '' : v);
+  if (!v) return false;
+  if (k.s) return (k.a || []).indexOf(v) !== -1;
+  return ekSlashVariants_(v).some(function (x) {
+    var L = ekLetters_(x);
+    return ekMatches_(k, L) || (!!k.r && ekPairVariants_(L).some(function (y) { return ekMatches_(k, y); }));
+  });
+}
+function ekNormFree_(s) { return String(s || '').replace(/[֑-ׇ]/g, '').replace(/["'׳״()\-.,\s]/g, '').trim(); }
+// לפי מפתח ותשובות: { correct, total } - בדיוק כמו BM_AUTOSCORE בדף
+function examKeyScore_(key, values) {
+  values = values || {};
+  var correct = 0, total = 0;
+  Object.keys(key.mc || {}).forEach(function (gi) {
+    total++;
+    var v = values['mc:' + gi];
+    if (v != null && v !== '' && (key.mc[gi] || []).indexOf(Number(v)) !== -1) correct++;
+  });
+  Object.keys(key.ca || {}).forEach(function (id) {
+    total++;
+    var raw = key.ca[id], got = ekNormFree_(values[id]);
+    if (!got) return;
+    var al = /-gzara$/.test(id) && key.al && key.al[raw] ? key.al[raw].map(ekNormFree_) : null;
+    if (al ? al.indexOf(got) !== -1 : ekNormFree_(raw) === got) correct++;
+  });
+  Object.keys(key.f || {}).forEach(function (id) {
+    total++;
+    if (ekFieldRight_(key.f[id], values[id])) correct++;
+  });
+  return total ? { correct: correct, total: total } : null;
+}
+function serverScore_(answers) {
+  try {
+    if (!answers || !answers.page || !answers.values) return null;
+    var key = examKeyGet_(String(answers.page));
+    return key ? examKeyScore_(key, answers.values) : null;
+  } catch (e) { return null; }
 }
 
 // ---------- בדיקה אוטומטית ----------

@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="bm-exam-only" content="1">
+<meta name="bm-closed-key" content="assets/exam-keys/ivrit-gzarot-final-test-closed.json">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>עברית — תרגול מסכם בשורש ובבניין</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -246,7 +247,7 @@ textareas.forEach(t => {
 loadStudentInfo();
 loadAnswers();
 
-const CORRECT_ANSWERS = {"q2-shoresh": "ק-ר-א", "q3-shoresh": "א-מ-ת", "q5-shoresh": "א-ז-ן", "q7-shoresh": "ע-ל-ה", "q8-shoresh": "כ-ס-ה", "q9-shoresh": "ת-ר-ג-ם", "q10-shoresh": "ב-ל-ב-ל", "q11-shoresh": "ק-ר-א", "q13-shoresh": "מ-צ-א", "q14-shoresh": "מ-ו-ת", "q15-shoresh": "י-ר-ד", "q16-shoresh": "ק-נ-ה", "q17-shoresh": "י-ד-ע", "q18-shoresh": "נ-ס-ע", "q19-shoresh": "ב-נ-ה", "q20-shoresh": "ב-ו-א", "q21-shoresh": "נ-ב-ט", "q24-shoresh": "י-ש-ב", "q25-shoresh": "מ-צ-א", "q26-shoresh": "ש-ו-ב", "q27-shoresh": "ב-נ-ה", "q28-shoresh": "מ-צ-א", "q29-shoresh": "נ-פ-ל", "q30-shoresh": "ק-ו-ם", "q31-shoresh": "מ-ל-א", "q33-shoresh": "ר-פ-א", "q34-shoresh": "י-ש-ב", "q35-shoresh": "ב-ר-א", "q36-shoresh": "ש-י-ר", "q38-shoresh": "ר-א-ה", "q39-shoresh": "י-ד-ע", "q40-shoresh": "י-ר-ד", "q41-shoresh": "ע-ל-ה", "q44-shoresh": "ק-ו-ם", "q45-shoresh": "כ-ת-ב", "q46-shoresh": "נ-ס-ע", "q47-shoresh": "שׂ-נ-א", "q48-shoresh": "פ-נ-ה", "q49-shoresh": "נ-צ-ל", "q50-shoresh": "ע-ש-ה", "q52-shoresh": "י-ל-ד", "q53-shoresh": "נ-ת-ן", "q54-shoresh": "ש-מ-ר", "q59-shoresh": "ק-ו-ם", "q60-shoresh": "נ-פ-ל", "q62-shoresh": "י-ר-ד"};
+var CORRECT_ANSWERS = {}; /* התשובות לא בדף: הבדיקה בשרת, ובמחוון המוצפן (tools/closed-keys.js) */
 
 function normalizeFreeAnswer(str){
   return (str || '')
@@ -304,6 +305,10 @@ const checkAnswersBtn = document.getElementById('checkAnswersBtn');
 const checkSummary = document.getElementById('checkSummary');
 const checkGateNote = document.getElementById('checkGateNote');
 const gradedFields = textareas.filter(t => t.dataset.id in CORRECT_ANSWERS);
+/* התשובות לא בדף - הבדיקה בשרת והציון מגיע למורה (tools/closed-keys.js). בלי תשובות אין בדיקה עצמית. */
+if(!Object.keys(CORRECT_ANSWERS).length){
+  [checkAnswersBtn, checkGateNote, checkSummary].forEach(function(el){ if(el){ el.hidden = true; el.style.display = 'none'; } });
+}
 
 // הכפתור נעול עד שממלאים את כל 62 המילים - בדיקה רק אחרי שסיימו את כל הדף,
 // לא אחרי כל משימה בנפרד.

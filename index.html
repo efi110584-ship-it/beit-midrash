@@ -1387,8 +1387,24 @@
           f.onload = function(){ setTimeout(function(){ clearTimeout(timer); resolve(f); }, 800); };
           f.src = page + "?regrade=1";
           document.body.appendChild(f);
-        });
+        }).then(unlockClosed);
         return frames[page];
+      }
+      /* מבחן שהתשובות הסגורות שלו לא בדף (tools/closed-keys.js): פותחים אותן במסגרת עם קוד המחוונים.
+         הקוד נשאל פעם אחת, נשמר רק בזיכרון עד שהדף נסגר. */
+      var closedCode = null;
+      function unlockClosed(f){
+        var d = f.contentDocument, w = f.contentWindow;
+        if(!d || !d.querySelector('meta[name="bm-closed-key"]')) return f;
+        if(closedCode === null){
+          var c = prompt("בדיקה של מבחן שהתשובות שלו מוצפנות. הקלידו את קוד המחוונים:");
+          if(c === null || !String(c).trim()) throw new Error("נדרש קוד המחוונים");
+          closedCode = String(c).trim();
+        }
+        return (w.BM_KEYS_UNLOCK ? Promise.resolve() : new Promise(function(res){
+          var s = d.createElement("script"); s.src = "assets/exam-keys.js?v=3"; s.onload = res; s.onerror = res; d.head.appendChild(s);
+        })).then(function(){ return w.BM_KEYS_UNLOCK ? w.BM_KEYS_UNLOCK(closedCode) : false; })
+          .then(function(ok){ if(!ok){ closedCode = null; throw new Error("קוד המחוונים שגוי"); } return f; });
       }
       function scoreIn(f, values){
         fillIn(f, values);

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>מפתחות בדיקה למבחנים</title>
+<style>
+:root{--bg:#F6F1E6;--card:#fff;--ink:#1F3A4D;--mute:#5B6B78;--acc:#1F4E46;--line:#E2D8C3;--ok:#1E7A4F;--bad:#B3261E}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Heebo,Rubik,Arial,sans-serif;padding:24px 16px}
+main{max-width:720px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px 22px;box-shadow:0 8px 30px rgba(31,58,77,.08)}
+h1{font-size:1.45rem;margin:0 0 .3rem}p{margin:.4rem 0}.mute{color:var(--mute);font-size:.95rem}
+table{width:100%;border-collapse:collapse;margin:16px 0}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid #EFE8D8;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.88rem}
+.st-ok{color:var(--ok);font-weight:700}.st-no{color:var(--bad);font-weight:700}
+form{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+input{font:inherit;padding:9px 12px;border:2px solid var(--line);border-radius:12px;width:12ch;text-align:center;letter-spacing:.15em}
+button{font:inherit;font-weight:700;padding:9px 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;cursor:pointer}
+button[disabled]{opacity:.6;cursor:wait}input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #FF7A1A;outline-offset:2px}
+#msg{min-height:1.6em;font-weight:600}#msg.err{color:var(--bad)}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<main>
+  <h1>🔐 מפתחות בדיקה למבחנים</h1>
+  <p>במבחנים האלה התשובות <b>לא כתובות בדף</b>, כדי שתלמידים לא יוכלו לראות אותן. השרת בודק כל הגשה ושולח לך את הציון (🤖 בלוח ההגשות).</p>
+  <p class="mute">כדי שהשרת יוכל לבדוק, צריך להעלות אליו את התשובות פעם אחת (ושוב רק אם משנים מבחן). מקלידים את קוד המחוונים ולוחצים "העלאה לשרת".</p>
+  <table aria-describedby="msg">
+    <thead><tr><th>מבחן</th><th>מצב בשרת</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <form id="f" autocomplete="off">
+    <label for="code">קוד המחוונים:</label>
+    <input id="code" type="password" inputmode="numeric" autocomplete="off" required>
+    <button type="submit" id="go">העלאה לשרת</button>
+  </form>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <p class="mute"><a href="index.html">↩ לאזור האישי</a></p>
+</main>
+<script src="assets/bm-api.js"></script>
+<script src="assets/exam-keys.js?v=3"></script>
+<script>
+(function(){
+  "use strict";
+  var EXAMS = [
+    ["ivrit-verbs-exam.html", "עברית – מבחן פעלים"],
+    ["ivrit-bagrut-exam.html", "עברית – מבחן בגרות (שאלות סגורות)"],
+    ["ivrit-gzarot-final-test.html", "עברית – תרגול מסכם בשורש ובבניין"],
+    ["ivrit-mishkalim-final-test.html", "עברית – מבחן משקלים"]
+  ];
+  var rows = document.getElementById("rows"), msg = document.getElementById("msg"), go = document.getElementById("go");
+  function token(){ try{ return sessionStorage.getItem("bm-teacher-token") || ""; }catch(e){ return ""; } }
+  function say(t, err){ msg.textContent = t; msg.className = err ? "err" : ""; }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+  function post(body){
+    return fetch(window.BM_API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(body) }).then(function(r){ return r.json(); });
+  }
+  function draw(info){
+    rows.innerHTML = EXAMS.map(function(e){
+      var k = info && info[e[0]], st;
+      if(info === null) st = '<span class="mute">…</span>';
+      else if(k) st = '<span class="st-ok">✓ שמור (' + k.n + ' תשובות, ' + new Date(k.t).toLocaleDateString("he-IL") + ')</span>';
+      else st = '<span class="st-no">✗ עוד לא הועלה</span>';
+      return '<tr><td>' + esc(e[1]) + '</td><td>' + st + '</td></tr>';
+    }).join("");
+  }
+  function refresh(){
+    if(!token()){ draw({}); say("צריך להיכנס קודם לאזור האישי (סיסמת המורה), ואז לחזור לדף הזה.", true); go.disabled = true; return Promise.resolve(); }
+    draw(null);
+    return post({ action:"examKeysInfo", password:token(), pages:EXAMS.map(function(e){ return e[0]; }) }).then(function(r){
+      if(r && r.ok) draw(r.keys);
+      else if(r && r.auth === false){ draw({}); say("הסיסמה לא בתוקף. היכנסו שוב לאזור האישי.", true); }
+      else { draw({}); say("השרת לא מכיר את הפעולה. צריך להדביק את Code.gs החדש ולפרסם גרסה חדשה.", true); }
+    }).catch(function(){ draw({}); say("אין חיבור לשרת. נסו שוב.", true); });
+  }
+  document.getElementById("f").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var code = String(document.getElementById("code").value || "").trim();
+    if(!code || !token()) return;
+    go.disabled = true; say("פותח ומעלה…");
+    var done = 0, bad = [];
+    EXAMS.reduce(function(p, e){
+      return p.then(function(){
+        var url = "assets/exam-keys/" + e[0].replace(/\.html$/, "") + "-closed.json";
+        return window.BM_CLOSED_KEY_FETCH(url, code).then(function(K){
+          return post({ action:"examKeySave", password:token(), page:e[0], key:{ f:K.f, ca:K.ca, al:K.al, mc:K.mc } });
+        }).then(function(r){ if(r && r.ok) done++; else bad.push(e[1] + (r && r.error ? " (" + r.error + ")" : "")); },
+                function(){ bad.push(e[1] + " (קוד שגוי?)"); });
+      });
+    }, Promise.resolve()).then(function(){
+      go.disabled = false;
+      if(!bad.length) say("✓ כל " + done + " המבחנים הועלו לשרת. מעכשיו השרת בודק אותם.");
+      else say("הועלו " + done + ". לא הצליח: " + bad.join(", "), true);
+      return refresh();
+    });
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>

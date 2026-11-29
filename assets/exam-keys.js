@@ -35,13 +35,42 @@
         .then(function(o){ window[p[0]] = o.data; });
     })).then(function(){ dataLoaded = true; return true; }, function(){ return false; });
   };
-  /* הכול יחד: תשובות לדוגמה + תשובונים */
+  /* תשובות סגורות של מבחן (tools/closed-keys.js): <meta name="bm-closed-key" content="assets/exam-keys/x-closed.json">
+     בדף עצמו אין תשובות (הבדיקה בשרת). במחוון ובבדיקה מחדש - מחזירים אותן לדף אחרי קוד המחוונים. */
+  var closedLoaded = false;
+  function closedMeta(){ var m = document.querySelector('meta[name="bm-closed-key"]'); return m && m.content ? m : null; }
+  function byId(id){ return Array.prototype.filter.call(document.querySelectorAll("[data-id]"), function(el){ return el.getAttribute("data-id") === id; }); }
+  window.BM_CLOSED_KEY_FETCH = function(url, code){
+    return fetch(url + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function(r){ if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(function(j){ return openBlob(j, code); });
+  };
+  window.BM_CLOSED_KEY_LOAD = function(code){
+    var m = closedMeta();
+    if(!m || closedLoaded) return Promise.resolve(true);
+    code = String(code == null ? "" : code).trim();
+    if(!code || !window.crypto || !crypto.subtle) return Promise.resolve(false);
+    return window.BM_CLOSED_KEY_FETCH(m.content, code).then(function(K){
+      Object.keys(K.f || {}).forEach(function(id){ byId(id).forEach(function(el){ el.setAttribute("data-answer", K.f[id].a.join("|")); }); });
+      Object.keys(K.x || {}).forEach(function(id){ byId(id).forEach(function(el){ el.setAttribute("data-answer", K.x[id]); }); });
+      if(K.caAll && window.CORRECT_ANSWERS && typeof window.CORRECT_ANSWERS === "object") Object.assign(window.CORRECT_ANSWERS, K.caAll);
+      var groups = document.querySelectorAll(".mc-group");
+      Object.keys(K.mco || {}).forEach(function(gi){
+        var g = groups[Number(gi)]; if(!g) return;
+        var opts = g.querySelectorAll(".mc-option");
+        K.mco[gi].forEach(function(i){ if(opts[i]) opts[i].setAttribute("data-correct", "true"); });
+      });
+      closedLoaded = true;
+      return true;
+    }, function(){ return false; });
+  };
+  /* הכול יחד: תשובות לדוגמה + תשובונים + תשובות סגורות */
   window.BM_KEYS_NEEDED = function(){
-    return (window.BM_EXAM_KEY_NEEDED && window.BM_EXAM_KEY_NEEDED()) || (dataMetas().length > 0 && !dataLoaded);
+    return (window.BM_EXAM_KEY_NEEDED && window.BM_EXAM_KEY_NEEDED()) || (dataMetas().length > 0 && !dataLoaded) || (!!closedMeta() && !closedLoaded);
   };
   window.BM_KEYS_UNLOCK = function(code){
-    return Promise.all([window.BM_EXAM_KEY_LOAD(code), window.BM_KEY_DATA_LOAD(code)])
-      .then(function(r){ return r[0] && r[1]; });
+    return Promise.all([window.BM_EXAM_KEY_LOAD(code), window.BM_KEY_DATA_LOAD(code), window.BM_CLOSED_KEY_LOAD(code)])
+      .then(function(r){ return r[0] && r[1] && r[2]; });
   };
   window.BM_EXAM_KEY_NEEDED = function(){
     var m = document.querySelector('meta[name="bm-exam-key"]');

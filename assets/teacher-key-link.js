@@ -364,7 +364,7 @@
   }
   function run(){ build(); addAll(); }
   /* דף שהתשובות לדוגמה שלו מוצפנות (meta bm-exam-key, tools/exam-keys.js) - נפתחות רק עם קוד המחוונים */
-  if(document.querySelector('meta[name="bm-exam-key"], meta[name="bm-key-data"]')){
+  if(document.querySelector('meta[name="bm-exam-key"], meta[name="bm-key-data"], meta[name="bm-closed-key"]')){
     var ob = document.createElement("button");
     ob.type = "button";
     ob.innerHTML = '<span aria-hidden="true">🔓</span> תשובות לשאלות פתוחות';
@@ -374,7 +374,7 @@
       if(c === null || !String(c).trim()) return;
       ob.disabled = true;
       (window.BM_KEYS_UNLOCK ? Promise.resolve() : new Promise(function(res){
-        var s = document.createElement("script"); s.src = "assets/exam-keys.js?v=2"; s.onload = res; s.onerror = res; document.head.appendChild(s);
+        var s = document.createElement("script"); s.src = "assets/exam-keys.js?v=3"; s.onload = res; s.onerror = res; document.head.appendChild(s);
       })).then(function(){ return window.BM_KEYS_UNLOCK ? window.BM_KEYS_UNLOCK(c) : false; })
         .then(function(ok){
           ob.disabled = false;

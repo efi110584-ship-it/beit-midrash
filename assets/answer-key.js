@@ -92,10 +92,10 @@
   var keyCode = null, modelsLocked = false;
   var mySrc = document.currentScript && document.currentScript.src;
   function ensureModels(){
-    if(!document.querySelector('meta[name="bm-exam-key"], meta[name="bm-key-data"]')) return Promise.resolve();
+    if(!document.querySelector('meta[name="bm-exam-key"], meta[name="bm-key-data"], meta[name="bm-closed-key"]')) return Promise.resolve();
     return new Promise(function(res){
       var s = document.createElement("script");
-      s.src = (mySrc || "assets/answer-key.js").replace(/answer-key\.js.*$/, "exam-keys.js?v=2");
+      s.src = (mySrc || "assets/answer-key.js").replace(/answer-key\.js.*$/, "exam-keys.js?v=3");
       s.onload = res; s.onerror = res;
       if(window.BM_EXAM_KEY_LOAD) res(); else document.head.appendChild(s);
     }).then(function(){
