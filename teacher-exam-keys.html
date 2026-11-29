@@ -30,6 +30,8 @@ a{color:var(--acc)}
     <tbody id="rows"></tbody>
   </table>
   <form id="f" autocomplete="off">
+    <span id="pwWrap" hidden><label for="pw">סיסמת המורה:</label>
+    <input id="pw" type="password" autocomplete="current-password" style="width:14ch;letter-spacing:normal"></span>
     <label for="code">קוד המחוונים:</label>
     <input id="code" type="password" inputmode="numeric" autocomplete="off" required>
     <button type="submit" id="go">העלאה לשרת</button>
@@ -48,7 +50,7 @@ a{color:var(--acc)}
     ["ivrit-gzarot-final-test.html", "עברית – תרגול מסכם בשורש ובבניין"],
     ["ivrit-mishkalim-final-test.html", "עברית – מבחן משקלים"]
   ];
-  var rows = document.getElementById("rows"), msg = document.getElementById("msg"), go = document.getElementById("go");
+  var rows = document.getElementById("rows"), msg = document.getElementById("msg"), go = document.getElementById("go"), pwWrap = document.getElementById("pwWrap");
   function token(){ try{ return sessionStorage.getItem("bm-teacher-token") || ""; }catch(e){ return ""; } }
   function say(t, err){ msg.textContent = t; msg.className = err ? "err" : ""; }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
@@ -65,7 +67,8 @@ a{color:var(--acc)}
     }).join("");
   }
   function refresh(){
-    if(!token()){ draw({}); say("צריך להיכנס קודם לאזור האישי (סיסמת המורה), ואז לחזור לדף הזה.", true); go.disabled = true; return Promise.resolve(); }
+    if(!token()){ draw({}); pwWrap.hidden = false; say("מקלידים את סיסמת המורה ואת קוד המחוונים, ולוחצים \"העלאה לשרת\"."); return Promise.resolve(); }
+    pwWrap.hidden = true;
     draw(null);
     return post({ action:"examKeysInfo", password:token(), pages:EXAMS.map(function(e){ return e[0]; }) }).then(function(r){
       if(r && r.ok) draw(r.keys);
@@ -76,7 +79,23 @@ a{color:var(--acc)}
   document.getElementById("f").addEventListener("submit", function(ev){
     ev.preventDefault();
     var code = String(document.getElementById("code").value || "").trim();
-    if(!code || !token()) return;
+    if(!code) return;
+    if(!token()){
+      var pw = String(document.getElementById("pw").value || "").trim();
+      if(!pw){ say("הקלידו את סיסמת המורה.", true); document.getElementById("pw").focus(); return; }
+      go.disabled = true; say("בודק סיסמה…");
+      post({ action:"login", password:pw }).then(function(r){
+        go.disabled = false;
+        if(r && r.ok){
+          try{ sessionStorage.setItem("bm-teacher-token", pw); sessionStorage.setItem("teacherAreaUnlocked", "1"); }catch(e){}
+          pwWrap.hidden = true; upload(code);
+        } else say((r && r.error) || "הסיסמה שגויה. נסו שוב.", true);
+      }, function(){ go.disabled = false; say("אין חיבור לשרת. נסו שוב.", true); });
+      return;
+    }
+    upload(code);
+  });
+  function upload(code){
     go.disabled = true; say("פותח ומעלה…");
     var done = 0, bad = [];
     EXAMS.reduce(function(p, e){
@@ -93,7 +112,7 @@ a{color:var(--acc)}
       else say("הועלו " + done + ". לא הצליח: " + bad.join(", "), true);
       return refresh();
     });
-  });
+  }
   refresh();
 })();
 </script>
