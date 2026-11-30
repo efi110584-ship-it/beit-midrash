@@ -11,6 +11,8 @@
   "use strict";
   function b64(s){ var bin = atob(s), u = new Uint8Array(bin.length); for(var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
   var loaded = false;
+  /* בחלק מהקבצים התשובות נשמרו עם קידוד HTML (&#x27; במקום ') - מפענחים לטקסט רגיל */
+  function unent(t){ t = String(t == null ? "" : t); if(!/&(#x?[0-9a-f]+|[a-z]+);/i.test(t)) return t; var d = document.createElement("textarea"); d.innerHTML = t; return d.value; }
   function openBlob(j, code){
     return crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"])
       .then(function(k){ return crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(j.salt), iterations: j.iter || 400000, hash: "SHA-256" }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]); })
@@ -97,7 +99,7 @@
         var models = JSON.parse(new TextDecoder().decode(buf));
         Object.keys(models).forEach(function(id){
           Array.prototype.forEach.call(document.querySelectorAll("[data-id]"), function(el){
-            if(el.getAttribute("data-id") === id) el.setAttribute("data-model", models[id]);
+            if(el.getAttribute("data-id") === id) el.setAttribute("data-model", unent(models[id]));
           });
         });
         loaded = true;

@@ -1434,7 +1434,7 @@
           closedCode = String(c).trim();
         }
         return (w.BM_KEYS_UNLOCK ? Promise.resolve() : new Promise(function(res){
-          var s = d.createElement("script"); s.src = "assets/exam-keys.js?v=3"; s.onload = res; s.onerror = res; d.head.appendChild(s);
+          var s = d.createElement("script"); s.src = "assets/exam-keys.js?v=4"; s.onload = res; s.onerror = res; d.head.appendChild(s);
         })).then(function(){ return w.BM_KEYS_UNLOCK ? w.BM_KEYS_UNLOCK(closedCode) : false; })
           .then(function(ok){ if(!ok){ closedCode = null; throw new Error("קוד המחוונים שגוי"); } return f; });
       }
