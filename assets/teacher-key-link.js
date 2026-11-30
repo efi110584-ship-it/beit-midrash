@@ -141,6 +141,7 @@
 "ivrit-suffix-meanings.html": "ivrit-mishkalim-answers.html",
 "ivrit-tzurat-hashem.html": "ivrit-shem-answers.html",
 "ivrit-tetzura-exam.html": "?key=1",
+"ivrit-tetzura-practice.html": "?key=1",
 "ivrit-verbs-exam.html": "?key=1",
 "ivrit-verbs-review.html": "?key=1",
 "kibud-avot.html": "leket-mitzvot-answers-hub.html#chapter-kibud-avot",
