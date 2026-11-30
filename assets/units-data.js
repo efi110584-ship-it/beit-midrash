@@ -629,6 +629,13 @@
         "teacherOnly": true
       },
       {
+        "title": "מבחן תצורת השם — שורש ומשקל, בסיס וצורן סופי",
+        "url": "ivrit-bagrut-tzurat-hashem.html",
+        "k": "מבחן בגרות 11281 תצורת השם משקל משקלים שורש ומשקל בסיס וצורן צורן סופי צורן גזירה צורן נטייה בעלי מקצוע",
+        "extra": true,
+        "teacherOnly": true
+      },
+      {
         "title": "חזרה למבחן — הפועל והגזרות",
         "url": "ivrit-verbs-review.html",
         "k": "חזרה מבחן פועל גזרות שורש בניין זמן גוף שם הפועל פעיל סביל שם פעולה מיקוד",
@@ -1365,6 +1372,35 @@
     "chapters": 13,
     "chaptersLabel": "שאלות",
     "url": "ivrit-bagrut-11281-b.html"
+  },
+  {
+    "key": "ivrit-bagrut-tzurat-hashem-key",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מורה",
+    "category": "עברית",
+    "icon": "🗝️",
+    "title": "מחוון - מבחן תצורת השם (שורש ומשקל, בסיס וצורן)",
+    "desc": "7 שאלות מבגרויות 2017–2021, מהקלה אל הקשה. התלמידים לא רואים אותו ברשימות - משייכים אותו להם ב\"משימות לתלמידים\" (עברית - דקדוק).",
+    "chapters": 7,
+    "chaptersLabel": "שאלות",
+    "url": "ivrit-bagrut-tzurat-hashem.html?key=1"
+  },
+  {
+    "key": "ivrit-bagrut-tzurat-hashem-student",
+    "pair": "ivrit-bagrut-tzurat-hashem-key",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מבחן",
+    "category": "מבחנים",
+    "icon": "📝",
+    "title": "מבחן תצורת השם - שורש ומשקל, בסיס וצורן (גרסת תלמיד)",
+    "desc": "המבחן כמו שהתלמידים רואים אותו, בלי התשובות.",
+    "chapters": 7,
+    "chaptersLabel": "שאלות",
+    "url": "ivrit-bagrut-tzurat-hashem.html"
   },
   {
     "key": "ivrit-verbs-review-key",

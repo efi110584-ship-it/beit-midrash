@@ -96,6 +96,7 @@
 "history-sotzializm.html": "?key=1",
 "ivrit-bagrut-11281-a.html": "?key=1",
 "ivrit-bagrut-11281-b.html": "?key=1",
+"ivrit-bagrut-tzurat-hashem.html": "?key=1",
 "ivrit-bagrut-exam.html": "?key=1",
 "ivrit-bagrut-prep.html": "?key=1",
 "ivrit-binyanim.html": "ivrit-binyanim-gzarot-answers.html",
