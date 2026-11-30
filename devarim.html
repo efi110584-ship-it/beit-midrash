@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר דברים · יחידת הפתיחה ויחידת הסיכום</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+<script src="assets/a11y.js"></script>
+<style>
+:root{--ws-ink:#1F3A4D;--ws-mute:#5E6B76;--ws-line:#DDD3BF;--ws-paper:#FFFDF8;--ws-bg:#F4EFE4;--ws-gold:#A9752E;--ws-ok:#2E7D4F;--ws-okb:#E3F2E8;--ws-bad:#B23B2E;--ws-badb:#FBE6E3;
+ --t1:#3F6E66;--t1b:#E6F0EE;--t2:#A9752E;--t2b:#F6EEDF;--t3:#8A3B2E;--t3b:#F7E8E4;--tb:#2C4F7A;--tbb:#E5EDF7}
+body{background:var(--ws-bg);color:var(--ws-ink);font-family:Heebo,Arial,sans-serif}
+.ws-wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+.ws-hero{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ws-hero h1{font-family:"Frank Ruhl Libre",serif;font-size:1.8rem;margin:0;color:var(--ws-ink)}
+.ws-hero .ws-sub{color:var(--ws-mute);margin:.2rem 0 0;font-size:.95rem}
+.ws-who{display:flex;gap:10px;flex-wrap:wrap}
+.ws-who label{font-weight:600;font-size:.95rem}
+.ws-who input{font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 10px;width:11rem;background:#fff}
+.ws-map{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.ws-map a{flex:1 1 180px;text-decoration:none;color:inherit;background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:10px;padding:8px 12px;font-weight:600}
+.ws-map a small{display:block;color:var(--ws-mute);font-weight:400}
+.ws-howto{font-size:.92rem;color:var(--ws-mute);margin:6px 2px 0}
+.ws-topic{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;margin-top:18px;overflow:hidden}
+.ws-th{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;color:#fff}
+.ws-th h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.45rem;color:#fff}
+.ws-tn{background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.ws-rng{margin-inline-start:auto;font-size:.9rem;opacity:.95}
+.ws-t1 .ws-th{background:var(--t1)} .ws-t2 .ws-th{background:var(--t2)} .ws-t3 .ws-th{background:var(--t3)} .ws-bag .ws-th{background:var(--tb)}
+.ws-topic > :not(.ws-th){margin-inline:16px}
+.ws-step{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:16px 16px 8px;color:var(--ws-ink)}
+.ws-step span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ws-ink);color:#fff;font-size:.85rem}
+.ws-verses{display:grid;gap:6px}
+.ws-v{display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:6px 10px;border-radius:8px}
+.ws-t1 .ws-v{background:var(--t1b)} .ws-t2 .ws-v{background:var(--t2b)} .ws-t3 .ws-v{background:var(--t3b)}
+.ws-vn{grid-row:span 2;font-weight:700;color:var(--ws-gold);font-family:"Frank Ruhl Libre",serif;font-size:1.05rem;padding-top:2px}
+.ws-vt{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.28rem;line-height:1.65}
+.ws-vp{margin:0;font-size:.92rem;color:var(--ws-mute)}
+.ws-act{border:2px dashed var(--ws-line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ws-act-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.ws-help{margin:0 0 6px;font-size:.9rem;color:var(--ws-mute)}
+.ws-btn,.ws-sort-b button,.ws-seq-b button{font:inherit;border:1px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:8px;padding:4px 12px;cursor:pointer;min-height:34px}
+.ws-btn:hover,.ws-sort-b button:hover,.ws-seq-b button:hover{background:var(--ws-ink);color:#fff}
+.ws-btn:focus-visible,.ws-sort-b button:focus-visible,.ws-seq-b button:focus-visible{outline:3px solid var(--ws-gold);outline-offset:2px}
+.ws-quiz{width:100%;border-collapse:collapse}
+.ws-quiz th{text-align:right;font-size:.85rem;color:var(--ws-mute);padding:4px 6px;border-bottom:1px solid var(--ws-line)}
+.ws-quiz td{padding:6px;border-bottom:1px solid var(--ws-line);vertical-align:top}
+.ws-q{width:52%;font-weight:500}
+.ws-src{color:var(--ws-mute);font-size:.82rem;font-weight:400}
+.ws-in{width:100%;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:5px 8px;background:#fff}
+.ws-key[hidden]{display:none !important}
+.ws-key{display:block;margin-top:3px;font-size:.88rem;color:var(--ws-ok);font-weight:600}
+.ws-sort{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ws-sort-i{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:6px 8px;background:#fff}
+.ws-sort-t{font-family:"Frank Ruhl Libre",serif;font-size:1.08rem}
+.ws-sort-b{display:flex;gap:4px;flex-shrink:0}
+.ws-sort-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-sort-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-sort-i.ok button.on{background:var(--ws-ok);color:#fff;border-color:var(--ws-ok)} .ws-sort-i.bad button.on{background:var(--ws-bad);color:#fff;border-color:var(--ws-bad)}
+.ws-score{font-size:.9rem;color:var(--ws-ok)}
+.ws-seq{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ws-seq-i{display:flex;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:5px 8px;background:#fff}
+.ws-seq-n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:7px;background:var(--t3b);font-weight:700}
+.ws-seq-t{flex:1}
+.ws-seq-b{display:flex;gap:4px}
+.ws-seq-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-seq-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-seq-msg{margin:6px 0 0;font-weight:600;min-height:1.2em}
+.ws-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.ws-card{border:1px solid var(--ws-line);border-radius:12px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.ws-card header{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:7px 10px;background:var(--ws-bg);border-bottom:1px solid var(--ws-line)}
+.ws-card header b{font-family:"Frank Ruhl Libre",serif;font-size:1.15rem}
+.ws-card header span{font-size:.82rem;color:var(--ws-mute)}
+.ws-ctext{margin:8px 10px 0;font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;line-height:1.6;border-inline-start:3px solid var(--ws-gold);padding-inline-start:8px}
+.ws-cq{margin:8px 10px 4px;font-weight:600}
+.ws-ta{display:block;width:calc(100% - 20px);margin:0 10px 10px;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 8px;resize:vertical;margin-top:auto}
+.ws-bqs{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
+.ws-bq{border:1px solid var(--ws-line);border-radius:10px;background:#fff;padding:8px 10px}
+.ws-bq-h{font-weight:700} .ws-bq-h span{font-weight:400;color:var(--ws-mute);font-size:.88rem}
+.ws-bq p{margin:3px 0 6px}
+.ws-bq .ws-ta{width:100%;margin:0}
+
+.ws-res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 2px 0;font-size:.92rem}
+.ws-res a{color:var(--ws-ink);background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:99px;padding:3px 12px;text-decoration:none}
+.ws-chnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.ws-chnav a{color:var(--ws-ink);font-weight:600}
+.ws-note{background:transparent !important;border:1px dashed var(--ws-line)}
+.ws-note .ws-vp{font-style:italic}
+.ws-cwho{margin:8px 10px 0;font-weight:700;font-family:"Frank Ruhl Libre",serif}
+.ws-cwho + .ws-ctext{margin-top:2px}
+.ws-wide{grid-column:1 / -1}
+.ws-sort3 .ws-sort-i{flex-wrap:wrap}
+.ws-bq-y{font-weight:700;color:var(--tb);margin-top:6px}
+.ws-bq-intro{color:var(--ws-mute);font-size:.95rem}
+.ws-v.ws-kv{background:#FFF0C2 !important;box-shadow:inset -4px 0 0 #D49A1E}
+.ws-v.ws-kv .ws-vt{font-weight:700}
+.ws-star{display:block;font-size:.8rem;line-height:1}
+.ws-legend{margin:0 0 6px;font-size:.88rem;color:var(--ws-mute);display:flex;align-items:center;gap:6px}
+.ws-legend-sw{display:inline-block;width:18px;height:12px;border-radius:3px;background:#FFF0C2;box-shadow:inset -3px 0 0 #D49A1E}
+.ws-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+@media (max-width:600px){.ws-q{width:auto}.ws-quiz,.ws-quiz tbody,.ws-quiz tr,.ws-quiz td{display:block;width:100%}.ws-quiz thead{display:none}.ws-quiz td{border:0;padding:3px 0}.ws-quiz tr{border-bottom:1px solid var(--ws-line);padding:6px 0}.ws-vt{font-size:1.18rem}}
+.ws-map a.on{background:var(--ws-ink);color:#fff;border-color:var(--ws-ink)}.ws-map a.on small{color:#E8EEF3}
+.ws-topic[hidden]{display:none}
+.ws-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 16px 16px;padding-top:12px;border-top:1px solid var(--ws-line)}
+.ws-pager button{font:inherit;font-weight:700;font-size:1.02rem;border:2px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:12px;padding:8px 16px;cursor:pointer}
+.ws-pager button.next{background:var(--ws-ink);color:#fff}
+.ws-pager button:focus-visible{outline:3px solid #F0B44C;outline-offset:2px}
+.ws-pg{color:var(--ws-mute);font-weight:600}
+@media print{.ws-topic[hidden]{display:block !important}.ws-pager{display:none}.ws-topic + .ws-topic{break-before:page}}
+@media print{
+ @page{size:A4;margin:7mm 8mm}
+ body{background:#fff;font-size:10pt}
+ .ws-wrap{max-width:none;padding:0}
+ .ws-map,.ws-howto,.ws-tools,.bm-send-panel,.bm-save-info,.ws-btn,.ws-score,.ws-help,.ws-seq-b,.ws-seq-msg,.ws-key,nav,.bm-skip-link{display:none !important}
+ .ws-hero{border:0;padding:0 0 4px;border-bottom:2px solid var(--ws-ink);border-radius:0}
+ .ws-hero h1{font-size:15pt}
+ .ws-who input{border:0;border-bottom:1px solid #999;border-radius:0;width:8rem}
+ .ws-topic{break-before:page;border:0;border-radius:0;margin-top:0}
+ .ws-t1{break-before:auto;margin-top:6px}
+ .ws-th{padding:4px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-th h2{font-size:13pt}
+ .ws-topic > :not(.ws-th){margin-inline:0}
+ .ws-step{margin:4px 0 2px;font-size:10pt}
+ .ws-step span{width:18px;height:18px;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-verses{display:block;column-count:2;column-gap:10px}
+ .ws-v{break-inside:avoid;margin-bottom:2px}
+ .ws-v{padding:2px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-vt{font-size:10.5pt;line-height:1.35}
+ .ws-vp{font-size:8pt;line-height:1.25}
+ .ws-act{padding:5px 8px;margin-top:5px;border-width:1px}
+ .ws-act-h{margin-bottom:2px;font-size:10pt}
+ .ws-quiz td{padding:2px 4px}
+ .ws-in{border:0;border-bottom:1px dotted #888;border-radius:0;padding:2px 0}
+ .ws-sort{grid-template-columns:repeat(3,1fr);gap:3px}
+ .ws-sort-i{padding:2px 6px}
+ .ws-sort-t{font-size:10pt}
+ .ws-sort-b button{min-height:0;padding:0 6px;font-size:8.5pt;border-radius:99px;background:#fff !important;color:var(--ws-ink) !important}
+ .ws-sort-i.ok,.ws-sort-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:2px 8px}
+ .ws-seq-i.ok,.ws-seq-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq-i{padding:2px 6px}
+ .ws-seq-n{min-width:22px;height:20px;background:#fff;border:1px solid #888;color:transparent}
+ .ws-cards{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:0}
+ .ws-card{break-inside:avoid}
+ .ws-card header{padding:3px 8px}
+ .ws-card header b{font-size:10.5pt}
+ .ws-ctext{font-size:8.5pt;line-height:1.3;margin:2px 8px 0}
+ .ws-cq{margin:4px 8px 2px;font-size:9.5pt}
+ .ws-ta{border:0;border-bottom:1px dotted #888;border-radius:0;height:2.3em !important;min-height:0;resize:none;margin-bottom:3px}
+ ::placeholder{color:transparent !important}
+ .ws-cards.c3{grid-template-columns:repeat(3,1fr)}
+ .ws-in{height:1.45em}
+ .ws-quiz td,.ws-quiz th{font-size:9.3pt;padding:1px 4px}
+ .ws-bq{break-inside:avoid;padding:5px 8px}
+ .ws-bq .ws-ta{height:2.6em !important}
+ .ws-bq{padding:3px 8px}
+ .ws-bq p{margin:1px 0 2px;font-size:9.5pt}
+ .ws-bqs{gap:5px;margin-top:6px}
+ .ws-res,.ws-chnav{display:none !important}
+ .ws-v.ws-kv,.ws-legend-sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-legend{font-size:8pt;margin:0 0 2px}
+ .ws-star{font-size:7pt}
+ .ws-cwho{margin:3px 8px 0;font-size:9.5pt}
+ .ws-bq-y{margin-top:2px;font-size:10pt}
+ .ws-sort3{grid-template-columns:1fr 1fr}
+
+}
+</style>
+<style>
+.dv-sec{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;margin-top:18px;overflow:hidden}
+.dv-sec > h2{margin:0;padding:10px 16px;color:#fff;font-family:"Frank Ruhl Libre",serif;font-size:1.4rem}
+.dv-open > h2{background:var(--t1)} .dv-sum > h2{background:var(--t3)} .dv-kp > h2{background:var(--tb)}
+.dv-sec > p{margin:10px 16px 0;color:var(--ws-mute)}
+.dv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;padding:14px 16px 16px}
+.dv-card{display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:center;text-decoration:none;color:var(--ws-ink);background:#fff;border:1px solid var(--ws-line);border-radius:12px;padding:10px 12px}
+.dv-card:hover{border-color:var(--ws-ink)} .dv-card:focus-visible{outline:3px solid var(--ws-gold);outline-offset:2px}
+.dv-n{display:none}
+.dv-ic{grid-row:span 3;font-size:1.6rem}
+.dv-card b{font-family:"Frank Ruhl Libre",serif;font-size:1.2rem}
+.dv-card small{color:var(--ws-mute)} .dv-card em{font-style:normal;font-size:.85rem;color:var(--ws-gold);font-weight:600}
+.dv-table{overflow-x:auto;padding:10px 16px 16px}
+.dv-table table{width:100%;border-collapse:collapse;min-width:640px}
+.dv-table th,.dv-table td{border-bottom:1px solid var(--ws-line);padding:7px 8px;text-align:right;vertical-align:top;font-size:.93rem}
+.dv-table th{color:var(--ws-mute);font-size:.85rem}
+.dv-table td:first-child{font-weight:700;color:var(--t3)}
+.kp-ref{display:block;font-weight:400;color:var(--ws-mute);font-size:.82rem}
+</style>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+<main id="main-content" class="ws-wrap">
+<header class="ws-hero">
+ <div><h1>ספר דברים</h1><p class="ws-sub">יחידת תנ"ך לכיתה י"ב · בגרות תשפ"ז (שאלון 2371) · לפי החוברת "ספר דברים - יחידת הפתיחה ויחידת הסיכום"</p></div>
+</header>
+<p class="ws-howto">בכל נושא: קוראים את הפסוקים עם הסבר פשוט, עונים על שאלות הבנה, ולומדים ביחד את הפרשנים ואת שאלות החוברת. בסוף כל נושא - שאלות מבחינות בגרות קודמות.</p>
+<section class="dv-sec dv-open" aria-labelledby="h-open"><h2 id="h-open">📖 יחידת הפתיחה</h2>
+<p>חומש דברים הוא נאום של משה רבנו בימיו האחרונים, לפני הכניסה לארץ ישראל. משה מכין את העם לקיום של אומה עובדת ה' בארץ ישראל.</p>
+<div class="dv-grid"><a class="dv-card" href="devarim-hakdama.html"><span class="dv-n">1</span><span class="dv-ic" aria-hidden="true">📜</span><b>הקדמה</b><small>לקראת הכניסה לארץ ישראל</small><em>פרק א&#x27; · מדרש ויקרא רבה</em></a><a class="dv-card" href="devarim-5.html"><span class="dv-n">2</span><span class="dv-ic" aria-hidden="true">🪨</span><b>עשרת הדברות</b><small>בניין האמונה</small><em>פרק ה&#x27;, ו&#x27;-י&quot;ח</em></a><a class="dv-card" href="devarim-6.html"><span class="dv-n">3</span><span class="dv-ic" aria-hidden="true">☝️</span><b>פרשת שמע</b><small>בניין האמונה</small><em>פרק ו&#x27;, ד&#x27;-ט&#x27;</em></a><a class="dv-card" href="devarim-11b.html"><span class="dv-n">4</span><span class="dv-ic" aria-hidden="true">⚖️</span><b>והיה אם שמוע</b><small>בניין האמונה</small><em>פרק י&quot;א, י&quot;ג-כ&quot;א</em></a><a class="dv-card" href="devarim-8.html"><span class="dv-n">5</span><span class="dv-ic" aria-hidden="true">🌾</span><b>הארץ הטובה</b><small>שמירת המצוות כתנאי</small><em>פרק ח&#x27;</em></a><a class="dv-card" href="devarim-11.html"><span class="dv-n">6</span><span class="dv-ic" aria-hidden="true">🌊</span><b>ארץ ישראל מול מצרים</b><small>הארץ הטובה - הניגוד למצרים</small><em>פרק י&quot;א, י&#x27;-כ&quot;א</em></a></div></section>
+<section class="dv-sec dv-sum" aria-labelledby="h-sum"><h2 id="h-sum">🏁 יחידת הסיכום</h2>
+<p>נאום הפרידה של משה: הברית, התשובה והגאולה, ומותו של משה בעבר הירדן.</p>
+<div class="dv-grid"><a class="dv-card" href="devarim-26.html"><span class="dv-n">7</span><span class="dv-ic" aria-hidden="true">🧺</span><b>פרשת הביכורים</b><small>מקרא ביכורים</small><em>פרק כ&quot;ו, א&#x27;-י&quot;א</em></a><a class="dv-card" href="devarim-29.html"><span class="dv-n">8</span><span class="dv-ic" aria-hidden="true">🤝</span><b>ברית עולם</b><small>אתם נצבים</small><em>פרק כ&quot;ט, ט&#x27;-כ&#x27;</em></a><a class="dv-card" href="devarim-30.html"><span class="dv-n">9</span><span class="dv-ic" aria-hidden="true">🔄</span><b>פרשת התשובה</b><small>ושבת עד ה&#x27; · ובחרת בחיים</small><em>פרק ל&#x27;, א&#x27;-כ&#x27;</em></a><a class="dv-card" href="devarim-34.html"><span class="dv-n">10</span><span class="dv-ic" aria-hidden="true">🕯️</span><b>מותו של משה</b><small>מה רואה משה</small><em>פרק ל&quot;ד</em></a></div></section>
+<section class="dv-sec dv-kp" aria-labelledby="h-kp"><h2 id="h-kp">📋 נקודות מרכזיות שחייבים לדעת - הפרשנים</h2>
+<p>בבגרות, כשכתוב "הסבירו לפי פרשן": כתבו מה הוא שואל, מה הוא עונה - וצטטו את מילות המפתח שלו.</p>
+<div class="dv-table"><table><thead><tr><th>הפרשן</th><th>מה הוא שואל</th><th>מה הוא עונה</th><th>מילות מפתח לציטוט</th></tr></thead><tbody><tr><td>מדרש ויקרא רבה<span class="kp-ref">משל התרנגולת</span></td><td>במה שונה השגחת ה' במדבר מהשגחתו בארץ ישראל?</td><td>כמו תרנגולת: כשהאפרוחים קטנים היא מחממת אותם תחת כנפיה, וכשהם גדלים - מרחיקה אותם. במדבר ה' השגיח בניסים; בארץ - העם עובד ומתפרנס בעצמו.</td><td>"תרנגולת זו, כשהיא מפרחת עם אפרוחיה"</td></tr><tr><td>שני סוגי מצוות<span class="kp-ref">ספר דברים</span></td><td>מה ההבדל בין "מצווה מחודשת" ל"מצווה מבוארת"?</td><td>מחודשת - מצווה שלא הופיעה בחומשים הקודמים. מבוארת - מצווה שכבר נאמרה, וספר דברים מוסיף לה ביאור.</td><td>"מצווה מחודשת - מצווה שעדיין לא הובאה בחומשים הקודמים"</td></tr><tr><td>רש"י (על פי חז"ל)<span class="kp-ref">עשרת הדברות</span></td><td>למה עשרת הדברות הם הבסיס לכל המצוות?</td><td>עשרת הדברות הם כללים שכוללים את כל תרי"ג המצוות - מכל דיבר מסתעפות מצוות רבות.</td><td>"עשרת הדברות הם כללים הכוללים בתוכם את כל תרי"ג המצוות"</td></tr><tr><td>רמב"ם / אברבנאל<span class="kp-ref">"אנכי ה' אלוהיך"</span></td><td>האם "אנכי" הוא מצווה, או רק הקדמה?</td><td>רמב"ם: מצוות עשה ראשונה - להאמין בה'. אברבנאל: לא מצווה בפני עצמה, אלא הקדמה שמודיעה מי נותן המצוות.</td><td>"היא הציווי אשר צוונו בהאמנת האלוהות" / "אינה מצווה בפני עצמה, אלא הקדמה"</td></tr><tr><td>שיר השירים רבה<span class="kp-ref">עשרת הדברות</span></td><td>מה שמעו ישראל ישירות מפי ה'?</td><td>ריב"ל: את כל עשרת הדברות. רבנן: רק "אנכי" ו"לא יהיה לך" - ואת השאר מפי משה.</td><td>"משה מפי הגבורה שמע אנכי ולא יהיה לך"</td></tr><tr><td>רמב"ן<span class="kp-ref">שמות כ', י"ג</span></td><td>איך מתחלקים עשרת הדברות, ולמה כיבוד הורים בצד של ה'?</td><td>חמישה בכבוד הבורא וחמישה בטובת האדם; כיבוד הורים - בכבוד הבורא, כי ההורים הם סיבת קיומו של האדם.</td><td>"חמשה מהם בכבוד הבורא, וחמשה בטובת האדם"</td></tr><tr><td>רש"י<span class="kp-ref">ו', ד'</span></td><td>מה מלמדות המילים "ה' אלוקינו ה' אחד"?</td><td>"אלוקינו" - עכשיו ה' הוא אלוהינו ולא של האומות; "אחד" - בעתיד כל העמים יכירו בו.</td><td>"הוא עתיד להיות ה' אחד"</td></tr><tr><td>רש"י<span class="kp-ref">ו', ה'</span></td><td>מהי הדרך הרצויה לעבוד את ה' ("וְאָהַבְתָּ")?</td><td>מאהבה ולא מיראה; "בכל לבבך" - בשני היצרים, ושלא יהיה הלב חלוק על ה'.</td><td>"עשה דבריו מאהבה" / "בשני יצריך"</td></tr><tr><td>משנה ברכות / ירושלמי<span class="kp-ref">פרשת שמע</span></td><td>למה פרשת "שמע" קודמת ל"והיה אם שמוע"?</td><td>קודם מקבלים עול מלכות שמים, ואחר כך עול מצוות. ירושלמי: הראשונה ליחיד וללימוד, השנייה לציבור ולמעשה.</td><td>"כדי שיקבל עליו עול מלכות שמים תחילה, ואחר כך יקבל עליו עול מצוות"</td></tr><tr><td>ספורנו<span class="kp-ref">ח', ז'-ט'</span></td><td>מהם חמשת סוגי ה"טוב" שבארץ?</td><td>מים, חיטה ושעורה, מעדנים (זית ודבש), שפע בלי מחסור, וחומרי בניין (ברזל ונחושת).</td><td>"וספר חמשת מיני היעוד הטוב"</td></tr><tr><td>רמב"ן<span class="kp-ref">ח', י'</span></td><td>מה פירוש "וְאָכַלְתָּ וְשָׂבָעְתָּ וּבֵרַכְתָּ"?</td><td>כשתאכל ותשבע בארץ הטובה - תזכור את עבדות מצרים ואת המדבר, ותברך את ה'; וחז"ל קיבלו שזו מצוות עשה.</td><td>"ורבותינו קבלו שזו מצות עשה"</td></tr><tr><td>רש"י / רמב"ן<span class="kp-ref">י"א, י'-י"א</span></td><td>במה שונה ארץ ישראל ממצרים?</td><td>רש"י: במצרים צריך לעמול ולהשקות מן הנילוס, ובארץ ישראל ה' משקה מן השמים - יתרון. רמב"ן: הארץ צמאה וזקוקה לגשם, ולכן תלויה ברצון ה' - אם יחטאו, תהיה רעה מאוד.</td><td>"אתה ישן על מיטתך" / "כי היא ארץ צמאה מאד"</td></tr><tr><td>אבן עזרא<span class="kp-ref">י"א, י"ז</span></td><td>מה הקשר בין עצירת הגשמים לגלות?</td><td>בלי גשם יבוא רעב, והעם ייגלה מן הארץ הטובה - לכן יש לשים את הדברים על הלב.</td><td>"שיגלו ממנה כאובדים ברעב"</td></tr></tbody></table></div></section>
+<nav class="ws-chnav" aria-label="ניווט"><a href="index.html#tab-yb">↺ חזרה לכיתה י"ב</a><a href="petichah.html">החוברת הדיגיטלית הקודמת (דף אחד) ←</a></nav>
+</main>
+<script src="assets/progress-tracker.js"></script>
+<script src="assets/units-data.js?v=20261130-dv"></script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=18"></script>
+<script src="assets/class-dock.js?v=14"></script>
+</body>
+</html>
