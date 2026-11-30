@@ -14,6 +14,7 @@
     __cs.src = (document.currentScript && document.currentScript.src || "assets/answer-key.js").replace(/answer-key\.js.*$/, "code-check.js");
     document.head.appendChild(__cs); }
   var root = document.documentElement;
+  var WS = !!document.querySelector(".ws-wrap");
   root.classList.add("ak-mode");
 
   function arr(x){ return Array.prototype.slice.call(x); }
@@ -34,6 +35,7 @@
     ".ak-mode.ak-on #checkAnswersBtn,.ak-mode.ak-on .gzb-tools,.ak-mode.ak-on .up-note,.ak-mode.ak-on .bm-send-gate-note{display:none !important}" +
     ".ak-mode.ak-on .answer.ak-ans{background:#EAF6EF !important;border-color:#2E7D4F !important;color:#14422A !important;font-weight:600;opacity:1;-webkit-text-fill-color:#14422A}" +
     ".ak-mode.ak-on select.answer.ak-ans{cursor:default}" +
+    ".ak-mode.ak-on .ws-ta.ak-ans,.ak-mode.ak-on .ws-in.ak-ans{font-weight:500;line-height:1.6;white-space:pre-wrap}" +
     ".ak-mode.ak-on .answer.ak-open{background:#FFFBEF !important;border-style:dashed !important}" +
     ".ak-alt{display:block;margin-top:3px;font-size:.82rem;color:#2E5E4E;line-height:1.4}" +
     ".ak-model{display:block;margin-top:5px;padding:6px 10px;border-radius:8px;background:#FFF4DC;border:1px solid #EBCB8B;color:#5A3E1E;font-size:.92rem;line-height:1.55}" +
@@ -129,6 +131,7 @@
       var id = f.getAttribute("data-id");
       var ans = f.getAttribute("data-answer");
       var model = f.getAttribute("data-model");
+      if(!model && WS){ var wk = f.parentNode && f.parentNode.querySelector(".ws-key"); if(wk) model = wk.textContent.replace(/^\s*✓\s*/, ""); }
       f.classList.remove("is-correct", "is-wrong");
       var m = f.nextElementSibling;
       if(m && m.classList.contains("check-mark")){ m.textContent = ""; m.className = "check-mark"; }
@@ -140,6 +143,11 @@
       } else if(CA && id && Object.prototype.hasOwnProperty.call(CA, id)){
         f.value = String(CA[id]).split("/").map(function(s){ return s.trim(); }).join(" / ");
         f.classList.add("ak-ans");
+      } else if(model && WS){
+        /* דפי עבודה (ws): התשובה כתובה בתוך התיבה עצמה - אותו דף בדיוק, עם תשובות */
+        f.value = model;
+        f.classList.add("ak-ans");
+        if(f.tagName === "TEXTAREA"){ f.style.height = "auto"; f.style.height = Math.max(f.scrollHeight + 4, 60) + "px"; }
       } else {
         f.value = "";
         f.placeholder = "שאלה פתוחה - נבדקת על ידי המורה";
@@ -150,6 +158,21 @@
       f.setAttribute("aria-readonly", "true");
     });
 
+    /* משחקי מיון וסידור בדפי עבודה (ws): מסמנים את התשובה הנכונה */
+    if(WS){
+      arr(document.querySelectorAll(".ws-sort-i")).forEach(function(li){
+        var a = li.getAttribute("data-ans");
+        li.classList.remove("bad"); li.classList.add("ok");
+        arr(li.querySelectorAll("button")).forEach(function(b){ var on = b.getAttribute("data-pick") === a; b.classList.toggle("on", on); b.disabled = true; });
+      });
+      arr(document.querySelectorAll(".ws-seq")).forEach(function(ol){
+        arr(ol.children).sort(function(x, y){ return (+x.getAttribute("data-pos")) - (+y.getAttribute("data-pos")); }).forEach(function(li, i){
+          ol.appendChild(li); li.classList.add("ok"); var n = li.querySelector(".ws-seq-n"); if(n) n.textContent = i + 1;
+          arr(li.querySelectorAll("button")).forEach(function(b){ b.disabled = true; });
+        });
+      });
+      arr(document.querySelectorAll("[data-check],[data-seqcheck],[data-score]")).forEach(function(b){ b.hidden = true; });
+    }
     /* תשובות לדוגמה שקיימות כבר בדף (שאלות ההסבר) - פתוחות ומוצגות */
     arr(document.querySelectorAll("details")).forEach(function(d){
       var sm = d.querySelector("summary");
