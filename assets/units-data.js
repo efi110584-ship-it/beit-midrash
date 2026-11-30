@@ -1432,22 +1432,7 @@
     "url": "ivrit-bagrut-11281-b.html"
   },
   {
-    "key": "ivrit-bagrut-tzurat-hashem-key",
-    "byClaude": true,
-    "class": "teacher",
-    "grade": "יא",
-    "subject": "מורה",
-    "category": "עברית",
-    "icon": "🗝️",
-    "title": "מחוון - מבחן תצורת השם (שורש ומשקל, בסיס וצורן)",
-    "desc": "7 שאלות מבגרויות 2017–2021, מהקלה אל הקשה. התלמידים לא רואים אותו ברשימות - משייכים אותו להם ב\"משימות לתלמידים\" (עברית - דקדוק).",
-    "chapters": 7,
-    "chaptersLabel": "שאלות",
-    "url": "ivrit-bagrut-tzurat-hashem.html?key=1"
-  },
-  {
     "key": "ivrit-bagrut-tzurat-hashem-student",
-    "pair": "ivrit-bagrut-tzurat-hashem-key",
     "byClaude": true,
     "class": "teacher",
     "grade": "יא",
@@ -1455,7 +1440,7 @@
     "category": "מבחנים",
     "icon": "📝",
     "title": "מבחן תצורת השם - שורש ומשקל, בסיס וצורן (גרסת תלמיד)",
-    "desc": "המבחן כמו שהתלמידים רואים אותו, בלי התשובות.",
+    "desc": "המבחן כמו שהתלמידים רואים אותו. התשובות אינן בדף: בודקים לפי גרסת המורה (PDF).",
     "chapters": 7,
     "chaptersLabel": "שאלות",
     "url": "ivrit-bagrut-tzurat-hashem.html"
