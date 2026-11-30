@@ -201,6 +201,8 @@ function doPost(e) {
       case 'boardOpen':       return json_(boardOpen_(data.title, data.page, data.room));
       case 'boardSet':        return json_(boardSet_(data.id, data.open === true, data.room));
       case 'attRoster':       return json_(attRoster_(data.cls));
+      case 'attHideSave':     return json_(attHideSave_(data.cls, data.text));
+      case 'attHideInfo':     return json_(attHideInfo_());
       case 'attDay':          return json_(attDay_(data.date));
       case 'attSave':         return json_(attSave_(data));
       case 'schedEditsGet':   return json_(schedEditsGet_());
@@ -1847,10 +1849,42 @@ var ATT_KEEP_DAYS = 45;
 function attRoster_(cls) {
   cls = normClass_(cls);
   if (MONITOR_CLASSES.indexOf(cls) < 0) return { ok: false, error: 'כיתה לא מוכרת' };
-  var r = roster_(cls), seen = {}, names = [];
-  Object.keys(r).forEach(function (h) { var n = r[h]; if (n && !seen[n]) { seen[n] = 1; names.push(n); } });
+  var r = roster_(cls), seen = {}, names = [], hide = attHide_(cls);
+  Object.keys(r).forEach(function (h) { var n = r[h]; if (n && !seen[n] && !attHidden_(n, hide)) { seen[n] = 1; names.push(n); } });
   names.sort(function (a, b) { return a.localeCompare(b, 'he'); });
   return { ok: true, cls: cls, names: names };
+}
+// תלמידים שנמצאים ברשימת הכיתה (בשביל כניסה עם ת"ז למבחנים), אבל לא לומדים אצל המורה בשיעורים שבמערכת -
+// למשל י"א 2 ברשימת י"א. המורה מדביק את השמות שלהם באזור האישי, והם לא מופיעים בנוכחות.
+// נשמר במאפיין ATTHIDE_<כיתה> (רק שמות, בלי תעודות זהות).
+function attHide_(cls) { var a = getJson_('ATTHIDE_' + normClass_(cls)); return Array.isArray(a) ? a : []; }
+function attHidden_(name, hide) {
+  return hide.some(function (h) {
+    if (stuNameMatch_(name, h)) return true;
+    var a = looseWords_(name), b = looseWords_(h);
+    if (a.length < 2 || b.length < 2) return false;
+    return a.length >= b.length ? containsAll_(a, b) : containsAll_(b, a);
+  });
+}
+function attHideSave_(cls, text) {
+  cls = normClass_(cls);
+  if (MONITOR_CLASSES.indexOf(cls) < 0) return { ok: false, error: 'כיתה לא מוכרת' };
+  var list = [];
+  String(text || '').split(/\r?\n/).forEach(function (line) {
+    var n = cleanName_(line).replace(/[\s,;|\t.\-–]+$/g, '').trim();
+    if (n.length >= 2 && n.split(/\s+/).length <= 6 && list.indexOf(n) < 0) list.push(n.slice(0, 60));
+  });
+  if (list.length > 80) return { ok: false, error: 'יותר מדי שמות (עד 80)' };
+  PropertiesService.getScriptProperties().setProperty('ATTHIDE_' + cls, JSON.stringify(list));
+  var r = roster_(cls), all = Object.keys(r).map(function (h) { return r[h]; });
+  var hidden = all.filter(function (n) { return attHidden_(n, list); });
+  var unmatched = list.filter(function (h) { return !all.some(function (n) { return attHidden_(n, [h]); }); });
+  return { ok: true, cls: cls, count: list.length, hidden: hidden.length, left: all.length - hidden.length, unmatched: unmatched.slice(0, 30) };
+}
+function attHideInfo_() {
+  var out = {};
+  MONITOR_CLASSES.forEach(function (c) { out[c] = attHide_(c).length; });
+  return { ok: true, counts: out };
 }
 function attDate_(d) { d = String(d || ''); return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : ''; }
 function attDay_(date) {

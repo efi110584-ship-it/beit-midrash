@@ -748,6 +748,15 @@
           '<div class="tt-btns"><button type="button" class="tt-btn tt-btn--primary" id="ttRosterSave">שמירת הרשימה</button><button type="button" class="tt-btn" id="ttRosterClear">מחיקת הרשימה של הכיתה</button></div>' +
           '<p class="tt-msg" id="ttRosterMsg" role="status" aria-live="polite"></p>' +
           '<p class="tt-note">תעודות הזהות לא נשמרות כמו שהן: השרת שומר רק "טביעת אצבע" מוצפנת של כל מספר, כדי לזהות את התלמיד. האתר לא מציג תעודות זהות בשום מקום, וגם התיבה כאן מתרוקנת אחרי השמירה. שמירה חדשה מחליפה את הרשימה הקודמת של אותה כיתה.</p>' +
+          '<h4 class="tt-h" style="font-size:1.05rem;margin-top:18px">🙈 תלמידים שלא יופיעו בנוכחות</h4>' +
+          '<p class="tt-sub">תלמידים שנמצאים ברשימה רק כדי להיכנס למבחנים עם ת"ז (למשל כיתה אחרת באותה שכבה), אבל לא לומדים אצלך בשיעורים שב"המערכת שלי". מדביקים את השמות שלהם - שם בכל שורה, בלי ת"ז. הם ימשיכו להיכנס למבחנים, ולא יופיעו בנוכחות.</p>' +
+          '<p class="tt-msg" id="ttHideNow" aria-live="polite"></p>' +
+          '<label for="ttHideCls" class="tt-label">כיתה</label>' +
+          '<select id="ttHideCls" class="tt-select"><option value="יא">כיתה י״א</option><option value="יב">כיתה י״ב</option></select>' +
+          '<label for="ttHideText" class="tt-label">שמות התלמידים - שם בכל שורה (ההדבקה מחליפה את הרשימה הקודמת; רשימה ריקה = כולם מופיעים)</label>' +
+          '<textarea id="ttHideText" class="tt-textarea" rows="5" autocomplete="off" spellcheck="false" placeholder="למשל: ישראל ישראלי"></textarea>' +
+          '<div class="tt-btns"><button type="button" class="tt-btn tt-btn--primary" id="ttHideSave">שמירה</button></div>' +
+          '<p class="tt-msg" id="ttHideMsg" role="status" aria-live="polite"></p>' +
           '<h4 class="tt-h" style="font-size:1.05rem;margin-top:18px">👤 חשבונות באזור האישי של התלמידים</h4>' +
           '<p class="tt-sub">התלמידים שברשימה נכנסים ל"האזור האישי שלי" עם ת"ז וסיסמה שהם בוחרים בכניסה הראשונה. תלמיד ששכח סיסמה - "איפוס", ובכניסה הבאה הוא יבחר סיסמה חדשה.</p>' +
           '<div class="tt-btns"><button type="button" class="tt-btn" id="ttAccShow">הצגת החשבונות</button></div>' +
@@ -1252,6 +1261,29 @@
         m.textContent = res && res.ok ? "✓ הרשימה נמחקה." : "המחיקה לא הצליחה.";
         loadRoster();
       }).catch(function(){ m.textContent = "אין חיבור לשרת כרגע. נסו שוב."; });
+    });
+
+    /* תלמידים שלא יופיעו בנוכחות (ATTHIDE_ בשרת) */
+    function loadHide(){
+      apiPost({ action:"attHideInfo", password:teacherToken() }).then(function(res){
+        if(handleAuthFailure(res)) return;
+        var now = document.getElementById("ttHideNow");
+        if(!res || !res.ok || !res.counts){ now.textContent = "האפשרות הזו תעבוד אחרי שתעדכנו את הסקריפט של Google לגרסה החדשה."; return; }
+        now.textContent = ["יא", "יב"].map(function(c){ var n = res.counts[c] || 0; return 'כיתה ' + (c === "יב" ? 'י"ב' : 'י"א') + ': ' + (n ? n + ' שמות מוסתרים מהנוכחות' : 'כולם מופיעים בנוכחות'); }).join(" · ");
+      }).catch(function(){});
+    }
+    loadHide();
+    document.getElementById("ttHideSave").addEventListener("click", function(){
+      var ta = document.getElementById("ttHideText"), m = document.getElementById("ttHideMsg"), b = this;
+      var cls = document.getElementById("ttHideCls").value;
+      b.disabled = true; m.textContent = "שומרים…";
+      apiPost({ action:"attHideSave", password:teacherToken(), cls:cls, text:ta.value }).then(function(res){
+        if(handleAuthFailure(res)) return;
+        if(!res || !res.ok){ m.textContent = (res && res.error) || "השמירה לא הצליחה. ייתכן שצריך לעדכן את הסקריפט של Google לגרסה החדשה."; return; }
+        ta.value = "";
+        m.textContent = res.count ? ("✓ נשמר. " + res.hidden + " תלמידים לא יופיעו בנוכחות, ו-" + res.left + " יופיעו." + (res.unmatched && res.unmatched.length ? " שמות שלא נמצאו ברשימת הכיתה (בדקו כתיב): " + res.unmatched.join(", ") : "")) : "✓ הרשימה נוקתה - כל התלמידים מופיעים בנוכחות.";
+        loadHide();
+      }).catch(function(){ m.textContent = "אין חיבור לשרת כרגע. נסו שוב."; }).then(function(){ b.disabled = false; });
     });
 
     /* חשבונות האזור האישי של התלמידים (my.html): מי פתח חשבון, ואיפוס סיסמה */
