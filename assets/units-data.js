@@ -650,6 +650,13 @@
         "teacherOnly": true
       },
       {
+        "title": "מבחן — דרכי תצורה: שורש ומשקל, בסיס וצורן",
+        "url": "ivrit-tetzura-exam.html",
+        "k": "מבחן דרכי תצורה שורש ומשקל בסיס וצורן צורן סופי משמעות המשקל משמעות הצורן תצורת השם בגרות",
+        "extra": true,
+        "teacherOnly": true
+      },
+      {
         "title": "תצורת השם — משקלים, צורנים ודרכי תצורה",
         "url": "ivrit-names-study.html",
         "k": "תצורת השם משקלים משקל צורן צורנים דרכי תצורה שם פעולה בעלי מקצוע מקום מחלות בסיס וצורן הלחם בסיסים",
@@ -1459,6 +1466,35 @@
     "chapters": 5,
     "chaptersLabel": "שאלות",
     "url": "ivrit-verbs-exam.html"
+  },
+  {
+    "key": "ivrit-tetzura-exam-key",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מורה",
+    "category": "עברית",
+    "icon": "🗝️",
+    "title": "מחוון - מבחן: דרכי תצורה",
+    "desc": "שורש ומשקל, בסיס וצורן, משמעות המשקל והצורן. חמש שאלות, 20 נקודות לכל שאלה. התלמידים לא רואים אותו ברשימות - משייכים אותו להם ב\"משימות לתלמידים\" (עברית - דקדוק).",
+    "chapters": 5,
+    "chaptersLabel": "שאלות",
+    "url": "ivrit-tetzura-exam.html?key=1"
+  },
+  {
+    "key": "ivrit-tetzura-exam-student",
+    "pair": "ivrit-tetzura-exam-key",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מבחן",
+    "category": "מבחנים",
+    "icon": "📝",
+    "title": "מבחן - דרכי תצורה (גרסת תלמיד)",
+    "desc": "המבחן כמו שהתלמידים רואים אותו, בלי התשובות: חמש שאלות ברמת בגרות, 20 נקודות לכל שאלה.",
+    "chapters": 5,
+    "chaptersLabel": "שאלות",
+    "url": "ivrit-tetzura-exam.html"
   },
   {
     "key": "ivrit-names-study-key",
