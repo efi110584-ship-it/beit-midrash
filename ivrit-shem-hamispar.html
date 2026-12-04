@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>שם המספר – סיכום לבגרות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F1E4;--card:#fff;--line:#E4DACB;--ink:#1F3A4D;--ink2:#4B6577;--navy:#16324A;--blue:#1F5F8B;--gold:#8A5C21;--goldbg:#FBF7EE;
+--ok:#1E7A46;--okbg:#E6F4EC;--bad:#B3261E;--badbg:#FBE9E7;--mid:#8A5A00;--midbg:#FFF3D6;--focus:#1857C4}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.65 "Heebo",system-ui,sans-serif;direction:rtl}
+a{color:var(--blue)}
+.bc{max-width:900px;margin:0 auto;padding:.6rem 16px 0;font-size:.85rem;color:var(--ink2)}
+.bc a{text-decoration:none}
+header{max-width:900px;margin:0 auto;padding:.6rem 16px .4rem}
+.eyebrow{font:600 .85rem "Heebo";color:var(--gold)}
+h1{font:900 1.9rem/1.25 "Frank Ruhl Libre",serif;color:var(--navy);margin:.2rem 0 .3rem}
+.sub{color:var(--ink2);margin:0}
+main{max-width:900px;margin:0 auto;padding:0 16px 3rem}
+.intro{background:var(--goldbg);border:1px solid #D8C9A3;border-radius:14px;padding:.8rem 1.1rem;margin:.8rem 0 1rem}
+.intro ol{margin:.3rem 0 0;padding-inline-start:1.3rem}
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1rem}
+.nav a{flex:1 1 140px;text-align:center;padding:.4rem .5rem;border:2px solid #C9D5EA;border-radius:10px;background:#fff;color:var(--navy);font-weight:700;text-decoration:none;font-size:.92rem}
+.nav a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #FFB86B;outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 10px rgba(31,58,77,.08);padding:1rem 1.2rem 1.2rem;margin:0 0 1.2rem;scroll-margin-top:12px}
+.card h2{display:flex;align-items:center;gap:.5rem;margin:0 0 .5rem;font:800 1.35rem "Heebo";color:var(--navy)}
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;font-size:1.05rem}
+.tag{display:inline-block;font:700 .82rem "Heebo";color:#fff;border-radius:6px;padding:.05rem .6rem;margin:.7rem 0 .35rem}
+.tag.r{background:var(--navy)}.tag.e{background:var(--gold)}.tag.p{background:var(--ok)}
+.key{background:#EEF4FA;border:2px solid #BFD3E8;border-radius:12px;padding:.55rem .9rem;margin:.4rem 0;font-size:1.03rem}
+.warn{color:var(--bad)}
+.steps,.pts{margin:.3rem 0;padding-inline-start:1.3rem}
+.pts li{margin:.2rem 0}
+.tblwrap{overflow-x:auto;margin:.5rem 0}
+table.num{border-collapse:collapse;width:100%;min-width:420px;font-size:.98rem}
+table.num th{background:#EEF2F8;color:#14284B;padding:.35rem .5rem;border:1px solid #D3DAE6;text-align:right}
+table.num td{border:1px solid #E1E6EE;padding:.3rem .5rem}
+table.num td:first-child{font-weight:800;color:var(--blue);width:3rem;text-align:center}
+.ex{background:var(--goldbg);border-inline-start:5px solid #C99A4C;border-radius:10px;padding:.6rem .9rem}
+.ex .q{font-size:1.05rem}
+.ex ol{margin:.3rem 0 0;padding-inline-start:1.3rem}
+.src{display:inline-block;font:500 .78rem "Heebo";color:#6B5B3E;background:#F3E7D2;border-radius:6px;padding:0 .45rem;margin-inline-start:.35rem;white-space:nowrap}
+.src.own{background:#EEF0F3;color:#5B6774}
+.qsrc{font:600 .85rem "Heebo";color:var(--gold);margin:.2rem 0}
+.items{list-style:none;margin:.3rem 0 0;padding:0;counter-reset:i}
+.it{counter-increment:i;border:1px solid #E6E1D6;border-radius:12px;padding:.6rem .8rem;margin:0 0 .6rem;background:#FFFEFB}
+.it .qq{position:relative;padding-inline-start:1.7rem}
+.it .qq:before{content:counter(i);position:absolute;inset-inline-start:0;top:.05rem;width:1.35rem;height:1.35rem;border-radius:50%;background:#DCE6F2;color:var(--navy);font:800 .8rem/1.35rem "Heebo";text-align:center}
+.it b,.passage b{font-family:"Frank Ruhl Libre",serif;font-size:1.12em;color:var(--navy);background:#FFF2A8;padding:0 .2rem;border-radius:3px}
+.row{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.45rem}
+.row input{flex:1 1 220px;min-height:44px;font:inherit;font-size:1.05rem;padding:.3rem .6rem;border:2px solid #C9D5EA;border-radius:10px;background:#FDFEFF}
+button{font:inherit;cursor:pointer}
+.chk{min-height:44px;padding:.3rem 1rem;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700}
+.opt{min-height:44px;padding:.25rem .9rem;border-radius:10px;border:2px solid #C9D5EA;background:#fff;color:var(--ink);font:700 1.12rem "Frank Ruhl Libre",serif}
+.opt.ok{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.it.done input{border-color:var(--ok);background:var(--okbg)}
+.fb{margin-top:.45rem;padding:.4rem .7rem;border-radius:10px;font-size:.96rem;display:none}
+.fb.ok{display:block;background:var(--okbg);color:#145233}
+.fb.mid{display:block;background:var(--midbg);color:#6B4500}
+.fb.bad{display:block;background:var(--badbg);color:#8A1C15}
+.score{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff;border-radius:0 0 12px 12px;padding:.35rem .9rem;margin:0 0 .8rem;font-weight:700;display:flex;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+.score button{background:transparent;border:1px solid #9FB6CC;color:#fff;border-radius:8px;padding:0 .6rem;font-size:.85rem}
+.pb.done input{border-color:var(--ok);background:var(--okbg)}
+.passage{line-height:2.4;font-size:1.04rem}
+.pb{display:inline-flex;align-items:center;gap:.25rem;flex-wrap:wrap;vertical-align:middle}
+.pb input{width:11.5rem;min-height:38px;font:inherit;font-size:.98rem;padding:.1rem .45rem;border:2px solid #C9D5EA;border-radius:8px;line-height:1.4}
+.pb .chk{min-height:38px;padding:0 .6rem}
+.pb .fb{display:none;margin:0;padding:.1rem .5rem;font-size:.88rem;line-height:1.5}
+.pb .fb.ok,.pb .fb.mid,.pb .fb.bad{display:inline-block}
+/* teacher */
+.ans{display:inline-block;margin-top:.35rem;background:var(--okbg);color:var(--ok);font-weight:800;border-radius:8px;padding:.1rem .6rem}
+.ans .w{font-weight:400;color:#145233}
+.opts-t span{display:inline-block;border:2px solid #D7DEE8;border-radius:8px;padding:0 .5rem;margin:.25rem 0 0 .3rem;font:700 1.05rem "Frank Ruhl Libre",serif}
+.opts-t span.c{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.tbox{border:2px dashed #C48A2C;background:#FFF8EA;border-radius:12px;padding:.5rem .9rem;margin:.8rem 0 0}
+.tbox h3{margin:0 0 .2rem;font:800 1rem "Heebo";color:var(--gold)}
+.tbox ul{margin:.2rem 0;padding-inline-start:1.2rem}
+.notes h3{font:800 1.05rem "Heebo";color:var(--navy);margin:.8rem 0 .2rem}
+.notes ul{margin:.2rem 0;padding-inline-start:1.2rem}
+.switch{display:inline-block;margin:.4rem 0;padding:.3rem .8rem;border-radius:10px;background:var(--navy);color:#fff;text-decoration:none;font-weight:700}
+table.k{border-collapse:collapse;width:100%;font-size:.95rem;margin:.4rem 0}
+table.k th,table.k td{border:1px solid #E1E6EE;padding:.3rem .5rem;text-align:right;vertical-align:top}
+table.k th{background:#EEF2F8}
+.s-ok{color:var(--ok);font-weight:700}.s-bad{color:var(--bad);font-weight:700}
+@media(max-width:600px){h1{font-size:1.5rem}.card{padding:.8rem .8rem 1rem}.pb input{width:9.5rem}}
+@media print{.score,.nav,.chk{display:none}.card{box-shadow:none;break-inside:auto}.it{break-inside:avoid}}
+</style>
+</head>
+<body>
+<nav class="bc" aria-label="נתיב ניווט"><a href="index.html">הכיתה הדיגיטלית</a> › <a href="index.html#tab-ya">כיתה י"א</a> › <span>שם המספר – סיכום ותרגול</span></nav>
+
+<header><div class="eyebrow">עברית · בגרות 11281 · פרק א – שם המספר (חובה)</div>
+<h1>שם המספר – סיכום ותרגול</h1>
+<p class="sub">כלל קצר ← דוגמה מהבגרות ← תרגול. לפי מיקוד תשפ"ז.</p></header><main>
+<div class="score" aria-live="polite"><span>תשובות נכונות: <span id="scoreN">0 / 0</span></span><button type="button" id="resetAll">התחלה מחדש</button></div>
+<div class="intro"><b>לפני כל מספר – ארבע שאלות, לפי הסדר:</b><ol>
+<li><b>מה שם העצם הנספר?</b> אין שם עצם? – תאריך, שנה, גיל, "מספר"... (נושאים 5–6).</li>
+<li><b>זכר או נקבה?</b> מעבירים ליחיד ואומרים "זה" / "זאת".</li>
+<li><b>מונה, סודר או סתמי?</b> כמה? – מונה. איזה במקום? – סודר. זהות, לא כמות? – סתמי.</li>
+<li><b>יש ה' הידיעה אחרי המספר?</b> – צורת נסמך (שלושת הספרים).</li></ol>
+<p style="margin:.4rem 0 0">כשאות השימוש מודגשת יחד עם המספר (<b>ב־3</b>) – כותבים גם אותה: <b>בשלושה</b>. שאלות שהתשובה בהן תלויה בניקוד – בוחרים, לא מקלידים.</p></div>
+<nav class="nav" aria-label="נושאים"><a href="#t1">1. זכר או נקבה?</a><a href="#t2">2. 1 עד 10 – נפרד ונסמך</a><a href="#t3">3. 11 עד 19</a><a href="#t4">4. מספרים גדולים</a><a href="#t5">5. תמיד זכר: תאריכים, פי, אחוזים, אלפים</a><a href="#t6">6. תמיד נקבה: ספירה סתמית, שנים, גיל</a><a href="#t7">7. מספר סודר</a><a href="#t8">8. ניקוד ו, כ, ל, ב לפני שם המספר</a><a href="#quiz">בוחן מסכם</a></nav>
+<section class="card" id="t1"><h2><span class="n">1</span> זכר או נקבה?</h2>
+<span class="tag r">הכלל</span><p>שם המספר <b>מתאים במינו לשם העצם הנספר</b>. לכן לפני כל מספר בודקים את שם העצם.</p>
+<ol class="steps"><li>מעבירים את שם העצם ל<b>יחיד</b>.</li><li>אומרים "<b>זה</b> ___" (זכר) או "<b>זאת</b> ___" (נקבה).</li></ol>
+<p class="warn">לא קובעים לפי הסיומת: <b>לילה</b> – זה לילה (ז); <b>שולחנות</b> – זה שולחן (ז); <b>מחנות</b> – זה מחנה (ז); <b>שנים</b> – זאת שנה (נ); <b>ערים</b> – זאת עיר (נ).</p>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q">"ליריד הגיעו כ־45 <b>מעסיקים</b>." <span class="src">קיץ 2018</span></div><ol><li>יחיד: מעסיק</li><li>זה מעסיק ← <b>זכר</b></li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>קבעו את מין שם העצם המודגש.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;זכר&quot;, &quot;why&quot;: &quot;יחיד: מחנה ← זה מחנה. הסיומת ־ות מטעה.&quot;, &quot;hint&quot;: &quot;העבירו ליחיד ואמרו \&quot;זה\&quot; או \&quot;זאת\&quot;.&quot;}"><div class="qq">הסוכנות שולחת מדריכים ל־196 <b>מחנות</b> קיץ. <span class="src">קיץ 2017</span></div><div class="row"><button type="button" class="opt" data-v="זכר">זכר</button><button type="button" class="opt" data-v="נקבה">נקבה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;זכר&quot;, &quot;why&quot;: &quot;יחיד: תחום ← זה תחום.&quot;, &quot;hint&quot;: &quot;מה היחיד של \&quot;תחומי\&quot;?&quot;}"><div class="qq">בתוכנית הלימודים יש 16 <b>תחומי</b> התמחות. <span class="src">אוגוסט 2018</span></div><div class="row"><button type="button" class="opt" data-v="זכר">זכר</button><button type="button" class="opt" data-v="נקבה">נקבה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;נקבה&quot;, &quot;why&quot;: &quot;יחיד: עיר ← זאת עיר. אין ־ה בסוף, ובכל זאת נקבה.&quot;, &quot;hint&quot;: &quot;אומרים \&quot;זה עיר\&quot; או \&quot;זאת עיר\&quot;?&quot;}"><div class="qq">3 <b>הערים</b> המובילות הן רמת גן, פתח תקווה וגבעתיים. <span class="src">חורף 2020</span></div><div class="row"><button type="button" class="opt" data-v="זכר">זכר</button><button type="button" class="opt" data-v="נקבה">נקבה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;נקבה&quot;, &quot;why&quot;: &quot;יחיד: שיטה ← זאת שיטה.&quot;, &quot;hint&quot;: &quot;העבירו ליחיד.&quot;}"><div class="qq">הכותבת מציגה את 4 <b>השיטות</b> העיקריות לזיהוי חדשות כזב. <span class="src">קיץ 2019</span></div><div class="row"><button type="button" class="opt" data-v="זכר">זכר</button><button type="button" class="opt" data-v="נקבה">נקבה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;זכר&quot;, &quot;why&quot;: &quot;יחיד: לילה ← זה לילה. ־ה בסוף, ובכל זאת זכר.&quot;, &quot;hint&quot;: &quot;אומרים \&quot;זה לילה\&quot; או \&quot;זאת לילה\&quot;?&quot;}"><div class="qq">החג נמשך שמונה <b>לילות</b>. <span class="src own">משפט לתרגול</span></div><div class="row"><button type="button" class="opt" data-v="זכר">זכר</button><button type="button" class="opt" data-v="נקבה">נקבה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="t2"><h2><span class="n">2</span> 1 עד 10 – נפרד ונסמך</h2>
+<span class="tag r">הכלל</span><p><b>צורת נפרד</b> – הצורה הרגילה: <b>שלושה</b> ספרים, <b>שלוש</b> מחברות.<br>
+<b>צורת נסמך</b> – המספר צמוד לשם עצם <b>מיודע</b> שבא אחריו (עם ה' הידיעה): <b>שלושת</b> הספרים, <b>שלוש</b> המחברות.</p>
+<p>ב־3–10: לזכר – המספר <b>עם ה'</b> (שלושה); לנקבה – <b>בלי ה'</b> (שלוש). את האות <b>ת'</b> מוסיפים רק לנסמך של <b>זכר</b>; בנקבה הכתיב לא משתנה.</p>
+<div class="tblwrap"><table class="num">
+<tr><th></th><th>זכר – נפרד</th><th>זכר – נסמך</th><th>נקבה – נפרד</th><th>נקבה – נסמך</th></tr>
+<tr><td>1</td><td>אחד</td><td>אַחַד־</td><td>אחת</td><td>אַחַת־</td></tr>
+<tr><td>2</td><td>שניים</td><td>שני־</td><td>שתיים</td><td>שתי־</td></tr>
+<tr><td>3</td><td>שלושה</td><td>שלושת־</td><td>שלוש</td><td>שלוש־</td></tr>
+<tr><td>4</td><td>ארבעה</td><td>ארבעת־</td><td>ארבע</td><td>ארבע־</td></tr>
+<tr><td>5</td><td>חמישה</td><td>חמשת־</td><td>חמש</td><td>חמש־</td></tr>
+<tr><td>6</td><td>שישה</td><td>ששת־</td><td>שש</td><td>שש־</td></tr>
+<tr><td>7</td><td>שבעה</td><td>שבעת־</td><td>שבע</td><td>שבע־</td></tr>
+<tr><td>8</td><td>שְׁמוֹנָה</td><td>שמונת־</td><td>שְׁמוֹנֶה</td><td>שְׁמוֹנֶה־</td></tr>
+<tr><td>9</td><td>תשעה</td><td>תשעת־</td><td>תשע</td><td>תשע־</td></tr>
+<tr><td>10</td><td>עשרה</td><td>עשרת־</td><td>עשר</td><td>עשר־</td></tr>
+</table></div>
+<ul class="pts"><li><b>1</b> בא <b>אחרי</b> שם העצם: ספר אחד, מחברת אחת. "אחד מתוך" – נסמך: <b>אַחַד</b> הקורסים, <b>אַחַת</b> התעשיות.</li>
+<li><b>2</b> לפני שם העצם – <b>שני / שתי</b> (שני ספרים, שתי מחברות); בלי שם עצם אחריו – <b>שניים / שתיים</b>.</li>
+<li><b>8</b> – הכתיב זהה, ההבדל בניקוד בלבד: <b>שְׁמוֹנָה</b> (קמץ) לזכר, <b>שְׁמוֹנֶה</b> (סגול) לנקבה. גם שְׁמוֹנֶה מסתיימת בה"א – לכן ה"א לבדה לא מסמנת זכר.</li>
+<li><b>10</b> – <b>עשרה</b> היא לזכר (עשרה ספרים), <b>עשר</b> לנקבה (עשר מחברות).</li></ul>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q">"הכותבת מציגה את <b>4</b> השיטות העיקריות." <span class="src">קיץ 2019</span></div><ol><li>שם העצם: השיטות ← זאת שיטה ← <b>נקבה</b></li><li>יש ה' הידיעה ← נסמך</li><li>נקבה נסמך – הכתיב לא משתנה ← <b>ארבע</b> השיטות</li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>כתבו במילים את המספרים המודגשים, או הקיפו את הצורה הנכונה.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שישה&quot;, &quot;why&quot;: &quot;זה מאמר ← זכר, נפרד ← עם ה'.&quot;, &quot;hint&quot;: &quot;מאמר – זכר או נקבה? לזכר ב־3–10 המספר עם ה'.&quot;, &quot;err&quot;: {&quot;שש&quot;: &quot;שש – לנקבה. מאמר הוא זכר.&quot;}}"><div class="qq">קראנו <b>6</b> מאמרים. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שלוש&quot;, &quot;acc&quot;: [&quot;שלוש הערים&quot;], &quot;why&quot;: &quot;זאת עיר ← נקבה; מיודע ← נסמך; בנקבה אין ת'.&quot;, &quot;hint&quot;: &quot;עיר – נקבה. ת' מוסיפים רק לזכר.&quot;, &quot;err&quot;: {&quot;שלושת&quot;: &quot;שלושת – נסמך של זכר. עיר היא נקבה.&quot;, &quot;שלושת הערים&quot;: &quot;שלושת – נסמך של זכר. עיר היא נקבה.&quot;}}"><div class="qq"><b>3</b> הערים המובילות הן רמת גן, פתח תקווה וגבעתיים. <span class="src">חורף 2020</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;חמש&quot;, &quot;acc&quot;: [&quot;חמש ההרצאות&quot;], &quot;why&quot;: &quot;זאת הרצאה ← נקבה ← בלי ת': חמש ההרצאות.&quot;, &quot;hint&quot;: &quot;הרצאה – זכר או נקבה?&quot;}"><div class="qq">מצאו את השגיאה ותקנו: "שמענו את <b>חמשת</b> ההרצאות." <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;אַחַד&quot;, &quot;why&quot;: &quot;\&quot;אחד מתוך הקורסים\&quot; – לפני שם עצם מיודע ← נסמך: אַחַד.&quot;, &quot;hint&quot;: &quot;אחרי המספר בא שם עצם מיודע. זה נפרד או נסמך?&quot;}"><div class="qq">הקיפו: <b>אֶחָד / אַחַד</b> הקורסים החדשים שיילמדו בשנה זו יעסוק בתופעת חדשות הכזב. <span class="src">קיץ 2019</span></div><div class="row"><button type="button" class="opt" data-v="אֶחָד">אֶחָד</button><button type="button" class="opt" data-v="אַחַד">אַחַד</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;שְׁמוֹנָה&quot;, &quot;why&quot;: &quot;זה חודש ← זכר ← שְׁמוֹנָה (קמץ).&quot;, &quot;hint&quot;: &quot;חודש – זכר או נקבה? קמץ לזכר, סגול לנקבה.&quot;}"><div class="qq">הקיפו: הבחירות לכנסת הראשונה נערכו כ־<b>שְׁמוֹנֶה / שְׁמוֹנָה</b> חודשים לאחר קום המדינה. <span class="src">אוגוסט 2019</span></div><div class="row"><button type="button" class="opt" data-v="שְׁמוֹנֶה">שְׁמוֹנֶה</button><button type="button" class="opt" data-v="שְׁמוֹנָה">שְׁמוֹנָה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="t3"><h2><span class="n">3</span> 11 עד 19</h2>
+<span class="tag r">הכלל</span><div class="key">מסתכלים על המילה <b>האחרונה</b>: <b>עשר</b> = זכר &nbsp;|&nbsp; <b>עשרה</b> = נקבה.<br>המילה הראשונה בנויה כמו ב־3–10 (זכר עם ה', נקבה בלי ה').</div>
+<div class="tblwrap"><table class="num">
+<tr><th></th><th>זכר</th><th>נקבה</th></tr>
+<tr><td>11</td><td>אחד עשר</td><td>אחת עשרה</td></tr>
+<tr><td>12</td><td>שנים עשר</td><td>שתים עשרה</td></tr>
+<tr><td>13</td><td>שלושה עשר</td><td>שלוש עשרה</td></tr>
+<tr><td>14</td><td>ארבעה עשר</td><td>ארבע עשרה</td></tr>
+<tr><td>15</td><td>חמישה עשר</td><td>חמש עשרה</td></tr>
+<tr><td>16</td><td>שישה עשר</td><td>שש עשרה</td></tr>
+<tr><td>17</td><td>שבעה עשר</td><td>שבע עשרה</td></tr>
+<tr><td>18</td><td>שְׁמוֹנָה עָשָׂר</td><td>שְׁמוֹנֶה עֶשְׂרֵה</td></tr>
+<tr><td>19</td><td>תשעה עשר</td><td>תשע עשרה</td></tr>
+</table></div>
+<ul class="pts"><li><b>12</b>: שנים / שתים – עם <b>י' אחת</b> (לא "שניים עשר", לא "שתיים עשרה").</li>
+<li>לא "שלושה עשרה" ולא "שלוש עשר" – שתי המילים חייבות להתאים לאותו מין.</li></ul>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q">"בתוכנית הלימודים של החינוך המקצועי בגרמניה יש <b>16</b> תחומי התמחות." <span class="src">אוגוסט 2018</span></div><ol><li>זה תחום ← <b>זכר</b></li><li>המילה האחרונה לזכר: עשר; הראשונה עם ה': שישה</li><li>← <b>שישה עשר</b></li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>כתבו במילים את המספרים המודגשים, או הקיפו את הצורה הנכונה.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;ארבע עשרה&quot;, &quot;why&quot;: &quot;זאת שאלה ← נקבה ← ארבע עשרה.&quot;, &quot;hint&quot;: &quot;שאלה – נקבה. מה המילה האחרונה לנקבה?&quot;, &quot;err&quot;: {&quot;ארבעה עשר&quot;: &quot;ארבעה עשר – לזכר. שאלה היא נקבה.&quot;, &quot;ארבעה עשרה&quot;: &quot;שתי המילים צריכות להתאים לאותו מין. לנקבה: ארבע עשרה.&quot;}}"><div class="qq">במבחן היו <b>14</b> שאלות. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שנים עשר&quot;, &quot;why&quot;: &quot;זה חודש ← זכר ← שנים עשר (י' אחת).&quot;, &quot;hint&quot;: &quot;חודש – זכר. שימו לב לכתיב של 12.&quot;}"><div class="qq">בשנה יש <b>12</b> חודשים. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שתים עשרה&quot;, &quot;why&quot;: &quot;זאת שעה ← נקבה ← שתים עשרה (י' אחת).&quot;, &quot;hint&quot;: &quot;שעה – נקבה. שימו לב לכתיב של 12.&quot;}"><div class="qq">היום נמשך <b>12</b> שעות. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;שְׁמוֹנָה עָשָׂר&quot;, &quot;why&quot;: &quot;זה פרק ← זכר ← שְׁמוֹנָה (קמץ) עָשָׂר.&quot;, &quot;hint&quot;: &quot;פרק – זכר. גם המילה הראשונה וגם האחרונה צריכות להיות בזכר.&quot;}"><div class="qq">הקיפו: בספר יש <b>18</b> פרקים. <span class="src own">משפט לתרגול</span></div><div class="row"><button type="button" class="opt" data-v="שְׁמוֹנֶה עֶשְׂרֵה">שְׁמוֹנֶה עֶשְׂרֵה</button><button type="button" class="opt" data-v="שְׁמוֹנָה עָשָׂר">שְׁמוֹנָה עָשָׂר</button><button type="button" class="opt" data-v="שְׁמוֹנֶה עָשָׂר">שְׁמוֹנֶה עָשָׂר</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שבע עשרה&quot;, &quot;why&quot;: &quot;זאת שורה ← נקבה ← שבע עשרה.&quot;, &quot;hint&quot;: &quot;שורה – זכר או נקבה?&quot;}"><div class="qq">החיבור צריך להיות באורך <b>17</b> שורות לפחות. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="t4"><h2><span class="n">4</span> מספרים גדולים</h2>
+<span class="tag r">הכלל</span><div class="key"><b>אלף</b> ו<b>מיליון</b> – תמיד <b>זכר</b>. &nbsp; <b>מאה</b> – תמיד <b>נקבה</b>. &nbsp; את <b>האחדות</b> בסוף סופרים לפי שם העצם.</div>
+<ul class="pts"><li>מאות: מאה, מאתיים, שלוש מאות ... שְׁמוֹנֶה מאות, תשע מאות.</li>
+<li>אלפים: אלף, אלפיים, שלושת אלפים ... עשרת אלפים, אחד עשר אלף, ארבעים וחמישה אלף.</li>
+<li>מיליונים: מיליון, שני מיליון, שלושה מיליון, ארבעים וחמישה מיליון.</li>
+<li>מחלקים לפי הפסיק: מה שלפני "אלף" מתאים ל"אלף" (זכר), והחלק האחרון מתאים לשם העצם. ו' החיבור באה לפני המילה האחרונה בכל חלק.</li></ul>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q"><b>11,656</b> מודעות <span class="src own">דוגמה</span></div><ol><li>[11] אלף ← אלף זכר ← <b>אחד עשר אלף</b></li><li>[600] ← מאה נקבה ← <b>שש מאות</b></li><li>[56] מודעות ← זאת מודעה ← נקבה ← <b>חמישים ושש</b></li><li>← <b>אחד עשר אלף שש מאות חמישים ושש</b></li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>כתבו במילים את המספרים המודגשים.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;ארבעת אלפים&quot;, &quot;why&quot;: &quot;אלף – זכר; 3–10 לפני \&quot;אלפים\&quot; באים בנסמך: ארבעת אלפים.&quot;, &quot;hint&quot;: &quot;אלף הוא זכר. 3–10 לפני \&quot;אלפים\&quot; באים בצורת נסמך.&quot;}"><div class="qq">ליריד הגיעו כ־<b>4,000</b> מבקרים. <span class="src">קיץ 2018</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;מאה תשעים ושישה&quot;, &quot;pre&quot;: &quot;ל&quot;, &quot;why&quot;: &quot;100 = מאה; 96 – לפי שם העצם: זה מחנה (ז) ← תשעים ושישה.&quot;, &quot;hint&quot;: &quot;מחנה – זכר. החלק האחרון מתאים לשם העצם.&quot;}"><div class="qq">הסוכנות היהודית שולחת מדריכים <b>ל־196</b> מחנות קיץ. <span class="src">קיץ 2017</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;ארבע מאות שלושים וארבעה אלף&quot;, &quot;pre&quot;: &quot;מ&quot;, &quot;why&quot;: &quot;הכול סופר אלפים: 400 ← ארבע מאות (מאה נקבה); 34 ← לפי אלף (זכר) ← שלושים וארבעה.&quot;, &quot;hint&quot;: &quot;מה בא אחרי 434? \&quot;אלף\&quot; – זכר. ו\&quot;מאה\&quot; – נקבה.&quot;, &quot;err&quot;: {&quot;ארבע מאות שלושים וארבע אלף&quot;: &quot;34 מתאים ל\&quot;אלף\&quot;, שהוא זכר: שלושים וארבעה.&quot;}}"><div class="qq">מספר האזרחים שהשתתפו בבחירות היה יותר <b>מ־434,000</b>. <span class="src">אוגוסט 2019</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;מאתיים חמישים וארבע&quot;, &quot;pre&quot;: &quot;ב&quot;, &quot;why&quot;: &quot;זאת עיר ← נקבה ← חמישים וארבע.&quot;, &quot;hint&quot;: &quot;עיר – נקבה. מה הצורה של 4 לנקבה?&quot;, &quot;err&quot;: {&quot;מאתיים חמישים וארבעה&quot;: &quot;ארבעה – לזכר. עיר היא נקבה.&quot;}}"><div class="qq">ערבי כישלונות נערכים כיום <b>ב־254</b> ערים שונות ברחבי העולם. <span class="src">חורף 2021</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שישים ושבעה&quot;, &quot;acc&quot;: [&quot;שישים ושבעה מיליון&quot;], &quot;pre&quot;: &quot;מ&quot;, &quot;why&quot;: &quot;המספר סופר מיליונים – מיליון זכר ← שישים ושבעה.&quot;, &quot;hint&quot;: &quot;מה בא מיד אחרי 67? חבילות או מיליון?&quot;, &quot;err&quot;: {&quot;שישים ושבע&quot;: &quot;67 סופר את \&quot;מיליון\&quot;, שהוא זכר.&quot;, &quot;שישים ושבע מיליון&quot;: &quot;67 סופר את \&quot;מיליון\&quot;, שהוא זכר.&quot;}}"><div class="qq">בשנת 2018 הגיעו לארץ יותר <b>מ־67</b> מיליון חבילות. <span class="src">חורף 2020</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="t5"><h2><span class="n">5</span> תמיד זכר: תאריכים, פי, אחוזים, אלפים</h2>
+<span class="tag r">הכלל</span><div class="key">תאריך בחודש (היום), <b>פי</b>, <b>אחוז</b>, <b>אלף</b> – תמיד <b>זכר</b>.</div>
+<ul class="pts"><li><b>תאריך:</b> שם העצם הנסתר הוא "יום" – מספר מונה בזכר: בעשרה ביולי, בשלושה עשר בנובמבר, בשניים בספטמבר. <span class="warn">לא "בעשירי ביולי" – זה מספר סודר.</span></li>
+<li><b>פי:</b> פי שניים, פי שלושה, פי עשרה, פי שנים עשר. <span class="warn">לא "פי שתיים".</span></li>
+<li><b>אחוז:</b> שישה עשר אחוז, ארבעים ושלושה אחוזים. <span class="warn">לא "שש עשרה אחוז".</span></li></ul>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q">"<b>ב־13</b> בנובמבר בשנה שעברה התקיים יריד התעסוקה." <span class="src">קיץ 2018</span></div><ol><li>תאריך ← היום ← <b>זכר</b></li><li>מספר מונה (לא סודר)</li><li>← <b>בשלושה עשר</b> בנובמבר</li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>כתבו במילים את המספרים המודגשים, כולל אות השימוש, או הקיפו את הצורה הנכונה.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שלושה&quot;, &quot;pre&quot;: &quot;ב&quot;, &quot;why&quot;: &quot;תאריך ← יום ← זכר ← בשלושה.&quot;, &quot;hint&quot;: &quot;בתאריך שם העצם הנסתר הוא \&quot;יום\&quot;.&quot;, &quot;err&quot;: {&quot;בשלישי&quot;: &quot;שלישי – מספר סודר. בתאריך כותבים מספר מונה.&quot;, &quot;בשלוש&quot;: &quot;תאריך – זכר (יום).&quot;}}"><div class="qq">סקר שפורסם <b>ב־3</b> בנובמבר... <span class="src">אוגוסט 2017</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;עשרים וחמישה&quot;, &quot;pre&quot;: &quot;ב&quot;, &quot;why&quot;: &quot;תאריך ← זכר ← עשרים וחמישה.&quot;, &quot;hint&quot;: &quot;תאריך – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;בעשרים וחמש&quot;: &quot;תאריך – זכר: עשרים וחמישה.&quot;}}"><div class="qq"><b>ב־25</b> בינואר 1949 נערכו הבחירות לכנסת הראשונה. <span class="src">אוגוסט 2019</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שלושה&quot;, &quot;acc&quot;: [&quot;פי שלושה&quot;], &quot;why&quot;: &quot;אחרי פי – תמיד זכר.&quot;, &quot;hint&quot;: &quot;פי – תמיד זכר.&quot;, &quot;err&quot;: {&quot;שלוש&quot;: &quot;אחרי פי – תמיד זכר: שלושה.&quot;, &quot;פי שלוש&quot;: &quot;אחרי פי – תמיד זכר: שלושה.&quot;}}"><div class="qq">שיעור התלמידים בכיתה ד' גדול פי <b>3</b> ויותר משיעורם בכיתה י"ב. <span class="src">קיץ 2017</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שלושה עשר&quot;, &quot;acc&quot;: [&quot;שלושה עשר אחוז&quot;], &quot;why&quot;: &quot;זה אחוז ← זכר ← שלושה עשר.&quot;, &quot;hint&quot;: &quot;אחוז – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;שלוש עשרה&quot;: &quot;אחוז הוא זכר: שלושה עשר.&quot;}}"><div class="qq">רק <b>13</b> אחוז מבעלי זכות ההצבעה לא מימשו את זכותם. <span class="src">אוגוסט 2019</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;בִּשְׁנַיִם&quot;, &quot;why&quot;: &quot;תאריך ← יום ← זכר ← שניים.&quot;, &quot;hint&quot;: &quot;בתאריך – זכר או נקבה?&quot;}"><div class="qq">הקיפו: אנו מקווים ששנת הלימודים תחל <b>בִּשְׁתַּיִם / בִּשְׁנַיִם</b> בספטמבר. <span class="src">אוגוסט 2018</span></div><div class="row"><button type="button" class="opt" data-v="בִּשְׁתַּיִם">בִּשְׁתַּיִם</button><button type="button" class="opt" data-v="בִּשְׁנַיִם">בִּשְׁנַיִם</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="t6"><h2><span class="n">6</span> תמיד נקבה: ספירה סתמית, שנים, גיל</h2>
+<span class="tag r">הכלל</span><div class="key"><b>ספירה סתמית</b> – המספר מציין <b>זהות</b> ולא כמות ← <b>נקבה</b>.<br>
+בדיקה: מציבים "<b>מספר</b>" באמצע. קו 21 = קו מספר 21 ← קו <b>עשרים ואחת</b>; אולם 1 = אולם מספר 1 ← אולם <b>אחת</b>.</div>
+<ul class="pts"><li><b>שנים:</b> שנה – נקבה: בשנת אלפיים ושמונה עשרה, בשנת אלף תשע מאות ארבעים ושמונה.</li>
+<li><b>גיל:</b> "בן 16" = בן 16 שנים ← נקבה: בן שש עשרה (<b>גם לבן</b>), בת שבע עשרה, בגיל אחת עשרה.</li>
+<li><b>פעמים:</b> פעם – נקבה: שלוש פעמים.</li>
+<li class="warn">יוצא מן הכלל: כשמופיע שם עצם זכר – לפיו: <b>בן שלושה חודשים</b> (זה חודש).</li></ul>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q">"היריד התקיים בגני התערוכה, באולם <b>11</b>." <span class="src">קיץ 2018</span></div><ol><li>אולם 11 = אולם מספר 11 ← זהות, לא כמות ← <b>ספירה סתמית</b></li><li>← נקבה ← <b>אחת עשרה</b></li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>כתבו במילים את המספרים המודגשים.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;אחת&quot;, &quot;why&quot;: &quot;מספר 1 – זהות, לא כמות ← סתמי ← נקבה.&quot;, &quot;hint&quot;: &quot;זו כמות או זהות?&quot;, &quot;err&quot;: {&quot;אחד&quot;: &quot;זו ספירה סתמית – בנקבה.&quot;}}"><div class="qq">ארצות הברית היא מעצמת הקניות מספר <b>1</b> בעולם. <span class="src">חורף 2020</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שתיים&quot;, &quot;why&quot;: &quot;טקסט מספר 2 ← סתמי ← נקבה.&quot;, &quot;hint&quot;: &quot;מופיעה המילה \&quot;מספר\&quot; – מה זה אומר?&quot;, &quot;err&quot;: {&quot;שניים&quot;: &quot;זו ספירה סתמית – בנקבה.&quot;, &quot;שתים&quot;: &quot;בלי שם עצם אחריו כותבים שתיים.&quot;}}"><div class="qq">בטקסט מספר <b>2</b> הכותבת מציגה שיטות לזיהוי חדשות כזב. <span class="src">קיץ 2019</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;אלפיים ושמונה עשרה&quot;, &quot;why&quot;: &quot;שנה – נקבה ← שמונה עשרה (נקבה).&quot;, &quot;hint&quot;: &quot;שנה – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;אלפיים ושמונה עשר&quot;: &quot;שנה היא נקבה: שמונה עשרה.&quot;}}"><div class="qq">נמשיך לקדם את תעסוקת המבוגרים גם בשנת <b>2018</b>. <span class="src">קיץ 2018</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;אחת עשרה&quot;, &quot;why&quot;: &quot;גיל ← שנים ← נקבה.&quot;, &quot;hint&quot;: &quot;גיל נספר בשנים. שנה – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;אחד עשר&quot;: &quot;גיל – בנקבה (שנים).&quot;}}"><div class="qq">הגיל שבו הצעירים מתחילים לרכוש מוצרים ברשת הוא <b>11</b>. <span class="src">חורף 2020</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שש&quot;, &quot;why&quot;: &quot;בן 6 = בן 6 שנים ← נקבה – גם לבן.&quot;, &quot;hint&quot;: &quot;\&quot;בן\&quot; – אבל מה סופרים? שנים.&quot;, &quot;err&quot;: {&quot;שישה&quot;: &quot;גם לבן – הגיל בנקבה (שנים).&quot;}}"><div class="qq">הוא התחיל לשחק כדורגל כשהיה בן <b>6</b>. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="t7"><h2><span class="n">7</span> מספר סודר</h2>
+<span class="tag r">הכלל</span><p>מספר סודר עונה על השאלה <b>איזה במקום?</b> (ולא כמה?). בא <b>אחרי</b> שם העצם ומתאים לו במין.</p>
+<ul class="pts"><li><b>1–10:</b> ראשון / ראשונה, שני / שנייה, שלישי / שלישית, רביעי / רביעית, חמישי / חמישית, שישי / שישית, שביעי / שביעית, שמיני / שמינית, תשיעי / תשיעית, עשירי / עשירית.</li>
+<li><b>11 ומעלה:</b> ה' + מספר מונה שמתאים במין לשם העצם: המקום <b>השנים עשר</b> (ז), הכנסת <b>העשרים ואחת</b> (נ), המאה <b>העשרים ואחת</b> (נ).</li></ul>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q">"העיר תל אביב ניצבת במקום <b>ה־12</b>." <span class="src">חורף 2020</span></div><ol><li>איזה במקום? ← <b>סודר</b>, מעל 10 ← ה' + מספר מונה</li><li>זה מקום ← זכר</li><li>← במקום <b>השנים עשר</b></li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>כתבו במילים את המספרים המודגשים, או תקנו את השגיאה.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;הראשונה&quot;, &quot;why&quot;: &quot;סודר 1–10, כנסת – נקבה ← הראשונה.&quot;, &quot;hint&quot;: &quot;איזה במקום? וכנסת – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;הראשון&quot;: &quot;כנסת היא נקבה: הראשונה.&quot;, &quot;האחת&quot;: &quot;מתחת ל־11 משתמשים במילת הסודר: הראשונה.&quot;}}"><div class="qq">הבחירות לכנסת <b>ה־1</b> נערכו ב־1949. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;החמישית&quot;, &quot;why&quot;: &quot;סודר, שורה – נקבה ← החמישית.&quot;, &quot;hint&quot;: &quot;שורה – זכר או נקבה?&quot;}"><div class="qq">קראו את השורה <b>ה־5</b> בשיר. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;העשרים ואחת&quot;, &quot;why&quot;: &quot;סודר מעל 10 ← ה' + מונה; כנסת – נקבה ← העשרים ואחת.&quot;, &quot;hint&quot;: &quot;מעל 10 – ה' + מספר רגיל. כנסת – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;העשרים ואחד&quot;: &quot;כנסת היא נקבה: העשרים ואחת.&quot;, &quot;העשרים ואחד &quot;: &quot;כנסת היא נקבה.&quot;}}"><div class="qq">היה מספר בעלי זכות ההצבעה לכנסת <b>ה־21</b> גדול פי 12... <span class="src">אוגוסט 2019</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;המאה העשרים ואחת&quot;, &quot;acc&quot;: [&quot;העשרים ואחת&quot;, &quot;ואחת&quot;], &quot;why&quot;: &quot;מאה – נקבה ← העשרים ואחת.&quot;, &quot;hint&quot;: &quot;מאה – זכר או נקבה?&quot;}"><div class="qq">מצאו את השגיאה ותקנו: "בתחילת <b>המאה העשרים ואחד</b>..." <span class="src">אוגוסט 2018</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;החמישה עשר&quot;, &quot;why&quot;: &quot;סודר מעל 10; מקום – זכר ← החמישה עשר.&quot;, &quot;hint&quot;: &quot;מקום – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;החמש עשרה&quot;: &quot;מקום הוא זכר: החמישה עשר.&quot;}}"><div class="qq">הקבוצה סיימה את העונה במקום <b>ה־15</b>. <span class="src own">משפט לתרגול</span></div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="t8"><h2><span class="n">8</span> ניקוד ו, כ, ל, ב לפני שם המספר</h2>
+<span class="tag r">הכלל</span><div class="tblwrap"><table class="num">
+<tr><th>מתי</th><th>ב / כ / ל</th><th>ו</th></tr>
+<tr><td>לפני <b>שווא</b></td><td><b>חיריק</b>: בִּשְׁלוֹשָׁה, לִשְׁמוֹנָה</td><td><b>וּ</b>: וּשְׁמוֹנֶה, וּשְׁנַיִם</td></tr>
+<tr><td>לפני <b>ב, מ, פ</b></td><td>—</td><td><b>וּ</b>: וּמֵאָה</td></tr>
+<tr><td>בכל מקרה אחר</td><td><b>שווא</b>: בְּשֵׁשׁ, לְשִׁבְעָה</td><td><b>שווא</b>: וְשִׁשָּׁה</td></tr>
+</table></div>
+<p class="warn">מלכודת: <b>בִּשְׁלוֹשָׁה</b> (ש' בשווא) אבל <b>בְּשָׁלוֹשׁ</b> (ש' בקמץ). מסתכלים על הניקוד של האות הראשונה במספר.</p>
+<span class="tag e">דוגמה</span><div class="ex"><div class="q">"<b>בְּשְׁלוֹשָׁה / בִּשְׁלוֹשָׁה / בִּשְׁלִישִׁי</b> בספטמבר בשנה שעברה נערכה הישיבה..." <span class="src">קיץ 2019</span></div><ol><li>תאריך ← יום ← זכר ← שלושה (לא שלישי)</li><li>שְׁלוֹשָׁה – ש' בשווא ← ב' בחיריק</li><li>← <b>בִּשְׁלוֹשָׁה</b></li></ol></div>
+<span class="tag p">תרגול</span><p style="margin:.1rem 0"><b>הקיפו את הצורה הנכונה.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;וּשְׁמוֹנֶה&quot;, &quot;why&quot;: &quot;ישיבה – נקבה ← שְׁמוֹנֶה (סגול); ש' בשווא ← וּ.&quot;, &quot;hint&quot;: &quot;שני דברים: ישיבה – זכר או נקבה? ומה הניקוד של ש'?&quot;}"><div class="qq">נערכה הישיבה השלוש מאות חמישים <b>וּשְׁמוֹנָה / וְשְׁמוֹנָה / וּשְׁמוֹנֶה / וְשְׁמוֹנֶה</b> של האקדמיה ללשון העברית. <span class="src">קיץ 2019</span></div><div class="row"><button type="button" class="opt" data-v="וּשְׁמוֹנָה">וּשְׁמוֹנָה</button><button type="button" class="opt" data-v="וְשְׁמוֹנָה">וְשְׁמוֹנָה</button><button type="button" class="opt" data-v="וּשְׁמוֹנֶה">וּשְׁמוֹנֶה</button><button type="button" class="opt" data-v="וְשְׁמוֹנֶה">וְשְׁמוֹנֶה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;בְּשָׁלוֹשׁ&quot;, &quot;why&quot;: &quot;שעה – נקבה, נפרד ← שָׁלוֹשׁ (ש' בקמץ) ← בְּ.&quot;, &quot;hint&quot;: &quot;שעה – נקבה. ואז: מה הניקוד של ש' בשָׁלוֹשׁ?&quot;}"><div class="qq">המשחק נדחה <b>ב־3</b> שעות. <span class="src own">משפט לתרגול</span></div><div class="row"><button type="button" class="opt" data-v="בִּשְׁלוֹשׁ">בִּשְׁלוֹשׁ</button><button type="button" class="opt" data-v="בְּשָׁלוֹשׁ">בְּשָׁלוֹשׁ</button><button type="button" class="opt" data-v="בִּשְׁלוֹשָׁה">בִּשְׁלוֹשָׁה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;בְּשֵׁשׁ&quot;, &quot;why&quot;: &quot;שֵׁשׁ – ש' בצירה, לא בשווא ← ב' בשווא.&quot;, &quot;hint&quot;: &quot;האם ש' בשֵׁשׁ מנוקדת בשווא?&quot;}"><div class="qq">נפגשנו <b>ב־6</b> בבוקר. <span class="src own">משפט לתרגול</span></div><div class="row"><button type="button" class="opt" data-v="בִּשֵׁשׁ">בִּשֵׁשׁ</button><button type="button" class="opt" data-v="בְּשֵׁשׁ">בְּשֵׁשׁ</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;לִשְׁתֵּי&quot;, &quot;why&quot;: &quot;שפה – נקבה ← שְׁתֵּי; ש' בשווא ← ל' בחיריק.&quot;, &quot;hint&quot;: &quot;שפה – זכר או נקבה? ואחר כך: שווא אחרי ל'?&quot;}"><div class="qq">הספר תורגם <b>ל־2</b> שפות. <span class="src own">משפט לתרגול</span></div><div class="row"><button type="button" class="opt" data-v="לְשְׁתֵּי">לְשְׁתֵּי</button><button type="button" class="opt" data-v="לִשְׁתֵּי">לִשְׁתֵּי</button><button type="button" class="opt" data-v="לִשְׁנֵי">לִשְׁנֵי</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;וּמֵאָה&quot;, &quot;why&quot;: &quot;לפני מ' – ו' השימוש היא וּ.&quot;, &quot;hint&quot;: &quot;לפני אילו אותיות ו' הופכת לוּ?&quot;}"><div class="qq">במופע השתתפו אלף <b>ו־100</b> איש. <span class="src own">משפט לתרגול</span></div><div class="row"><button type="button" class="opt" data-v="וְמֵאָה">וְמֵאָה</button><button type="button" class="opt" data-v="וּמֵאָה">וּמֵאָה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol>
+</section>
+<section class="card" id="quiz"><h2><span class="n">✎</span> בוחן מסכם בסגנון הבגרות</h2>
+<h3 style="margin:.2rem 0">חלק א</h3><p class="qsrc">חורף 2019, שאלה 5 (הותאם: הושמטו שבר ומספר שהסריקה שלו לא ברורה)</p>
+<p><b>לפניכם קטע ובו מספרים מודגשים. כתבו במילים את המספרים המודגשים. את "שמונה" – בחרו בצורה המנוקדת.</b></p><ol class="items">
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;אחת&quot;, &quot;acc&quot;: [&quot;אחת התעשיות&quot;], &quot;why&quot;: &quot;\&quot;אחת מתוך\&quot; התעשיות; תעשייה – נקבה.&quot;, &quot;hint&quot;: &quot;תעשייה – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;אחד&quot;: &quot;תעשייה היא נקבה.&quot;}}"><div class="qq">תעשיית משחקי הווידאו היא <b>1</b> התעשיות הרווחיות ביותר בעולם, ושוויה מוערך בכמאה מיליארד דולר בשנה. </div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שלושה&quot;, &quot;acc&quot;: [&quot;פי שלושה&quot;], &quot;why&quot;: &quot;אחרי פי – זכר.&quot;, &quot;hint&quot;: &quot;פי – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;שלוש&quot;: &quot;אחרי פי – תמיד זכר.&quot;}}"><div class="qq">לשם השוואה, תעשייה זו מניבה פי <b>3</b> רווחים יותר מתעשיית הקולנוע. </div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;choice&quot;, &quot;ans&quot;: &quot;אלפיים וּשְׁמוֹנֶה עֶשְׂרֵה&quot;, &quot;why&quot;: &quot;שנה – נקבה ← שְׁמוֹנֶה עֶשְׂרֵה; ו' לפני שווא ← וּ.&quot;, &quot;hint&quot;: &quot;שנה – זכר או נקבה? ומה קורה לו' לפני שווא?&quot;}"><div class="qq">חברת "אפיק גיימס" הודיעה שבמהלך חודש ינואר <b>2018</b> ... </div><div class="row"><button type="button" class="opt" data-v="אלפיים וּשְׁמוֹנָה עָשָׂר">אלפיים וּשְׁמוֹנָה עָשָׂר</button><button type="button" class="opt" data-v="אלפיים וּשְׁמוֹנֶה עֶשְׂרֵה">אלפיים וּשְׁמוֹנֶה עֶשְׂרֵה</button><button type="button" class="opt" data-v="אלפיים וְשְׁמוֹנֶה עֶשְׂרֵה">אלפיים וְשְׁמוֹנֶה עֶשְׂרֵה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;ארבעים וחמישה&quot;, &quot;acc&quot;: [&quot;ארבעים וחמישה מיליון&quot;], &quot;pre&quot;: &quot;ל&quot;, &quot;why&quot;: &quot;45 סופר מיליונים – מיליון זכר.&quot;, &quot;hint&quot;: &quot;מה בא מיד אחרי 45?&quot;, &quot;err&quot;: {&quot;ארבעים וחמש&quot;: &quot;45 סופר את \&quot;מיליון\&quot; – זכר.&quot;}}"><div class="qq">... זכה המשחק <b>ל־45</b> מיליון הורדות. </div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שלוש עשרה&quot;, &quot;why&quot;: &quot;גיל ← שנים ← נקבה.&quot;, &quot;hint&quot;: &quot;גיל – בזכר או בנקבה?&quot;, &quot;err&quot;: {&quot;שלושה עשר&quot;: &quot;גיל – בנקבה (שנים), גם כשכתוב \&quot;בני\&quot;.&quot;}}"><div class="qq">"פורטנייט" מיועד לבני נוער בני <b>13</b> ומעלה. </div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;הארבעה עשר&quot;, &quot;why&quot;: &quot;סודר מעל 10; מקום – זכר.&quot;, &quot;hint&quot;: &quot;איזה במקום? ומקום – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;הארבע עשרה&quot;: &quot;מקום הוא זכר.&quot;, &quot;הארבעה עשרה&quot;: &quot;שתי המילים צריכות להיות בזכר.&quot;}}"><div class="qq">תוצאת משחק יכולה להיות: "סיימת במקום <b>ה־14</b> מבין מאה השחקנים". </div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+<li class="it" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;ארבעים ושלושה&quot;, &quot;acc&quot;: [&quot;ארבעים ושלושה אחוז&quot;], &quot;pre&quot;: &quot;ו&quot;, &quot;why&quot;: &quot;אחוז – זכר.&quot;, &quot;hint&quot;: &quot;אחוז – זכר או נקבה?&quot;, &quot;err&quot;: {&quot;וארבעים ושלוש&quot;: &quot;אחוז הוא זכר.&quot;, &quot;ארבעים ושלוש&quot;: &quot;אחוז הוא זכר.&quot;}}"><div class="qq">... <b>ו־43</b> אחוז מן הנשאלים העידו כי הם "מכורים" למשחק. </div><div class="row"><input type="text" autocomplete="off" aria-label="התשובה במילים" placeholder="כתבו במילים..."><button type="button" class="chk">בדיקה</button></div><div class="fb" role="status" aria-live="polite"></div></li>
+</ol><h3 style="margin:1rem 0 .2rem">חלק ב</h3><p class="qsrc">חורף 2021, שאלה 6</p>
+<p><b>לפניכם קטע ובו שמות מספר מודגשים – מקצתם תקינים ומקצתם שגויים. ליד כל שם מספר כתבו "תקין", או את צורתו התקינה (כולל אות השימוש).</b></p>
+<div class="passage">
+<strong>כישלונות מפורסמים</strong><br>אם תחפשו בגוגל "כישלונות מפורסמים", תקבלו יותר 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;חמישים ואחד&quot;, &quot;pre&quot;: &quot;מ&quot;, &quot;okForm&quot;: false, &quot;passage&quot;: true, &quot;shown&quot;: &quot;מֵחֲמִשִּׁים וְאַחַת&quot;, &quot;why&quot;: &quot;מיליון – זכר ← חמישים ואחד.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>מֵחֲמִשִּׁים וְאַחַת</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ מיליון תוצאות. מבין הכישלונות המפורסמים ומעוררי ההשראה תוכלו למצוא את 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;חמש&quot;, &quot;pre&quot;: &quot;&quot;, &quot;okForm&quot;: false, &quot;passage&quot;: true, &quot;shown&quot;: &quot;חֲמֵשֶׁת&quot;, &quot;why&quot;: &quot;עובדה – נקבה; בנסמך של נקבה אין ת' ← חמש העובדות.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>חֲמֵשֶׁת</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ העובדות המרתקות האלה: וולט דיסני, יוצר דמותו של מיקי מאוס, שזכה 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;עשרים ושניים&quot;, &quot;pre&quot;: &quot;ב&quot;, &quot;okForm&quot;: true, &quot;passage&quot;: true, &quot;shown&quot;: &quot;בְּעֶשְׂרִים וּשְׁנַיִם&quot;, &quot;why&quot;: &quot;פרס – זכר; במספר מורכב – שניים.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>בְּעֶשְׂרִים וּשְׁנַיִם</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ פרסים, פוטר מעבודתו בתפקיד עיתונאי בטענה שהוא אינו יצירתי מספיק; אברהם לינקולן, הנשיא 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;השישה עשר&quot;, &quot;pre&quot;: &quot;&quot;, &quot;okForm&quot;: false, &quot;passage&quot;: true, &quot;shown&quot;: &quot;הַשֵּׁשׁ עֶשְׂרֵה&quot;, &quot;why&quot;: &quot;סודר מעל 10; נשיא – זכר ← השישה עשר.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>הַשֵּׁשׁ עֶשְׂרֵה</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ של ארצות הברית, הובס בכמה מערכות בחירות עד שזכה בבחירות לנשיאות, והושבע לנשיא בשנת 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;אלף שמונה מאות שישים ואחת&quot;, &quot;pre&quot;: &quot;&quot;, &quot;okForm&quot;: true, &quot;passage&quot;: true, &quot;shown&quot;: &quot;אֶלֶף שְׁמוֹנֶה מֵאוֹת שִׁשִּׁים וְאַחַת&quot;, &quot;why&quot;: &quot;שנה – נקבה ← ואחת; מאה – נקבה ← שמונה מאות.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>אֶלֶף שְׁמוֹנֶה מֵאוֹת שִׁשִּׁים וְאַחַת</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+; מספר הפעמים שבהן נדחה ספרו הראשון של דוקטור סוס גדול ביותר 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;פי שניים&quot;, &quot;pre&quot;: &quot;מ&quot;, &quot;okForm&quot;: true, &quot;passage&quot;: true, &quot;shown&quot;: &quot;מִפִּי שְׁנַיִם&quot;, &quot;why&quot;: &quot;אחרי פי – זכר ← שניים.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>מִפִּי שְׁנַיִם</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ ממספר הפעמים שבהן נדחה הספר הראשון בסדרת "הארי פוטר"; ליונל מסי הודח מנבחרת הכדורגל שבה שיחק כשהיה בן 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;אחת עשרה&quot;, &quot;pre&quot;: &quot;&quot;, &quot;okForm&quot;: false, &quot;passage&quot;: true, &quot;shown&quot;: &quot;אֶחָד עֶשְׂרֵה&quot;, &quot;why&quot;: &quot;גיל ← שנים ← נקבה ← אחת עשרה.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>אֶחָד עֶשְׂרֵה</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ בשל קומתו הנמוכה; ג'יימס דייסון, שהמציא את שואב האבק המפורסם, ערך 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;חמשת אלפים מאה עשרים ושישה&quot;, &quot;pre&quot;: &quot;&quot;, &quot;okForm&quot;: true, &quot;passage&quot;: true, &quot;shown&quot;: &quot;חֲמֵשֶׁת אֲלָפִים מֵאָה עֶשְׂרִים וְשִׁשָּׁה&quot;, &quot;why&quot;: &quot;אלף – זכר ← חמשת אלפים; ניסיון – זכר ← ושישה.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>חֲמֵשֶׁת אֲלָפִים מֵאָה עֶשְׂרִים וְשִׁשָּׁה</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ ניסיונות עד שהצליח לבנות אב־טיפוס לשואב האבק שלו.<br><b>הידעתם?</b> ערבי כישלונות נערכים כיום 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;מאתיים חמישים וארבע&quot;, &quot;pre&quot;: &quot;ב&quot;, &quot;okForm&quot;: false, &quot;passage&quot;: true, &quot;shown&quot;: &quot;בְּמָאתַיִם חֲמִשִּׁים וְאַרְבָּעָה&quot;, &quot;why&quot;: &quot;עיר – נקבה ← וארבע.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>בְּמָאתַיִם חֲמִשִּׁים וְאַרְבָּעָה</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ ערים שונות ברחבי העולם. בישראל נערך ערב כישלונות 
+<span class="pb" data-item="{&quot;t&quot;: &quot;text&quot;, &quot;ans&quot;: &quot;שלושה&quot;, &quot;pre&quot;: &quot;ב&quot;, &quot;okForm&quot;: false, &quot;passage&quot;: true, &quot;shown&quot;: &quot;בִּשְׁלִישִׁי&quot;, &quot;why&quot;: &quot;תאריך ← מספר מונה בזכר (יום), לא סודר ← בשלושה.&quot;, &quot;hint&quot;: &quot;בדקו: מה שם העצם הנספר, ומה המין שלו?&quot;, &quot;acc&quot;: []}"><b>בִּשְׁלִישִׁי</b><input type="text" autocomplete="off" aria-label="תקין או הצורה התקינה" placeholder="תקין / הצורה התקינה"><button type="button" class="chk">בדיקה</button><span class="fb" role="status" aria-live="polite"></span></span>
+ במאי 2020, ולכל אחד מן המשתתפים הוקצו שבע דקות כדי לספר על הכישלון האישי שלו.
+</div>
+</section></main>
+<script>
+(function(){
+var NIQ=/[֑-ֽֿ-ׇ]/g;
+var VAR={"שלשה":"שלושה","שלש":"שלוש","שלשת":"שלושת","חמשה":"חמישה","ששה":"שישה","שמנה":"שמונה","שמנת":"שמונת",
+ "שלשים":"שלושים","חמשים":"חמישים","ששים":"שישים","שמנים":"שמונים","מאתים":"מאתיים","אלפים":"אלפים","ארבעים":"ארבעים"};
+function norm(s){
+ s=(s||"").replace(/־/g," ").replace(NIQ,"").replace(/[״"'׳.,:;!?()\[\]]/g," ");
+ s=s.replace(/[-־–]/g,"").replace(/\s+/g," ").trim();
+ s=s.replace(/(^| )ו (?=\S)/g,"$1ו");
+ return s.split(" ").map(function(w){
+   var p="";var m=w.match(/^([ובלמכ]?)(.*)$/);
+   if(VAR[w])return VAR[w];
+   if(m&&m[1]&&VAR[m[2]])return m[1]+VAR[m[2]];
+   return w;}).join(" ");
+}
+var total=0,right=0;
+function upd(){var el=document.getElementById("scoreN");if(el)el.textContent=right+" / "+total;}
+function done(box){if(box.dataset.done)return;box.dataset.done="1";right++;upd();}
+function show(fb,cls,html){fb.className="fb "+cls;fb.innerHTML=html;}
+function evalText(d,val){
+ var v=norm(val);if(!v)return {k:"empty"};
+ var pre=d.pre||"";
+ var acc=[d.ans].concat(d.acc||[]).map(norm);
+ var full=acc.map(function(a){return norm(pre+a);});
+ if(full.indexOf(v)>=0)return {k:"ok"};
+ if(d.okForm&&(v==="תקין"))return {k:"ok"};
+ if(pre&&acc.indexOf(v)>=0)return {k:"mid"};
+ var err=d.err||{};
+ for(var key in err){var nk=norm(key);if(v===nk||v===norm(pre+key))return {k:"bad",msg:err[key]};}
+ if(/(^| )שניים עשר|(^| )שתיים עשרה/.test(v))return {k:"bad",msg:"ב־12 כותבים שנים / שתים – עם י' אחת."};
+ if(d.passage){ if(!d.okForm&&v==="תקין")return {k:"bad",msg:"שם המספר הזה שגוי. מצאו מה לא מתאים."};
+   if(!d.okForm&&v===norm(d.shown))return {k:"bad",msg:"זו הצורה שבקטע – והיא שגויה."};}
+ return {k:"bad"};
+}
+document.querySelectorAll("[data-item]").forEach(function(box){
+ var d=JSON.parse(box.getAttribute("data-item"));total++;
+ var fb=box.querySelector(".fb");var tries=0;
+ if(d.t==="choice"){
+  box.querySelectorAll(".opt").forEach(function(b){
+   b.addEventListener("click",function(){
+    if(box.dataset.done)return;
+    if(b.dataset.v===d.ans){b.classList.add("ok");show(fb,"ok","✔ נכון! "+d.why);done(box);
+      box.querySelectorAll(".opt").forEach(function(o){o.disabled=true;});}
+    else{tries++;b.classList.add("bad");b.disabled=true;
+      if(tries<2)show(fb,"bad","✘ לא נכון. "+d.hint);
+      else{show(fb,"bad","✘ התשובה: <b>"+d.ans+"</b>. "+d.why);
+        box.querySelectorAll(".opt").forEach(function(o){o.disabled=true;if(o.dataset.v===d.ans)o.classList.add("ok");});}}
+   });});
+ }else{
+  var inp=box.querySelector("input"),btn=box.querySelector(".chk");
+  function go(){
+   if(box.dataset.done)return;
+   var r=evalText(d,inp.value);
+   if(r.k==="empty"){show(fb,"bad","כתבו תשובה במילים.");return;}
+   if(r.k==="ok"){show(fb,"ok","✔ נכון! "+d.why);box.classList.add("done");inp.readOnly=true;done(box);return;}
+   if(r.k==="mid"){show(fb,"mid","כמעט! המספר נכון, אבל חסרה אות השימוש <b>"+d.pre+"</b>: כתבו "+(d.pre+d.ans)+".");return;}
+   tries++;
+   if(tries<2)show(fb,"bad","✘ לא נכון. "+(r.msg||d.hint));
+   else show(fb,"bad","✘ "+(r.msg?r.msg+" ":"")+"התשובה: <b>"+(d.okForm?"תקין":(d.pre||"")+d.ans)+"</b>. "+d.why);
+  }
+  btn.addEventListener("click",go);
+  inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();go();}});
+ }
+});
+upd();
+var rs=document.getElementById("resetAll");
+if(rs)rs.addEventListener("click",function(){if(confirm("למחוק את כל התשובות ולהתחיל מחדש?"))location.reload();});
+})();
+</script>
+</body></html>
