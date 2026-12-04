@@ -636,6 +636,13 @@
         "teacherOnly": true
       },
       {
+        "title": "שם המספר — סיכום ותרגול לבגרות",
+        "url": "ivrit-shem-hamispar.html",
+        "k": "שם המספר בגרות 11281 פרק א מונה סודר סתמי נפרד נסמך זכר נקבה תאריך שנה גיל פי אחוז אלף מיליון אותיות השימוש",
+        "extra": true,
+        "teacherOnly": true
+      },
+      {
         "title": "חזרה למבחן — הפועל והגזרות",
         "url": "ivrit-verbs-review.html",
         "k": "חזרה מבחן פועל גזרות שורש בניין זמן גוף שם הפועל פעיל סביל שם פעולה מיקוד",
@@ -1465,6 +1472,20 @@
     "chapters": 5,
     "chaptersLabel": "שאלות",
     "url": "ivrit-verbs-review.html?key=1"
+  },
+  {
+    "key": "ivrit-shem-hamispar-moreh",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מורה",
+    "category": "עברית",
+    "icon": "🗝️",
+    "title": "שם המספר - גרסת מורה",
+    "desc": "הסיכום עם כל התשובות, נימוק לכל תשובה וטעויות נפוצות בכל נושא. את גרסת התלמיד (בדיקה מיידית) משייכים ב\"משימות לתלמידים\" (עברית - דקדוק).",
+    "chapters": 9,
+    "chaptersLabel": "נושאים",
+    "url": "ivrit-shem-hamispar-moreh.html"
   },
   {
     "key": "ivrit-verbs-exam-key",
