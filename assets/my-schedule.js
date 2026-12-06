@@ -456,13 +456,14 @@
   }
 
   /* ---------- סיכום היום לסקולי ---------- */
-  function dayRows(){
-    var d = wd(st.date), rows = [];
+  function dayRows(date, day){
+    date = date || st.date; day = day || st.day;
+    var d = wd(date), rows = [];
     if(d > 4) return rows;
-    wk(st.date)[d].forEach(function(s, h){
+    wk(date)[d].forEach(function(s, h){
       if(!s || s.kind !== "lesson") return;
       clsList(s).forEach(function(k){
-        var e = st.day[h + "|" + k], a = [], l = [], ev = [];
+        var e = day[h + "|" + k], a = [], l = [], ev = [];
         var abc = function(x, y){ return x.localeCompare(y, "he"); };
         if(e){
           Object.keys(e.m || {}).sort(abc).forEach(function(n){ (e.m[n] === "a" ? a : l).push(n); });
@@ -476,8 +477,9 @@
     });
     return rows;
   }
-  function summaryText(rows){
-    return "נוכחות - " + nice(st.date) + " (" + st.date.split("-").reverse().join("/") + ")\n" + rows.map(function(r){
+  function summaryText(rows, date){
+    date = date || st.date;
+    return "נוכחות - " + nice(date) + " (" + date.split("-").reverse().join("/") + ")\n" + rows.map(function(r){
       return "שעה " + r.h + " · " + r.subject + " · " + CLS_NAME[r.cls] + ": " +
         (!r.done ? "לא נלקחה נוכחות - לא לעדכן" : r.kind === "x" ? "השיעור לא התקיים" :
           "בדיקת נוכחות: " + CHECKN[r.kind] + " | " + (!r.a.length && !r.l.length ? "כולם נוכחים" :
@@ -523,6 +525,66 @@
         '<button type="button" class="sch-btn" data-act="copySum">העתקת הסיכום בלבד</button><p class="sch-msg" id="schSumMsg" role="status"></p></div>' +
         '<ol class="sch-steps"><li>לוחצים "העתקת הוראה ל-Claude בכרום".</li><li>פותחים את סקולי בכרום (מחוברים כרגיל) ופותחים את חלונית Claude בצד.</li><li>מדביקים (Ctrl+V) ושולחים. Claude יעצור אחרי השיעור הראשון כדי שתאשר.</li></ol>' +
       '</div></details>';
+  }
+  /* ---------- סיכום שבועי לסקולי ---------- */
+  function weekDates(){ var sun = parse(st.date || todayIso()); sun.setDate(sun.getDate() - sun.getDay()); return [0, 1, 2, 3, 4].map(function(i){ return iso(new Date(sun.getFullYear(), sun.getMonth(), sun.getDate() + i)); }); }
+  function loadWeek(){
+    var ds = weekDates(), key = ds[0];
+    if(st.weekKey === key && (st.weekBusy || st.week)) return;
+    st.weekKey = key; st.weekBusy = true; st.week = null; render();
+    Promise.all(ds.map(function(d){ return post({ action:"attDay", date:d }).then(function(r){ return r.day || {}; }); })).then(function(days){
+      if(st.weekKey !== key) return;
+      var w = {}; ds.forEach(function(d, i){ w[d] = days[i]; }); st.week = w; st.weekBusy = false; render();
+    }).catch(function(){ if(st.weekKey === key){ st.weekBusy = false; st.weekErr = true; render(); } });
+  }
+  function weekData(){
+    if(!st.week) return [];
+    return weekDates().filter(function(d){ return d <= todayIso(); }).map(function(d){ return { date:d, rows:dayRows(d, st.week[d] || {}) }; }).filter(function(x){ return x.rows.length; });
+  }
+  function weekText(wdays){ return wdays.map(function(x){ return summaryText(x.rows, x.date); }).join("\n\n"); }
+  function weekPrompt(wdays){
+    var ds = weekDates(), from = ds[0].split("-").reverse().join("/"), to = ds[4].split("-").reverse().join("/");
+    return "אני רוצה שתזין נוכחות במערכת סקולי (app.schooly.co.il) בשבילי, לכל השבוע. אני כבר מחובר.\n\n" +
+      "השבוע: " + from + " - " + to + ".\n" +
+      "המורה: לוי אפרים. לעדכן רק את השיעורים שלי שמופיעים ברשימה למטה.\n\n" +
+      "איך לעבוד:\n" +
+      "1. פתח את \"מערכת ושיעורים\" ועבור לשבוע הזה. עבור יום אחרי יום, לפי הסדר שברשימה.\n" +
+      "2. בכל שיעור ברשימה: פתח את השיעור (לשונית \"אירועים בשיעור\"). ב\"בדיקת נוכחות\" בחר את הסוג שכתוב (פיזי / מקוון / קולי). סמן \"נוכח\" לכל התלמידים, ואז סמן \"חיסור\" או \"איחור\" רק לשמות שכתובים כאן.\n" +
+      "   אם כתובים גם מחמאה / הערת התנהגות / ללא מחשב נייד / ללא שיעורי בית - סמן אותם רק לשמות שכתובים. אם הערת התנהגות דורשת טקסט - שאל אותי מה לכתוב.\n" +
+      "   שיעור שכתוב לידו \"השיעור לא התקיים\" - סמן בבדיקת נוכחות \"לא התקיים\" ותו לא.\n" +
+      "3. בשיעור הראשון - לפני שאתה שומר, עצור והראה לי מה סימנת. אחרי שאאשר, המשך בשאר השיעורים והימים בלי לעצור.\n" +
+      "4. אם שם מהרשימה לא נמצא בכיתה, או ששיעור לא נמצא - אל תנחש. דלג וכתוב לי בסוף.\n" +
+      "5. שיעור שכתוב לידו \"לא נלקחה נוכחות\" - לא לגעת בו. שיעור שכבר מסומן בסקולי בדיוק כמו ברשימה - אפשר לדלג עליו.\n" +
+      "6. אל תשנה שום דבר אחר בסקולי (לא נושא, לא ציונים, לא הודעות).\n" +
+      "7. בסוף תן לי סיכום קצר לפי ימים: אילו שיעורים עודכנו, ומה דילגת ולמה.\n\n" +
+      weekText(wdays);
+  }
+  function weekHtmlSum(){
+    var ds = weekDates(), title = "📅 סיכום שבועי לסקולי <small style=\"font-weight:500;color:var(--mute)\">(" + ds[0].split("-").reverse().slice(0, 2).join(".") + " - " + ds[4].split("-").reverse().slice(0, 2).join(".") + ")</small>";
+    var body;
+    if(!st.weekOpen) body = "";
+    else if(st.weekBusy || !st.week) body = '<p class="sch-msg">' + (st.weekErr ? "לא הצלחתי לטעון את הנוכחות. סגרו ופתחו שוב." : "טוען את הנוכחות של כל השבוע…") + '</p>';
+    else {
+      var wdays = weekData(), abs = 0, late = 0, miss = 0;
+      wdays.forEach(function(x){ x.rows.forEach(function(r){ abs += r.a.length; late += r.l.length; if(!r.done) miss++; }); });
+      body = !wdays.length ? '<p class="sch-msg">אין עדיין שיעורים בשבוע הזה.</p>' :
+        '<div class="sch-sum-w"><table><thead><tr><th>יום</th><th>שעה</th><th>שיעור</th><th>חיסור</th><th>איחור</th><th>אירועים</th></tr></thead><tbody>' +
+        wdays.map(function(x){
+          return x.rows.map(function(r, i){
+            return '<tr>' + (i === 0 ? '<td rowspan="' + x.rows.length + '" style="font-weight:700;white-space:nowrap">' + esc(nice(x.date)) + '</td>' : '') +
+              '<td class="num">' + r.h + '</td><td>' + esc(r.subject) + ' · ' + CLS_NAME[r.cls] + '</td>' +
+              (!r.done ? '<td colspan="3" class="t-miss">לא נלקחה נוכחות</td>' : r.kind === "x" ? '<td colspan="3">השיעור לא התקיים</td>' :
+                (!r.a.length && !r.l.length ? '<td colspan="2" class="t-ok">כולם נוכחים</td>' :
+                  '<td class="t-a">' + (r.a.map(esc).join(", ") || "—") + '</td><td class="t-l">' + (r.l.map(esc).join(", ") || "—") + '</td>') +
+                '<td class="t-e">' + (r.ev.map(esc).join("<br>") || "—") + '</td>') + '</tr>';
+          }).join("");
+        }).join("") + '</tbody></table></div>' +
+        '<p class="sch-msg" style="margin-top:8px">סה״כ בשבוע: ' + abs + ' חיסורים · ' + late + ' איחורים' + (miss ? ' · <b style="color:var(--abs)">חסרה נוכחות ב-' + miss + ' שיעורים</b>' : '') + '</p>' +
+        '<div class="sch-foot"><button type="button" class="sch-btn sch-btn--primary" data-act="copyWeekPrompt">🤖 העתקת הוראה שבועית ל-Claude בכרום</button>' +
+        '<button type="button" class="sch-btn" data-act="copyWeekSum">העתקת הסיכום השבועי בלבד</button><p class="sch-msg" id="schWeekMsg" role="status"></p></div>' +
+        '<ol class="sch-steps"><li>בסוף השבוע לוחצים "העתקת הוראה שבועית".</li><li>פותחים את סקולי בכרום ואת חלונית Claude בצד.</li><li>מדביקים ושולחים. Claude יעבור יום אחרי יום, ויעצור אחרי השיעור הראשון כדי שתאשר.</li></ol>';
+    }
+    return '<details class="sch-sum" id="schWeek"' + (st.weekOpen ? ' open' : '') + '><summary>' + title + '</summary><div class="sch-sum-b">' + body + '</div></details>';
   }
   function copy(text){
     if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
@@ -789,7 +851,7 @@
     root.innerHTML =
       '<div class="sch">' +
         '<section class="sch-today" aria-labelledby="schTodayH">' + dayHtml() + '</section>' +
-        sheetHtml() + summaryHtml() +
+        sheetHtml() + summaryHtml() + weekHtmlSum() +
         weekHtml() +
       '</div>';
     if(focusSel){ var f = root.querySelector(focusSel); if(f) f.focus(); }
@@ -861,14 +923,17 @@
         Object.keys(st.marks[k]).forEach(function(n){ if(st.marks[k][n] !== "p") m[n] = st.marks[k][n]; });
         Object.keys(st.events[k]).forEach(function(n){ if((st.events[k][n] || []).length) ev[n] = st.events[k][n].slice(); });
       }
-      return post({ action:"attSave", date:date, hour:o.h, cls:k, subject:s.subject, marks:m, events:ev, kind:kind }).then(function(){ st.day[o.h + "|" + k] = { s:s.subject, t:Date.now(), m:m, e:ev, k:kind }; });
+      return post({ action:"attSave", date:date, hour:o.h, cls:k, subject:s.subject, marks:m, events:ev, kind:kind }).then(function(){ st.day[o.h + "|" + k] = { s:s.subject, t:Date.now(), m:m, e:ev, k:kind }; if(st.week && st.week[date]) st.week[date][o.h + "|" + k] = st.day[o.h + "|" + k]; });
     })).then(function(){
       st.busy = false; st.dirty = false; render(); msg("✓ הנוכחות נשמרה.", "ok");
     }).catch(function(e){ st.busy = false; render(); msg("לא נשמר: " + e.message, "err"); });
   }
 
   function bind(){
-    root.addEventListener("toggle", function(e){ if(e.target.id === "schSum") st.sumOpen = e.target.open; }, true);
+    root.addEventListener("toggle", function(e){
+      if(e.target.id === "schSum") st.sumOpen = e.target.open;
+      if(e.target.id === "schWeek" && st.weekOpen !== e.target.open){ st.weekOpen = e.target.open; if(st.weekOpen){ st.weekErr = false; if(st.weekKey !== weekDates()[0]) st.week = null; loadWeek(); } }
+    }, true);
     root.addEventListener("click", function(e){
       var b = e.target.closest("button"); if(!b || !root.contains(b)) return;
       if(b.hasAttribute("data-view")){ st.view = b.getAttribute("data-view"); st.cedit = false; st.ced = null; render('[data-view="' + st.view + '"]'); return; }
@@ -938,6 +1003,12 @@
         else if(a === "all"){ st.open.cls.forEach(function(k){ st.marks[k] = {}; st.events[k] = {}; }); st.dirty = true; render(); }
         else if(a === "site") fromSite();
         else if(a === "save") save();
+        else if(a === "copyWeekPrompt" || a === "copyWeekSum"){
+          var wds = weekData(), wm = document.getElementById("schWeekMsg");
+          copy(a === "copyWeekPrompt" ? weekPrompt(wds) : weekText(wds)).then(function(){
+            if(wm){ wm.className = "sch-msg is-ok"; wm.textContent = a === "copyWeekPrompt" ? "✓ הועתק. עכשיו מדביקים בחלונית של Claude בכרום, כשסקולי פתוח." : "✓ הסיכום השבועי הועתק."; }
+          }).catch(function(){ if(wm){ wm.className = "sch-msg is-err"; wm.textContent = "ההעתקה לא הצליחה. נסו שוב."; } });
+        }
         else if(a === "copyPrompt" || a === "copySum"){
           var rows = dayRows(), sm = document.getElementById("schSumMsg");
           copy(a === "copyPrompt" ? chromePrompt(rows) : summaryText(rows)).then(function(){
