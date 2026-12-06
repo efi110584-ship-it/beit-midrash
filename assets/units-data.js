@@ -1516,6 +1516,20 @@
     "url": "ivrit-shem-hamispar-moreh.html"
   },
   {
+    "key": "ivrit-daf-tzurot-moreh",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מורה",
+    "category": "עברית",
+    "icon": "🗝️",
+    "title": "מערכת הצורות: דפי עבודה משולבים - גרסת מורה",
+    "desc": "ארבעת דפי העבודה המשולבים (בניינים, גזרות, משקלים, בסיס וצורן) עם כל התשובות, הסבר לכל שאלה, הערות למורה ומקור בבגרות לכל פריט. את גרסת התלמיד (בדיקה עצמית) משייכים ב\"משימות לתלמידים\" (עברית - דקדוק).",
+    "chapters": 4,
+    "chaptersLabel": "דפים",
+    "url": "ivrit-daf-tzurot-moreh.html"
+  },
+  {
     "key": "ivrit-verbs-exam-key",
     "byClaude": true,
     "class": "teacher",
