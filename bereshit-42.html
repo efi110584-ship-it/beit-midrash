@@ -1,599 +1,343 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-css="theme tpl-bereshit-25 steps guide lesson-tools">
+<html lang="he" dir="rtl">
 <head>
+<meta name="bm-exam-key" content="assets/exam-keys/bereshit-42.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ספר בראשית — דף עבודה אינטראקטיבי (פרק מ"ב, ירידת האחים למצרים)</title>
+<title>בראשית פרק מ"ב · האחים יורדים למצרים · דף עבודה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=45">
-
-
-
-
 <script src="assets/a11y.js"></script>
+<style>
+:root{--ws-ink:#1F3A4D;--ws-mute:#5E6B76;--ws-line:#DDD3BF;--ws-paper:#FFFDF8;--ws-bg:#F4EFE4;--ws-gold:#A9752E;--ws-ok:#2E7D4F;--ws-okb:#E3F2E8;--ws-bad:#B23B2E;--ws-badb:#FBE6E3;
+ --t1:#3F6E66;--t1b:#E6F0EE;--t2:#A9752E;--t2b:#F6EEDF;--t3:#8A3B2E;--t3b:#F7E8E4;--tb:#2C4F7A;--tbb:#E5EDF7}
+body{background:var(--ws-bg);color:var(--ws-ink);font-family:Heebo,Arial,sans-serif}
+.ws-wrap{max-width:none;margin:0 auto;padding:18px clamp(16px,2.5vw,40px) 60px}
+.ws-hero{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ws-hero h1{font-family:"Frank Ruhl Libre",serif;font-size:1.8rem;margin:0;color:var(--ws-ink)}
+.ws-hero .ws-sub{color:var(--ws-mute);margin:.2rem 0 0;font-size:.95rem}
+.ws-who{display:flex;gap:10px;flex-wrap:wrap}
+.ws-who label{font-weight:600;font-size:.95rem}
+.ws-who input{font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 10px;width:11rem;background:#fff}
+.ws-map{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.ws-map a{flex:1 1 180px;text-decoration:none;color:inherit;background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:10px;padding:8px 12px;font-weight:600}
+.ws-map a small{display:block;color:var(--ws-mute);font-weight:400}
+.ws-howto{font-size:.92rem;color:var(--ws-mute);margin:6px 2px 0}
+.ws-topic{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;margin-top:18px;overflow:hidden}
+.ws-th{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;color:#fff}
+.ws-th h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.45rem;color:#fff}
+.ws-tn{background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.ws-rng{margin-inline-start:auto;font-size:.9rem;opacity:.95}
+.ws-t1 .ws-th{background:var(--t1)} .ws-t2 .ws-th{background:var(--t2)} .ws-t3 .ws-th{background:var(--t3)} .ws-bag .ws-th{background:var(--tb)}
+.ws-topic > :not(.ws-th){margin-inline:16px}
+.ws-step{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:16px 16px 8px;color:var(--ws-ink)}
+.ws-step span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ws-ink);color:#fff;font-size:.85rem}
+.ws-verses{display:grid;gap:6px}
+.ws-v{display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:6px 10px;border-radius:8px}
+.ws-t1 .ws-v{background:var(--t1b)} .ws-t2 .ws-v{background:var(--t2b)} .ws-t3 .ws-v{background:var(--t3b)}
+.ws-vn{grid-row:span 2;font-weight:700;color:var(--ws-gold);font-family:"Frank Ruhl Libre",serif;font-size:1.05rem;padding-top:2px}
+.ws-vt{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.28rem;line-height:1.65}
+.ws-vp{margin:0;font-size:.92rem;color:var(--ws-mute)}
+.ws-act{border:2px dashed var(--ws-line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ws-act-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.ws-help{margin:0 0 6px;font-size:.9rem;color:var(--ws-mute)}
+.ws-btn,.ws-sort-b button,.ws-seq-b button{font:inherit;border:1px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:8px;padding:4px 12px;cursor:pointer;min-height:34px}
+.ws-btn:hover,.ws-sort-b button:hover,.ws-seq-b button:hover{background:var(--ws-ink);color:#fff}
+.ws-btn:focus-visible,.ws-sort-b button:focus-visible,.ws-seq-b button:focus-visible{outline:3px solid var(--ws-gold);outline-offset:2px}
+.ws-quiz{width:100%;border-collapse:collapse}
+.ws-quiz th{text-align:right;font-size:.85rem;color:var(--ws-mute);padding:4px 6px;border-bottom:1px solid var(--ws-line)}
+.ws-quiz td{padding:6px;border-bottom:1px solid var(--ws-line);vertical-align:top}
+.ws-q{width:52%;font-weight:500}
+.ws-src{color:var(--ws-mute);font-size:.82rem;font-weight:400}
+.ws-in{width:100%;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:5px 8px;background:#fff}
+.ws-key[hidden]{display:none !important}
+.ws-key{display:block;margin-top:3px;font-size:.88rem;color:var(--ws-ok);font-weight:600}
+.ws-sort{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ws-sort-i{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:6px 8px;background:#fff}
+.ws-sort-t{font-family:"Frank Ruhl Libre",serif;font-size:1.08rem}
+.ws-sort-b{display:flex;gap:4px;flex-shrink:0}
+.ws-sort-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-sort-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-sort-i.ok button.on{background:var(--ws-ok);color:#fff;border-color:var(--ws-ok)} .ws-sort-i.bad button.on{background:var(--ws-bad);color:#fff;border-color:var(--ws-bad)}
+.ws-score{font-size:.9rem;color:var(--ws-ok)}
+.ws-seq{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ws-seq-i{display:flex;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:5px 8px;background:#fff}
+.ws-seq-n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:7px;background:var(--t3b);font-weight:700}
+.ws-seq-t{flex:1}
+.ws-seq-b{display:flex;gap:4px}
+.ws-seq-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-seq-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-seq-msg{margin:6px 0 0;font-weight:600;min-height:1.2em}
+.ws-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.ws-card{border:1px solid var(--ws-line);border-radius:12px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.ws-card header{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:7px 10px;background:var(--ws-bg);border-bottom:1px solid var(--ws-line)}
+.ws-card header b{font-family:"Frank Ruhl Libre",serif;font-size:1.15rem}
+.ws-card header span{font-size:.82rem;color:var(--ws-mute)}
+.ws-ctext{margin:8px 10px 0;font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;line-height:1.6;border-inline-start:3px solid var(--ws-gold);padding-inline-start:8px}
+.ws-cq{margin:8px 10px 4px;font-weight:600}
+.ws-ta{display:block;width:calc(100% - 20px);margin:0 10px 10px;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 8px;resize:vertical;margin-top:auto}
+.ws-bqs{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
+.ws-bq{border:1px solid var(--ws-line);border-radius:10px;background:#fff;padding:8px 10px}
+.ws-bq-h{font-weight:700} .ws-bq-h span{font-weight:400;color:var(--ws-mute);font-size:.88rem}
+.ws-bq p{margin:3px 0 6px}
+.ws-bq .ws-ta{width:100%;margin:0}
 
+.ws-res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 2px 0;font-size:.92rem}
+.ws-res a{color:var(--ws-ink);background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:99px;padding:3px 12px;text-decoration:none}
+.ws-chnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.ws-chnav a{color:var(--ws-ink);font-weight:600}
+.ws-note{background:transparent !important;border:1px dashed var(--ws-line)}
+.ws-note .ws-vp{font-style:italic}
+.ws-cwho{margin:8px 10px 0;font-weight:700;font-family:"Frank Ruhl Libre",serif}
+.ws-cwho + .ws-ctext{margin-top:2px}
+.ws-wide{grid-column:1 / -1}
+.ws-sort3 .ws-sort-i{flex-wrap:wrap}
+.ws-bq-y{font-weight:700;color:var(--tb);margin-top:6px}
+.ws-bq-intro{color:var(--ws-mute);font-size:.95rem}
+.ws-v.ws-kv{background:#FFF0C2 !important;box-shadow:inset -4px 0 0 #D49A1E}
+.ws-v.ws-kv .ws-vt{font-weight:700}
+.ws-star{display:block;font-size:.8rem;line-height:1}
+.ws-legend{margin:0 0 6px;font-size:.88rem;color:var(--ws-mute);display:flex;align-items:center;gap:6px}
+.ws-legend-sw{display:inline-block;width:18px;height:12px;border-radius:3px;background:#FFF0C2;box-shadow:inset -3px 0 0 #D49A1E}
+.ws-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+@media (max-width:600px){.ws-q{width:auto}.ws-quiz,.ws-quiz tbody,.ws-quiz tr,.ws-quiz td{display:block;width:100%}.ws-quiz thead{display:none}.ws-quiz td{border:0;padding:3px 0}.ws-quiz tr{border-bottom:1px solid var(--ws-line);padding:6px 0}.ws-vt{font-size:1.18rem}}
+.ws-map a.on{background:var(--ws-ink);color:#fff;border-color:var(--ws-ink)}.ws-map a.on small{color:#E8EEF3}
+.ws-topic[hidden]{display:none}
+.ws-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 16px 16px;padding-top:12px;border-top:1px solid var(--ws-line)}
+.ws-pager button{font:inherit;font-weight:700;font-size:1.02rem;border:2px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:12px;padding:8px 16px;cursor:pointer}
+.ws-pager button.next{background:var(--ws-ink);color:#fff}
+.ws-pager button:focus-visible{outline:3px solid #F0B44C;outline-offset:2px}
+.ws-pg{color:var(--ws-mute);font-weight:600}
+@media print{.ws-topic[hidden]{display:block !important}.ws-pager{display:none}.ws-topic + .ws-topic{break-before:page}}
+@media print{
+ @page{size:A4;margin:7mm 8mm}
+ body{background:#fff;font-size:10pt}
+ .ws-wrap{max-width:none;padding:0}
+ .ws-map,.ws-howto,.ws-tools,.bm-send-panel,.bm-save-info,.ws-btn,.ws-score,.ws-help,.ws-seq-b,.ws-seq-msg,.ws-key,nav,.bm-skip-link{display:none !important}
+ .ws-hero{border:0;padding:0 0 4px;border-bottom:2px solid var(--ws-ink);border-radius:0}
+ .ws-hero h1{font-size:15pt}
+ .ws-who input{border:0;border-bottom:1px solid #999;border-radius:0;width:8rem}
+ .ws-topic{break-before:page;border:0;border-radius:0;margin-top:0}
+ .ws-t1{break-before:auto;margin-top:6px}
+ .ws-th{padding:4px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-th h2{font-size:13pt}
+ .ws-topic > :not(.ws-th){margin-inline:0}
+ .ws-step{margin:4px 0 2px;font-size:10pt}
+ .ws-step span{width:18px;height:18px;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-verses{display:block;column-count:2;column-gap:10px}
+ .ws-v{break-inside:avoid;margin-bottom:2px}
+ .ws-v{padding:2px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-vt{font-size:10.5pt;line-height:1.35}
+ .ws-vp{font-size:8pt;line-height:1.25}
+ .ws-act{padding:5px 8px;margin-top:5px;border-width:1px}
+ .ws-act-h{margin-bottom:2px;font-size:10pt}
+ .ws-quiz td{padding:2px 4px}
+ .ws-in{border:0;border-bottom:1px dotted #888;border-radius:0;padding:2px 0}
+ .ws-sort{grid-template-columns:repeat(3,1fr);gap:3px}
+ .ws-sort-i{padding:2px 6px}
+ .ws-sort-t{font-size:10pt}
+ .ws-sort-b button{min-height:0;padding:0 6px;font-size:8.5pt;border-radius:99px;background:#fff !important;color:var(--ws-ink) !important}
+ .ws-sort-i.ok,.ws-sort-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:2px 8px}
+ .ws-seq-i.ok,.ws-seq-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq-i{padding:2px 6px}
+ .ws-seq-n{min-width:22px;height:20px;background:#fff;border:1px solid #888;color:transparent}
+ .ws-cards{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:0}
+ .ws-card{break-inside:avoid}
+ .ws-card header{padding:3px 8px}
+ .ws-card header b{font-size:10.5pt}
+ .ws-ctext{font-size:8.5pt;line-height:1.3;margin:2px 8px 0}
+ .ws-cq{margin:4px 8px 2px;font-size:9.5pt}
+ .ws-ta{border:0;border-bottom:1px dotted #888;border-radius:0;height:2.3em !important;min-height:0;resize:none;margin-bottom:3px}
+ ::placeholder{color:transparent !important}
+ .ws-cards.c3{grid-template-columns:repeat(3,1fr)}
+ .ws-in{height:1.45em}
+ .ws-quiz td,.ws-quiz th{font-size:9.3pt;padding:1px 4px}
+ .ws-bq{break-inside:avoid;padding:5px 8px}
+ .ws-bq .ws-ta{height:2.6em !important}
+ .ws-bq{padding:3px 8px}
+ .ws-bq p{margin:1px 0 2px;font-size:9.5pt}
+ .ws-bqs{gap:5px;margin-top:6px}
+ .ws-res,.ws-chnav{display:none !important}
+ .ws-v.ws-kv,.ws-legend-sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-legend{font-size:8pt;margin:0 0 2px}
+ .ws-star{font-size:7pt}
+ .ws-cwho{margin:3px 8px 0;font-size:9.5pt}
+ .ws-bq-y{margin-top:2px;font-size:10pt}
+ .ws-sort3{grid-template-columns:1fr 1fr}
+
+}
+</style>
+<style>.vt-intro{margin:10px;padding:10px 14px;border-radius:10px;background:#FFF8E6;border-inline-start:5px solid #C9971C;font-size:1.02rem;line-height:1.7}.vt-intro b{display:block;color:#7A5A10;margin-bottom:2px}</style>
+<style>.ws-t4 .ws-th{background:#4E5A86}.ws-t5 .ws-th{background:#6A4E7A}.vt-x{margin:14px 10px;padding:10px 12px;border:1px solid var(--ws-line);border-radius:10px;background:#fff}.vt-xh{font-weight:700;color:#2C4F7A;margin-bottom:4px}.vt-x p{margin:2px 0 8px}.vt-xw{overflow-x:auto}.vt-xt{width:100%;border-collapse:collapse}.vt-xt th,.vt-xt td{border:1px solid var(--ws-line);padding:6px 8px;text-align:right;vertical-align:top}.vt-xt th{background:#EEF2F8}.vt-mh{margin:18px 10px 0;padding:8px 12px;border-radius:10px 10px 0 0;background:#2C4F7A;color:#fff;font-weight:700;font-size:1.1rem}.vt-mh small{display:block;font-weight:400;opacity:.9;font-size:.9rem}.vt-mt{margin-top:0}.vt-bchip{display:inline-block;margin-inline-start:10px;font-size:.82rem;font-weight:600;color:#fff;background:#2C4F7A;border-radius:99px;padding:1px 10px;vertical-align:middle}.vt-src{background:#FBF7EC;border-radius:6px;padding:4px 8px;margin:0 0 6px;font-family:"Frank Ruhl Libre",serif;line-height:1.7}.vt-src small{display:block;font-family:Heebo,Arial,sans-serif;color:#5E6B76}.vt-gt td{background:#E9EEF5;color:#1F3A5C;font-weight:700;font-size:1.08rem;padding:7px 12px;border-top:3px solid #9FB2CC}.vt-gs{background:#F7FAF4;line-height:1.8;font-size:1.04rem}.vt-gs p{margin:0 0 .7em}.vt-gs i{font-style:normal;color:#8A5A10;font-weight:600}.vt-gs b{color:#1F4E3A}.vt-gsh{display:block;font-size:.85rem;color:#5E6B76 !important;margin-bottom:2px}.vt-bh{background:#2C4F7A;margin-top:22px}.vt-bqs{margin:0 10px 16px;padding:10px;background:#F1F5FB;border-radius:0 0 10px 10px}.ws-bq-v{background:#FBF7EC;border-radius:6px;padding:4px 8px;margin:4px 0;font-family:"Frank Ruhl Libre",serif;font-size:1.08rem;line-height:1.7}.ws-bq-v small{display:block;font-family:Heebo,Arial,sans-serif;color:var(--ws-mute);font-size:.82rem}</style>
 </head>
 <body>
 <a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
-
-<nav class="breadcrumbs" aria-label="נתיב ניווט">
-  <a href="index.html">הכיתה הדיגיטלית</a>
-  <span class="sep">›</span>
-  <a href="index.html#tab-ya">כיתה י"א</a>
-  <span class="sep">›</span>
-  <a href="index.html#tab-ya">ספר בראשית</a>
-  <span class="sep">›</span>
-  <span class="current">פרק מ"ב</span>
-</nav>
-
-<header>
-  <div class="eyebrow">ספר בראשית · חוברת תלמיד דיגיטלית · 3 יח"ל</div>
-  <div class="focus-tags" aria-label="מיקוד הבגרות: שאלון 2381, מיקוד תשפ&quot;ז, 3 יחידות לימוד"><span class="focus-tag">שאלון 2381</span><span class="focus-tag">מיקוד תשפ"ז</span><span class="focus-tag">3 יח"ל</span></div>
-  <h1>דף עבודה — פרק מ"ב, "אֲבָל אֲשֵׁמִים אֲנַחְנוּ"</h1>
-  <p class="sub">בכל נושא: קודם קוראים את הפסוקים בקובייה העליונה, ואז עוברים על כל קוביית-שאלה שמסתעפת ממנה - קוראים את דברי הפרשן (אם יש), כותבים תשובה, ורק אז לוחצים "הצג תשובה" לבדיקה עצמית. הכול נשמר אוטומטית במכשיר שלכם.</p>
-  <p class="print-only" id="printNameLine" style="font-size:1rem;font-weight:600;margin-top:.4rem;"></p>
-
-  <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none">
-    <path d="M0 20 Q 50 4, 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20"
-      fill="none" stroke="#A9752E" stroke-width="2" opacity="0.55"/>
-    <path d="M0 27 Q 50 11, 100 27 T 200 27 T 300 27 T 400 27 T 500 27 T 600 27 T 700 27 T 800 27 T 900 27 T 1000 27 T 1100 27 T 1200 27"
-      fill="none" stroke="#3F6E66" stroke-width="2" opacity="0.45"/>
-  </svg>
+<main id="main-content" class="ws-wrap">
+<header class="ws-hero">
+ <div><h1>בראשית פרק מ"ב · האחים יורדים למצרים</h1><p class="ws-sub">יוסף ואחיו · דף עבודה · שאלון 2381</p></div>
+ <div class="ws-who" id="printHeader">
+  <label>שם: <input type="text" id="studentName" data-bm-persist="ws-bereshit" autocomplete="off"></label>
+  <label>כיתה: <input type="text" id="studentClass" data-bm-persist="ws-bereshit" autocomplete="off" style="width:6rem"></label>
+ </div>
 </header>
-
-<div class="student-bar" id="printHeader">
-  <label>שם: <input type="text" id="studentName" placeholder="השם שלכם..."></label>
-  <label>כיתה: <input type="text" id="studentClass" placeholder="למשל: י&quot;א 3" style="width:8rem;"></label>
-</div>
-<p class="privacy-note"><span class="icon" aria-hidden="true">💾</span>התשובות נשמרות אוטומטית במכשיר ובדפדפן הנוכחיים. מעבר למכשיר אחר או ניקוי נתוני הדפדפן עלולים להסיר אותן.</p>
-
-<div class="progress-wrap">
-  <span class="progress-label" id="progressLabel">0 / 4 שאלות</span>
-  <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="התקדמות בדף העבודה"><div class="progress-fill" id="progressFill"></div></div>
-</div>
-<div class="save-note" id="saveNote" aria-live="polite">✓ נשמר</div>
-
-<details class="bm-resources"><summary>סרטונים, מצגות וחומרי עזר</summary><p style="text-align:center; margin:0 0 1.2rem; display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap;">
-  <a class="chip-link" href="bereshit-42-questions.html"><span class="chip-icon" aria-hidden="true">📝</span>שאלות ותשובות לחזרה</a>
-  <a class="chip-link" href="bereshit-42-text.html"><span class="chip-icon" aria-hidden="true">🔍</span>קריאה אינטראקטיבית בפסוקים</a>
-  <a class="chip-link" href="bereshit-42-summary.html"><span class="chip-icon" aria-hidden="true">📚</span>סיכום הפרק</a>
-</p></details>
-
-<main id="main-content">
-  <div class="grid" id="grid" data-answer-kind="suggested">
-
-    <!-- תקציר הפרקים -->
-    <section class="card" data-stage="intro" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">תקציר הפרקים</span>
-        <h2 class="card-title">מה קורה בפרק מ"ב?</h2>
-      </div>
-      <div class="card-body">
-        <div class="story-summary">
-          <div class="story-label"><span aria-hidden="true">📖</span>הסיפור בקצרה</div>
-          הרעב הכבד מביא את אחי יוסף (מלבד בנימין) לרדת למצרים לשבור בר. יוסף, השליט על הארץ, מכיר אותם מיד - אך הם אינם מכירים אותו. הוא מתנכר אליהם, מדבר איתם קשות, מאשים אותם בריגול ואוסר אותם שלושה ימים. אחר כך הוא משאיר את שמעון במאסר ודורש שיביאו אליו את אחיהם הקטן, בנימין. האחים מבינים שהצרה באה עליהם בגלל יחסם לאחיהם: "אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ". יוסף שומע את דבריהם ובוכה, אך עדיין אינו מתגלה.
-        </div>
-      </div>
-    </section>
-
-    <!-- נושא 1 -->
-    <div class="topic-col" data-stage="learn_together" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#1E2761; --acc-soft:#E3E5F3;">
-      <span class="topic-icon" aria-hidden="true">🌾</span>
-      <div>
-        <div class="topic-eyebrow">נושא 1 מתוך 4</div>
-        <div class="topic-title">בני יעקב יורדים למצרים</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#1E2761; --acc-soft:#E3E5F3;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">🌾</span>
-        <div class="qb-root-label">פסוקים א'-ו'</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">בגלל הרעב שולח יעקב את בניו לשבור אוכל במצרים - בלי בנימין. הם משתחווים ליוסף, השליט על הארץ.</div>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> מילה מנחה - "אח"</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">יעקב ראה שיש תבואה למכירה במצרים, ואמר לבניו: למה אתם מסתכלים זה על זה?</div><b>א:</b> וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם וַיֹּאמֶר יַעֲקֹב לְבָנָיו לָמָּה תִּתְרָאוּ:<br><div class="pasuk-gloss">ואמר: הנה שמעתי שיש תבואה במצרים; רדו לשם וקנו לנו משם - ונחיה ולא נמות</div><b>ב:</b> וַיֹּאמֶר הִנֵּה שָׁמַעְתִּי כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם רְדוּ שָׁמָּה וְשִׁבְרוּ לָנוּ מִשָּׁם וְנִחְיֶה וְלֹא נָמוּת:<br><div class="pasuk-gloss">עשרה מאחי יוסף ירדו לקנות תבואה ממצרים</div><b>ג:</b> וַיֵּרְדוּ אֲחֵי יוֹסֵף עֲשָׂרָה לִשְׁבֹּר בָּר מִמִּצְרָיִם:<br><div class="pasuk-gloss">ואת בנימין, אחי יוסף, לא שלח יעקב עם אחיו, כי אמר: שמא יקרה לו אסון</div><b>ד:</b> וְאֶת בִּנְיָמִין אֲחִי יוֹסֵף לֹא שָׁלַח יַעֲקֹב אֶת אֶחָיו כִּי אָמַר פֶּן יִקְרָאֶנּוּ אָסוֹן:<br><div class="pasuk-gloss">בני ישראל באו לקנות בתוך שאר הבאים, כי היה רעב בארץ כנען</div><b>ה:</b> וַיָּבֹאוּ בְּנֵי יִשְׂרָאֵל לִשְׁבֹּר בְּתוֹךְ הַבָּאִים כִּי הָיָה הָרָעָב בְּאֶרֶץ כְּנָעַן:</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק ג')</span>
-            וירדו אחי יוסף - ולא כתב בני יעקב, מלמד שהיו מתחרטים במכירתו ונתנו לבם להתנהג עמו באחווה ולפדותו בכל ממון שיפסקו עליהם:
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">1</span><span class="q-text" id="a11y-lbl-1">בפסוקים א'-ה' בני יעקב מכונים בכינויים שונים: "בָּנָיו", "אֲחֵי יוֹסֵף", "בְּנֵי יִשְׂרָאֵל". מה מלמד הכינוי "אֲחֵי יוֹסֵף" לפי רש"י?</span></div>
-<textarea aria-labelledby="a11y-lbl-1" class="answer" data-id="q5" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> "ולא כתב בני יעקב" - הם "היו מתחרטים במכירתו", ובאו "להתנהג עמו באחווה ולפדותו בכל ממון שיפסקו עליהם".</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הבנת דברי פרשן או מדרש</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">בני ישראל באו לקנות בתוך שאר הבאים, כי היה רעב בארץ כנען</div><b>ה:</b> וַיָּבֹאוּ בְּנֵי יִשְׂרָאֵל לִשְׁבֹּר בְּתוֹךְ הַבָּאִים כִּי הָיָה הָרָעָב בְּאֶרֶץ כְּנָעַן:</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק ה')</span>
-            בתוך הבאים - מטמינים עצמם שלא יכירום, לפי שצִוום אביהם שלא יתראו כלם בפתח אחד אלא שיכנס כל אחד בפתחו, כדי שלא תשלוט בהם עין הרע, שכולם נאים וכולם גיבורים.
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">2</span><span class="q-text" id="a11y-lbl-2">"וַיָּבֹאוּ בְּנֵי יִשְׂרָאֵל לִשְׁבֹּר בְּתוֹךְ הַבָּאִים" (פסוק ה').<br>(1) מה הקושי במילים "בְּתוֹךְ הַבָּאִים"?<br>(2) כיצד מיישב רש"י קושי זה?</span></div>
-<textarea aria-labelledby="a11y-lbl-2" class="answer" data-id="q6" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) המילים נראות מיותרות - ברור שבאו יחד עם שאר הבאים לשבור בר. (2) "מטמינים עצמם שלא יכירום, לפי שצִוום אביהם שלא יתראו כלם בפתח אחד אלא שיכנס כל אחד בפתחו, כדי שלא תשלוט בהם עין הרע, שכולם נאים וכולם גיבורים".</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- נושא 2 -->
-    <div class="topic-col" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#8B4A34; --acc-soft:#F1E2DA;">
-      <span class="topic-icon" aria-hidden="true">🔍</span>
-      <div>
-        <div class="topic-eyebrow">נושא 2 מתוך 4</div>
-        <div class="topic-title">יוסף מכיר את אחיו, והם אינם מכירים אותו</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#8B4A34; --acc-soft:#F1E2DA;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">🔍</span>
-        <div class="qb-root-label">פסוקים ז'-כ'</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">יוסף מתנכר לאחיו, מאשים אותם בריגול ואוסר אותם.</div>
-          <div class="pasuk-gloss">אחרי שלושה ימים הוא משאיר אחד מהם, ודורש להביא את בנימין.</div>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הבנת דברי פרשן או מדרש</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">יוסף ראה את אחיו וזיהה אותם, אבל התנהג אליהם כזר ודיבר איתם קשות; ואמר להם: מאין באתם? והם אמרו: מארץ כנען, לקנות אוכל</div><b>ז:</b> וַיַּרְא יוֹסֵף אֶת אֶחָיו וַיַּכִּרֵם וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת וַיֹּאמֶר אֲלֵהֶם מֵאַיִן בָּאתֶם וַיֹּאמְרוּ מֵאֶרֶץ כְּנַעַן לִשְׁבָּר אֹכֶל:<br><div class="pasuk-gloss">יוסף זיהה את אחיו, והם לא זיהו אותו</div><b>ח:</b> וַיַּכֵּר יוֹסֵף אֶת אֶחָיו וְהֵם לֹא הִכִּרֻהוּ:</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק ח')</span>
-            ויכר יוסף - לפי שהניחם חתומי זקן.<br>והם לא הכרהו - שיצא מאצלם בלא חתימת זקן, ועכשיו בא בחתימת זקן.
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">3</span><span class="q-text" id="a11y-lbl-3">מדוע יוסף מזהה את אחיו, והם אינם מזהים אותו? הסבירו לפי רש"י.</span></div>
-<textarea aria-labelledby="a11y-lbl-3" class="answer" data-id="q1" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> יוסף עזב אותם כשהיו כבר "חתומי זקן" - והם לא השתנו. הוא יצא מאצלם "בלא חתימת זקן, ועכשיו בא בחתימת זקן" - ולכן לא הכירו אותו.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> איתור וציטוט מן הכתוב</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">יוסף ראה את אחיו וזיהה אותם, אבל התנהג אליהם כזר ודיבר איתם קשות; ואמר להם: מאין באתם? והם אמרו: מארץ כנען, לקנות אוכל</div><b>ז:</b> וַיַּרְא יוֹסֵף אֶת אֶחָיו וַיַּכִּרֵם וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת וַיֹּאמֶר אֲלֵהֶם מֵאַיִן בָּאתֶם וַיֹּאמְרוּ מֵאֶרֶץ כְּנַעַן לִשְׁבָּר אֹכֶל:<br><div class="pasuk-gloss">יוסף נזכר בחלומות שחלם עליהם, ואמר להם: מרגלים אתם! באתם לראות את המקומות החלשים (הפרוצים) של הארץ</div><b>ט:</b> וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם:<br><div class="pasuk-gloss">יוסף הכניס אותם למעצר לשלושה ימים</div><b>יז:</b> וַיֶּאֱסֹף אֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים:<br><div class="pasuk-gloss">אם אתם כנים (אנשי אמת) - אחד מכם ייאסר בבית המעצר, ואתם לכו והביאו תבואה לבתיכם הרעבים</div><b>יט:</b> אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם:<br><div class="pasuk-gloss">ואת אחיכם הקטן תביאו אליי, ויתאמתו דבריכם ולא תמותו; והם עשו כך</div><b>כ:</b> וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן:</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק ז')</span>
-            ויתנכר אליהם - נעשה להם כנכרי בדברים, לדבר קשות.
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">4</span><span class="q-text" id="a11y-lbl-4">עיינו בפסוקים ז'-כ'.<br>(1) הביאו שלושה מעשים קשים שעושה יוסף לאחיו.<br>(2) על פי רש"י, מה פירוש "וַיִּתְנַכֵּר אֲלֵיהֶם"?</span></div>
-<textarea aria-labelledby="a11y-lbl-4" class="answer" data-id="q7" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) "וַיְדַבֵּר אִתָּם קָשׁוֹת" (ז'); מאשים אותם בריגול: "מְרַגְּלִים אַתֶּם" (ט'); אוסר את כולם "אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים" (י"ז); משאיר אחד במשמר ודורש להביא את בנימין (י"ט-כ'). (2) "נעשה להם כנכרי בדברים, לדבר קשות" - ההתנכרות הייתה בדיבור.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> זיהוי קושי בפסוק (שאלת הפרשן)</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">יוסף נזכר בחלומות שחלם עליהם, ואמר להם: מרגלים אתם! באתם לראות את המקומות החלשים (הפרוצים) של הארץ</div><b>ט:</b> וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם:<br><div class="pasuk-gloss">יוסף אמר להם: לא! באתם לראות את המקומות החלשים של הארץ</div><b>יב:</b> וַיֹּאמֶר אֲלֵהֶם לֹא כִּי עֶרְוַת הָאָרֶץ בָּאתֶם לִרְאוֹת:</div><div class="qb-meforesh">
-<span class="qb-src">רמב"ן (פסוק ט')</span>
-            העלילה הזאת [האשמת הריגול] יצטרך להיות בה טעם או אמתלא [אחיזה במציאות], כי מה עשו להיות אומר להם ככה?
-</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק י"ב)</span>
-            כי ערות הארץ - שהרי נכנסתם בעשר שערי העיר, ולמה לא נכנסתם בשער אחד?
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">5</span><span class="q-text" id="a11y-lbl-5">"מְרַגְּלִים אַתֶּם, לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם" (פסוק ט').<br>(1) מה מקשה רמב"ן על עלילת הריגול?<br>(2) כיצד עונה רש"י (פסוק י"ב) על הקושי?</span></div>
-<textarea aria-labelledby="a11y-lbl-5" class="answer" data-id="q8" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) "העלילה הזאת יצטרך להיות בה טעם או אמתלא [אחיזה במציאות], כי מה עשו להיות אומר להם ככה?" (2) "שהרי נכנסתם בעשר שערי העיר, ולמה לא נכנסתם בשער אחד?" - הכניסה בכל השערים נראית כמו ריגול.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> השוואה בין פסוקים ומקורות</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">בזה תיבחנו: חי פרעה (שבועה), לא תצאו מכאן אלא אם אחיכם הקטן יבוא לכאן</div><b>טו:</b> בְּזֹאת תִּבָּחֵנוּ חֵי פַרְעֹה אִם תֵּצְאוּ מִזֶּה כִּי אִם בְּבוֹא אֲחִיכֶם הַקָּטֹן הֵנָּה:<br><div class="pasuk-gloss">שלחו אחד מכם שיביא את אחיכם, ואתם תיאסרו, ויתברר אם דבריכם אמת; ואם לא - חי פרעה, אתם מרגלים</div><b>טז:</b> שִׁלְחוּ מִכֶּם אֶחָד וְיִקַּח אֶת אֲחִיכֶם וְאַתֶּם הֵאָסְרוּ וְיִבָּחֲנוּ דִּבְרֵיכֶם הַאֱמֶת אִתְּכֶם וְאִם לֹא חֵי פַרְעֹה כִּי מְרַגְּלִים אַתֶּם:<br><div class="pasuk-gloss">יוסף הכניס אותם למעצר לשלושה ימים</div><b>יז:</b> וַיֶּאֱסֹף אֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים:<br><div class="pasuk-gloss">ביום השלישי אמר להם יוסף: עשו כך ותחיו - אני ירא את האלוהים</div><b>יח:</b> וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא:<br><div class="pasuk-gloss">אם אתם כנים (אנשי אמת) - אחד מכם ייאסר בבית המעצר, ואתם לכו והביאו תבואה לבתיכם הרעבים</div><b>יט:</b> אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם:<br><div class="pasuk-gloss">ואת אחיכם הקטן תביאו אליי, ויתאמתו דבריכם ולא תמותו; והם עשו כך</div><b>כ:</b> וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן:</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">6</span><span class="q-text" id="a11y-lbl-6">השוו בין גזרתו של יוסף לפני שלושת ימי המאסר (פסוק ט"ז) לגזרתו אחריהם (פסוקים י"ט-כ'). מה השתנה?</span></div>
-<textarea aria-labelledby="a11y-lbl-6" class="answer" data-id="q9" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> לפני: "שִׁלְחוּ מִכֶּם אֶחָד" להביא את בנימין, "וְאַתֶּם הֵאָסְרוּ" - אחד הולך ותשעה במאסר. אחרי: "אֲחִיכֶם אֶחָד יֵאָסֵר", והשאר הולכים להביא שבר לבתיהם - אחד במאסר ותשעה הולכים.</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- נושא 3 -->
-    <div class="topic-col" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#5B3F8C; --acc-soft:#ECE5F5;">
-      <span class="topic-icon" aria-hidden="true">🤔</span>
-      <div>
-        <div class="topic-eyebrow">נושא 3 מתוך 4</div>
-        <div class="topic-title">מדוע התנכר יוסף לאחיו?</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#5B3F8C; --acc-soft:#ECE5F5;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">🤔</span>
-        <div class="qb-root-label">הסבר ר' יצחק עראמה</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">יוסף בוחן את אחיו: האם עדיין שונאים אותו, או שהתחרטו?</div>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הבנת דברי פרשן או מדרש</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">יוסף נזכר בחלומות שחלם עליהם, ואמר להם: מרגלים אתם! באתם לראות את המקומות החלשים (הפרוצים) של הארץ</div><b>ט:</b> וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם:<br><div class="pasuk-gloss">בזה תיבחנו: חי פרעה (שבועה), לא תצאו מכאן אלא אם אחיכם הקטן יבוא לכאן</div><b>טו:</b> בְּזֹאת תִּבָּחֵנוּ חֵי פַרְעֹה אִם תֵּצְאוּ מִזֶּה כִּי אִם בְּבוֹא אֲחִיכֶם הַקָּטֹן הֵנָּה:<br><div class="pasuk-gloss">ואת אחיכם הקטן תביאו אליי, ויתאמתו דבריכם ולא תמותו; והם עשו כך</div><b>כ:</b> וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן:</div><div class="qb-meforesh">
-<span class="qb-src">ר' יצחק עראמה (עקידת יצחק)</span>
-            נראה שכוונת יוסף הייתה לבדוק אותם, אם היו עדיין בשנאתם אותו, או אם נחמו ממעשיהם. הוא לא ראה שתתכן לו זה [=שיוכל להוכח אם הינם בעלי תשובה אמיתיים] אם לא בשייבחנם על דבר אחיו בן אמו, לראות מה יעשו כשיראו אותו בצער או בסכנה, ולזה מיד חשב עלילת הגביע, אלא שלא היה שם בנימין, והוצרך להתעולל עלילות ולגלגל ביאתם.
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">7</span><span class="q-text" id="a11y-lbl-7">מדוע התנכר יוסף לאחיו? הסבירו לפי ר' יצחק עראמה.</span></div>
-<textarea aria-labelledby="a11y-lbl-7" class="answer" data-id="q10" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> יוסף רצה לבדוק אם האחים עדיין שונאים אותו או ש"נחמו ממעשיהם". זה אפשרי רק אם יבחן אותם על בנימין, אחיו בן אמו - "לראות מה יעשו כשיראו אותו בצער או בסכנה". לכן הוצרך לעלילות, כדי שיביאו את בנימין.</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- נושא 4 -->
-    <div class="topic-col" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#3F6E66; --acc-soft:#E4EEEA;">
-      <span class="topic-icon" aria-hidden="true">💔</span>
-      <div>
-        <div class="topic-eyebrow">נושא 4 מתוך 4</div>
-        <div class="topic-title">תגובת האחים - "אֲבָל אֲשֵׁמִים אֲנַחְנוּ"</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#3F6E66; --acc-soft:#E4EEEA;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">💔</span>
-        <div class="qb-root-label">פסוקים כ"א-כ"ד</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">האחים מתוודים על אכזריותם כלפי יוסף. יוסף שומע, בוכה, ואוסר את שמעון לעיניהם.</div>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> מידה כנגד מידה</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">הם אמרו איש לאחיו: אבל אשמים אנחנו על אחינו - ראינו את מצוקת נפשו כשהתחנן אלינו, ולא שמענו לו; לכן באה עלינו הצרה הזאת</div><b>כא:</b> וַיֹּאמְרוּ אִישׁ אֶל אָחִיו אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ בְּהִתְחַנְנוֹ אֵלֵינוּ וְלֹא שָׁמָעְנוּ עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת:<br><div class="pasuk-gloss">ראובן ענה להם: הלא אמרתי לכם: אל תחטאו בילד - ולא שמעתם; וגם דמו, הנה, נדרש (נתבע מאיתנו)</div><b>כב:</b> וַיַּעַן רְאוּבֵן אֹתָם לֵאמֹר הֲלוֹא אָמַרְתִּי אֲלֵיכֶם לֵאמֹר אַל תֶּחֶטְאוּ בַיֶּלֶד וְלֹא שְׁמַעְתֶּם וְגַם דָּמוֹ הִנֵּה נִדְרָשׁ:</div><div class="qb-meforesh">
-<span class="qb-src">רד"ק (פסוק כ"א)</span>
-            למדנו בסיפור הזה כי כשתבוא צרה לאדם, ראוי לו לפשפש במעשיו ולבדוק מה היה המעשה הרע שעשה, ושיתחרט עליו ויתוודה לפני האל ויבקש ממנו כפרה.
-</div><div class="qb-meforesh">
-<span class="qb-src">ספורנו (פסוק כ"א)</span>
-            וְהָיִינוּ אַכְזָרִים נֶגֶד אָחִינוּ, אַף עַל פִּי שֶׁחֲשַׁבְנוּהוּ לְרוֹדֵף הָיָה לָנוּ לְרַחֵם 'בְּהִתְחַנְנוֹ'. וּכְנֶגֶד מִדַּת אַכְזָרִיּוּתֵנוּ זֶה הָאִישׁ מִתְאַכְזֵר נֶגְדֵּנוּ.
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">8</span><span class="q-text" id="a11y-lbl-8">"אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ" (פסוק כ"א).<br>(1) על פי רד"ק, איזה לקח לומדים מדברי האחים?<br>(2) על פי ספורנו, כיצד הייתה הצרה מידה כנגד מידה?</span></div>
-<textarea aria-labelledby="a11y-lbl-8" class="answer" data-id="q2" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) "כשתבוא צרה לאדם, ראוי לו לפשפש במעשיו ולבדוק מה היה המעשה הרע שעשה, ושיתחרט עליו ויתוודה לפני האל ויבקש ממנו כפרה". (2) "אף על פי שחשבנוהו לרודף היה לנו לרחם 'בהתחננו'. וכנגד מדת אכזריותנו זה האיש מתאכזר נגדנו".</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> מידה כנגד מידה</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">יוסף הכניס אותם למעצר לשלושה ימים</div><b>יז:</b> וַיֶּאֱסֹף אֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים:<br><div class="pasuk-gloss">ביום השלישי אמר להם יוסף: עשו כך ותחיו - אני ירא את האלוהים</div><b>יח:</b> וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא:<br><div class="pasuk-gloss">אם אתם כנים (אנשי אמת) - אחד מכם ייאסר בבית המעצר, ואתם לכו והביאו תבואה לבתיכם הרעבים</div><b>יט:</b> אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם:<br><div class="pasuk-gloss">הם אמרו איש לאחיו: אבל אשמים אנחנו על אחינו - ראינו את מצוקת נפשו כשהתחנן אלינו, ולא שמענו לו; לכן באה עלינו הצרה הזאת</div><b>כא:</b> וַיֹּאמְרוּ אִישׁ אֶל אָחִיו אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ בְּהִתְחַנְנוֹ אֵלֵינוּ וְלֹא שָׁמָעְנוּ עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת:</div><div class="qb-meforesh">
-<span class="qb-src">נחמה לייבוביץ (עיונים בספר בראשית, עמ' 331)</span>
-            מדוע זה רק אחרי שלושה ימים במשמר, רק אחרי שהוצאו מתוכו... מדוע התעורר רק עתה רגש האשמה בלבם", ומדוע לא נזכרו במכירת אחיהם במשך שלושת ימי המאסר הארוכים, בשבתם שם בפחד, שלא ישובו הביתה?.... ונראית לנו תשובת בעל [הפירוש] עקדת יצחק, שרק עתה בשוותם לנגד עיניהם ששוב יבואו אל אביהם ואחד מהם נעדר, בזוכרם ששוב יצאו עשרה ויחזרו תשעה [כי שמעון נאסר], ויהיה עליהם לעמוד בפני אביהם הזקן ולתת תשובה והסבר להעדר האחד – עכשיו עלתה אסוסציאציה של: אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ לנגד עיניהם, וראו את החטא ואת עונשו – מידה כנגד מידה: עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">9</span><span class="q-text" id="a11y-lbl-9">מדוע עלו רגשות האשמה בלב האחים רק עכשיו, ולא בשלושת ימי המאסר? הסבירו לפי נחמה לייבוביץ (בעקבות עקידת יצחק).</span></div>
-<textarea aria-labelledby="a11y-lbl-9" class="answer" data-id="q11" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> רק עכשיו, כששמעון נאסר, הבינו שיצאו עשרה ויחזרו תשעה, ויצטרכו לעמוד מול אביהם ולהסביר את היעדרו של אח. זה הזכיר להם את יוסף - "אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ" - וראו את החטא ואת עונשו, מידה כנגד מידה.</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- שאלות בגרות (שלב ג׳): נושאים חוזרים מקובץ שאלות הבגרות של המורה -->
-
-    <section class="card" data-stage="bagrut" data-answer-kind="official" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">🎓 שאלות בגרות</span>
-        <h2 class="card-title">שאלות בגרות על פרק מ״ב</h2>
-      </div>
-      <div class="card-body">
-        <div class="exam-tag">📅 תשפ״ד (2024), קיץ · שאלה 4</div>
-        <div class="pasuk-block mini"><div class="pasuk-gloss">יוסף ראה את אחיו וזיהה אותם, אבל התנהג אליהם כזר ודיבר איתם קשות; ואמר להם: מאין באתם? והם אמרו: מארץ כנען, לקנות אוכל</div>"וַיַּרְא יוֹסֵף אֶת אֶחָיו... וַיִּתְנַכֵּר אֲלֵיהֶם" (פסוק ז').</div>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק מ"ב, פסוקים ז'–ח'</div><b>(ז)</b> וַיַּרְא יוֹסֵף אֶת אֶחָיו וַיַּכִּרֵם וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת וַיֹּאמֶר אֲלֵהֶם מֵאַיִן בָּאתֶם וַיֹּאמְרוּ מֵאֶרֶץ כְּנַעַן לִשְׁבָּר אֹכֶל <b>(ח)</b> וַיַּכֵּר יוֹסֵף אֶת אֶחָיו וְהֵם לֹא הִכִּרֻהוּ</div>
-            <p class="q-cue">תזכורת: "וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת" (פסוק ז'-ח')</p>
-            <div class="question-row"><span class="part-label">1</span><span class="q-text" id="bg-lbl-1">כתבו שתי פעולות שעשה יוסף שבהן ההתנכרות שלו לאחיו באה לידי ביטוי.</span></div>
-            <textarea class="answer" data-id="bg1" aria-labelledby="bg-lbl-1" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק מ"ב, פסוק ט'</div><b>(ט)</b> וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם</div>
-            <p class="q-cue">תזכורת: "וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם" (פסוק ט')</p>
-            <div class="question-row"><span class="part-label">2</span><span class="q-text" id="bg-lbl-2">על פי מה שלמדתם, כתבו תשובה אחת על השאלה מדוע יוסף התנכר לאחיו.<br>(8 נקודות)</span></div>
-            <textarea class="answer" data-id="bg2" aria-labelledby="bg-lbl-2" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-        <div class="exam-tag">📅 תשפ״ד (2024), קיץ · שאלה 4</div>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק מ"ב, פסוקים ט"ו–כ'</div><b>(טו)</b> בְּזֹאת תִּבָּחֵנוּ חֵי פַרְעֹה אִם תֵּצְאוּ מִזֶּה כִּי אִם בְּבוֹא אֲחִיכֶם הַקָּטֹן הֵנָּה <b>(טז)</b> שִׁלְחוּ מִכֶּם אֶחָד וְיִקַּח אֶת אֲחִיכֶם וְאַתֶּם הֵאָסְרוּ וְיִבָּחֲנוּ דִּבְרֵיכֶם הַאֱמֶת אִתְּכֶם וְאִם לֹא חֵי פַרְעֹה כִּי מְרַגְּלִים אַתֶּם <b>(יז)</b> וַיֶּאֱסֹף אֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים <b>(יח)</b> וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא <b>(יט)</b> אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם <b>(כ)</b> וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן</div>
-            <p class="q-cue">תזכורת: ההחלטה הראשונה (פסוקים ט"ו-י"ז) מול ההחלטה השנייה (פסוקים י"ח-כ') - שינוי בתוכנית יוסף</p>
-            <div class="question-row"><span class="part-label">3</span><span class="q-text" id="bg-lbl-3">מה שליט מצרים (יוסף) מחליט בנוגע לאחים בפסוקים ט"ו–י"ז, ומה הוא מחליט בנוגע לאחים בפסוקים י"ח–כ'?</span></div>
-            <textarea class="answer" data-id="bg3" aria-labelledby="bg-lbl-3" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק מ"ב, פסוקים י"ח–כ'</div><b>(יח)</b> וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא <b>(יט)</b> אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם <b>(כ)</b> וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן</div>
-            <p class="q-cue">תזכורת: מה משתנה בין שתי ההחלטות של יוסף, ומה זה מעורר אצל האחים</p>
-            <div class="question-row"><span class="part-label">4</span><span class="q-text" id="bg-lbl-4">על פי מה שלמדתם, מדוע רק לאחר דברי יוסף שבפסוקים י"ח–כ' האחים מביעים חרטה על מכירת יוסף?<br>(8 נקודות)</span></div>
-            <textarea class="answer" data-id="bg4" aria-labelledby="bg-lbl-4" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-        <div class="exam-tag">📅 תש״ף (2020), קיץ · שאלה 5</div>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק מ"ב, פסוקים כ"ו–כ"ח</div><b>(כו)</b> וַיִּשְׂאוּ אֶת שִׁבְרָם עַל חֲמֹרֵיהֶם וַיֵּלְכוּ מִשָּׁם <b>(כז)</b> וַיִּפְתַּח הָאֶחָד אֶת שַׂקּוֹ לָתֵת מִסְפּוֹא לַחֲמֹרוֹ בַּמָּלוֹן וַיַּרְא אֶת כַּסְפּוֹ וְהִנֵּה הוּא בְּפִי אַמְתַּחְתּוֹ <b>(כח)</b> וַיֹּאמֶר אֶל אֶחָיו הוּשַׁב כַּסְפִּי וְגַם הִנֵּה בְאַמְתַּחְתִּי וַיֵּצֵא לִבָּם וַיֶּחֶרְדוּ אִישׁ אֶל אָחִיו לֵאמֹר מַה זֹּאת עָשָׂה אֱלֹהִים לָנוּ</div>
-            <p class="q-cue">תזכורת: האחים מוצאים בבהלה שכספם הושב להם בשקיהם (פסוקים כ"ו-כ"ח)</p>
-            <div class="question-row"><span class="part-label">5</span><span class="q-text" id="bg-lbl-5">עיין בפרק מ"ב, פסוקים כ"ו-כ"ח.<br>מדוע נחרדו האחים ממציאת כספם באמתחותיהם?</span></div>
-            <textarea class="answer" data-id="bg5" aria-labelledby="bg-lbl-5" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק מ"ב, פסוק כ"א · פרק מ"ב, פסוק כ"ח</div><b>(כא)</b> וַיֹּאמְרוּ אִישׁ אֶל אָחִיו אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ בְּהִתְחַנְנוֹ אֵלֵינוּ וְלֹא שָׁמָעְנוּ עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת <b>(כח)</b> וַיֹּאמֶר אֶל אֶחָיו הוּשַׁב כַּסְפִּי וְגַם הִנֵּה בְאַמְתַּחְתִּי וַיֵּצֵא לִבָּם וַיֶּחֶרְדוּ אִישׁ אֶל אָחִיו לֵאמֹר מַה זֹּאת עָשָׂה אֱלֹהִים לָנוּ</div>
-            <p class="q-cue">תזכורת: "אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ... עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת" (פסוק כ"א-כ"ב)</p>
-            <div class="question-row"><span class="part-label">6</span><span class="q-text" id="bg-lbl-6">עיין בפרק מ"ב, פסוקים כ"א-כ"ב.<br>הסבר נקודת דמיון אחת בין תגובת האחים בפסוק כ"א על דברי יוסף ובין תגובתם בפסוקים כ"ו-כ"ח על מציאת כספם באמתחותיהם.<br>(8 נקודות)</span></div>
-            <textarea class="answer" data-id="bg6" aria-labelledby="bg-lbl-6" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- סיכום (שלב ג׳): מה למדנו, ותרגול נוסף - מוצגים במסך הסיכום -->
-    <section class="card" data-stage="summary" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">✅ סיכום</span>
-        <h2 class="card-title">מה למדנו בפרק מ״ב</h2>
-      </div>
-      <div class="card-body">
-        <ul class="bm-learned">
-          <li><b>הירידה למצרים:</b> בגלל הרעב, האחים (בלי בנימין) יורדים לקנות אוכל.</li>
-          <li><b>יוסף מכיר:</b> "וְיוֹסֵף הִכִּיר אֶת אֶחָיו, וְהֵם לֹא הִכִּרֻהוּ".</li>
-          <li><b>האשמה:</b> יוסף קורא להם "מְרַגְּלִים", והם אומרים: "אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ".</li>
-          <li><b>הערבות:</b> יהודה אומר ליעקב: "אָנֹכִי אֶעֶרְבֶנּוּ, מִיָּדִי תְּבַקְשֶׁנּוּ".</li>
-          <li><b>הדמעות:</b> יוסף רואה את בנימין, נכנס לחדר ובוכה - אבל עוד לא מתגלה.</li>
-        </ul>
-        <div class="key-points">
-          <h3>📋 נקודות מרכזיות שחייבים לדעת - הפרשנים</h3>
-          <p class="kp-tip">בבגרות, כשכתוב "הסבירו לפי פרשן": כתבו מה הוא שואל, מה הוא עונה - וצטטו את מילות המפתח שלו.</p>
-          <div class="table-wrap">
-          <table class="kp-table">
-            <thead><tr><th scope="col">הפרשן</th><th scope="col">מה הוא שואל</th><th scope="col">מה הוא עונה</th><th scope="col">מילות מפתח לציטוט</th></tr></thead>
-            <tbody>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י<span class="kp-ref">מ"ב, ג'</span></td>
-              <td data-label="מה הוא שואל">למה נאמר "וַיֵּרְדוּ אֲחֵי יוֹסֵף" ולא "בני יעקב"?</td>
-              <td data-label="מה הוא עונה">האחים התחרטו על המכירה, והחליטו לנהוג ביוסף באחווה ולפדות אותו בכל מחיר.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"מלמד שהיו מתחרטים במכירתו"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י<span class="kp-ref">מ"ב, ה'</span></td>
-              <td data-label="מה הוא שואל">מה מלמד "בְּתוֹךְ הַבָּאִים"?</td>
-              <td data-label="מה הוא עונה">האחים הסתירו את עצמם ונכנסו כל אחד בשער אחר, כמו שציווה יעקב - שלא תשלוט בהם עין הרע.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"כדי שלא תשלוט בהם עין הרע"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י<span class="kp-ref">מ"ב, ז'-ח'</span></td>
-              <td data-label="מה הוא שואל">למה יוסף הכיר את אחיו והם לא הכירו אותו? ומה פירוש "וַיִּתְנַכֵּר"?</td>
-              <td data-label="מה הוא עונה">יוסף עזב אותם כשכבר היה להם זקן, והוא עצמו היה אז בלי זקן. "ויתנכר" - התנהג אליהם כזר ודיבר קשות.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"לפי שהניחם חתומי זקן" / "נעשה להם כנכרי בדברים"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רמב"ן / רש"י<span class="kp-ref">מ"ב, ט', י"ב</span></td>
-              <td data-label="מה הוא שואל">על מה יוסף ביסס את האשמת הריגול?</td>
-              <td data-label="מה הוא עונה">רמב"ן מקשה שהעלילה צריכה אחיזה במציאות. רש"י: האחים נכנסו בעשרה שערי העיר ולא בשער אחד - כמו מרגלים.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"יצטרך להיות בה טעם או אמתלא" / "ולמה לא נכנסתם בשער אחד?"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">ר' יצחק עראמה<span class="kp-ref">עקידת יצחק</span></td>
-              <td data-label="מה הוא שואל">למה יוסף התנכר לאחיו?</td>
-              <td data-label="מה הוא עונה">כדי לבדוק אם הם עדיין שונאים אותו או חזרו בתשובה - ולכן תכנן לראות מה יעשו כשבנימין בסכנה.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"אם היו עדיין בשנאתם אותו, או אם נחמו ממעשיהם"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רד"ק / ספורנו<span class="kp-ref">מ"ב, כ"א</span></td>
-              <td data-label="מה הוא שואל">מה לומדים מן הווידוי "אֲבָל אֲשֵׁמִים אֲנַחְנוּ"?</td>
-              <td data-label="מה הוא עונה">רד"ק: כשבאה צרה - יש לפשפש במעשים ולחזור בתשובה. ספורנו: מידה כנגד מידה - הם היו אכזרים ליוסף, ולכן "האיש" מתאכזר אליהם.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"ראוי לו לפשפש במעשיו" / "וכנגד מדת אכזריותנו זה האיש מתאכזר נגדנו"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">נחמה לייבוביץ (בעקבות עקידת יצחק)<span class="kp-ref">מ"ב, כ"א</span></td>
-              <td data-label="מה הוא שואל">למה רגשות האשמה עלו רק אחרי שלושת ימי המאסר?</td>
-              <td data-label="מה הוא עונה">רק כשהבינו שיחזרו לאביהם תשעה במקום עשרה - נזכרו במכירת יוסף וראו את החטא ואת העונש, מידה כנגד מידה.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"ששוב יצאו עשרה ויחזרו תשעה"</td>
-            </tr>
-            </tbody>
-          </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">🔁 תרגול נוסף</span>
-        <h2 class="card-title">אחרי הלמידה - חזרה ותרגול</h2>
-      </div>
-      <div class="card-body">
-        <p class="bm-more-intro">סיימתם ללמוד? אפשר לחזור על החומר:</p>
-        <p class="bm-more-links">
-          <a class="chip-link" href="bereshit-42-questions.html"><span class="chip-icon" aria-hidden="true">📝</span>שאלות ותשובות לחזרה</a>
-          <a class="chip-link" href="bereshit-42-summary.html"><span class="chip-icon" aria-hidden="true">📚</span>סיכום הפרק</a>
-        </p>
-      </div>
-    </section>
-
-  </div>
-</main>
-
-<nav class="chapter-nav" aria-label="ניווט בין פרקי הספר">
-  <a href="bereshit-37.html">← פרק ל"ז</a>
-  <a href="index.html#tab-ya">↺ חזרה ליחידה</a>
-  <a href="bereshit-44.html">פרק מ"ד →</a>
-</nav>
-<div class="toolbar">
-  <button class="btn primary bm-send-btn" type="button" id="sendToTeacherBtn" data-assignment="בראשית פרק מ&quot;ב, ירידת האחים למצרים" aria-controls="bmSendPanel" aria-expanded="false">📤 שלחו למורה</button>
-  <button class="btn" id="printBtn">🖨️ הדפסה</button>
-  <button class="btn danger" id="clearBtn">נקו את כל התשובות</button>
+<nav class="ws-map" aria-label="נושאי הפרק"><a href="#t1">🌾 נושא 1<small>בני יעקב יורדים למצרים</small></a><a href="#t2">🔍 נושא 2<small>יוסף מכיר את אחיו, והם אינם מכירים אותו</small></a><a href="#t3">🤔 נושא 3<small>מדוע התנכר יוסף לאחיו?</small></a><a href="#t4">💔 נושא 4<small>תגובת האחים - "אֲבָל אֲשֵׁמִים אֲנַחְנוּ"</small></a></nav>
+<div class="ws-res"><a href="bereshit-42-summary.html">📚 סיכום הפרק</a><a href="bereshit-42-questions.html">📝 שאלות ותשובות לחזרה</a><a href="bereshit-42-text.html">📖 הפרק המלא</a></div>
+<p class="ws-howto">בכל נושא יש טבלה: קוראים את <b>הפסוק</b> ואת <b>ההסבר</b>, ואם יש - גם את <b>הפרשן</b>. אחר כך עונים על <b>השאלה</b> שבאותה שורה. הכול נשמר לבד במכשיר.</p>
+<style>
+.vt{width:calc(100% - 20px);margin:10px;border-collapse:collapse;table-layout:fixed;font-size:1rem}
+.vt td{overflow-wrap:anywhere}
+.vt th{background:var(--ws-ink,#14284B);color:#fff;padding:6px 8px;text-align:right;font-size:.95rem}
+.vt th.vt-hv{width:36%}.vt th.vt-hg{width:29%}.vt th.vt-ha{width:35%}
+.vt td{border:1px solid var(--ws-line,#DDD3BF);padding:6px 8px;vertical-align:top}
+.vt tr.vt-first td{border-top:3px solid var(--ws-line,#C9BC9F)}
+.vt-vn{display:block;font-size:.8rem;font-weight:700;color:#8A6A3A}
+.vt-vt{font-family:"Frank Ruhl Libre","David Libre",serif;font-size:1.22rem;line-height:1.7}
+.vt tr.vt-kv td.vt-v,.vt tr.vt-kv td.vt-g{background:#FFF4CF}
+.vt-g{color:#38404F;line-height:1.55}
+.vt-prow td{background:#F4F7FC;border-top:2px solid #B9C6DA}
+.vt-ph{font-weight:700;color:#2C4F7A;margin-bottom:6px}.vt-ph small{font-weight:400;color:#6B7385}
+.vt-cs{display:grid;gap:10px;margin-bottom:8px}.vt-n2{grid-template-columns:1fr 1fr}.vt-n3{grid-template-columns:1fr 1fr 1fr}
+.vt-c{background:#fff;border:1px solid #D5DEEC;border-radius:8px;padding:6px 10px;font-size:.95rem}
+.vt-sum{margin-top:8px;background:#EEF6EF;border:1px solid #BFDCC6;border-radius:6px;padding:5px 8px;font-size:.92rem}
+.vt-sum b{color:#1F6A35}.vt-sum p{margin:3px 0 0;line-height:1.5}
+.vt-prow .vt-q{background:#FFFDF6;border:1px solid #E6DCC4;border-radius:8px;padding:8px 10px}
+.vt-c b{color:#2C4F7A}.vt-c small{color:#6B7385}
+.vt-c blockquote{margin:3px 0 0;line-height:1.55}
+.vt-a{background:#FFFDF6}
+.vt .ws-act.vt-q,.vt-q{border:0;padding:0;margin:0}
+.vt-q+.vt-q{margin-top:10px;padding-top:8px;border-top:1px dashed #E2D6BC}
+.vt-q label{display:block;font-weight:700;line-height:1.45}
+.vt-q .ws-in,.vt-q .ws-ta{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:4px 0 0}
+.vt-ta{min-height:6.5em;line-height:1.6;resize:vertical;background:#fff}
+.vt-none{color:#9AA2B1}
+@media (max-width:760px){
+ .vt thead{display:none}
+ .vt,.vt tbody,.vt tr,.vt td{display:block;width:auto}
+ .vt{margin:8px}
+ .vt td{border-width:0 1px 1px}
+ .vt tr.vt-first td.vt-v{border-top:3px solid var(--ws-line,#C9BC9F)}
+ .vt-n2,.vt-n3{grid-template-columns:1fr}
+}
+@media print{
+ .vt{font-size:9.5pt}.vt-vt{font-size:11.5pt}
+ .vt tr{break-inside:avoid}
+ .vt .vt-ta{height:6em !important;min-height:6em;border:1px solid #bbb;border-radius:4px;background:repeating-linear-gradient(transparent,transparent 1.45em,#ddd 1.45em,#ddd calc(1.45em + 1px))}
+}
+</style><section class="ws-topic ws-t1" id="t1"><div class="ws-th"><span class="ws-tn">נושא 1</span><h2>🌾 בני יעקב יורדים למצרים</h2><span class="ws-rng">פרק מ"ב, פסוקים א'-ו'</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>בגלל הרעב שולח יעקב את בניו לשבור אוכל במצרים - בלי בנימין. הם משתחווים ליוסף, השליט על הארץ.</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">הרעב ושליחת הבנים למצרים</td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">א</span><span class="vt-vt">וַיַּרְא יַעֲקֹב כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם וַיֹּאמֶר יַעֲקֹב לְבָנָיו לָמָּה תִּתְרָאוּ</span></td><td class="vt-g vt-gs" rowspan="2">התורה מספרת שהרעב הכבד הגיע גם לארץ כנען. יעקב <b>רואה שיש תבואה למכירה במצרים</b> ("יֶשׁ שֶׁבֶר בְּמִצְרָיִם"), ושואל את בניו: "לָמָּה תִּתְרָאוּ" - למה אתם מסתכלים זה על זה ולא עושים דבר? הוא <b>מצווה עליהם לרדת למצרים ולקנות משם אוכל</b>, "וְנִחְיֶה וְלֹא נָמוּת".</td><td class="vt-a" rowspan="2"><div class="vt-q"><label for="f-p1">✏️ מה ראה יעקב, ומה ביקש מבניו לעשות? (פסוקים א'-ב')</label><textarea class="answer ws-ta vt-ta" id="f-p1" data-id="p1" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ב</span><span class="vt-vt">וַיֹּאמֶר הִנֵּה שָׁמַעְתִּי כִּי יֶשׁ שֶׁבֶר בְּמִצְרָיִם רְדוּ שָׁמָּה וְשִׁבְרוּ לָנוּ מִשָּׁם וְנִחְיֶה וְלֹא נָמוּת</span></td></tr><tr class="vt-gt"><td colspan="3">עשרה אחים יורדים, ובנימין נשאר</td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ג</span><span class="vt-vt">וַיֵּרְדוּ אֲחֵי יוֹסֵף עֲשָׂרָה לִשְׁבֹּר בָּר מִמִּצְרָיִם</span></td><td class="vt-g vt-gs" rowspan="3"><b>עשרה מאחי יוסף יורדים למצרים</b> לקנות תבואה. את <b>בנימין</b>, אחיו של יוסף מאמו רחל, <b>יעקב אינו שולח</b>, משום שהוא חושש <b>"פֶּן יִקְרָאֶנּוּ אָסוֹן"</b> - אחרי שאיבד את יוסף, הוא אינו מוכן לסכן גם את בנימין. כך באים בני ישראל למצרים בתוך שאר הבאים לקנות אוכל.</td><td class="vt-a" rowspan="3"><div class="vt-q"><label for="f-p2">✏️ כמה מבני יעקב ירדו למצרים? את מי לא שלח יעקב, ולמה? (פסוקים ג'-ד')</label><textarea class="answer ws-ta vt-ta" id="f-p2" data-id="p2" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ד</span><span class="vt-vt">וְאֶת בִּנְיָמִין אֲחִי יוֹסֵף לֹא שָׁלַח יַעֲקֹב אֶת אֶחָיו כִּי אָמַר פֶּן יִקְרָאֶנּוּ אָסוֹן</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ה</span><span class="vt-vt">וַיָּבֹאוּ בְּנֵי יִשְׂרָאֵל לִשְׁבֹּר בְּתוֹךְ הַבָּאִים כִּי הָיָה הָרָעָב בְּאֶרֶץ כְּנָעַן</span></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק ג')</div><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק ג')</b><blockquote>וירדו אחי יוסף - ולא כתב בני יעקב, מלמד שהיו מתחרטים במכירתו ונתנו לבם להתנהג עמו באחווה ולפדותו בכל ממון שיפסקו עליהם:</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q5">✏️ בפסוקים א'-ה' בני יעקב מכונים בכינויים שונים: "בָּנָיו", "אֲחֵי יוֹסֵף", "בְּנֵי יִשְׂרָאֵל". מה מלמד הכינוי "אֲחֵי יוֹסֵף" לפי רש"י?</label><textarea class="answer ws-ta vt-ta" id="f-q5" data-id="q5" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק ה')</div><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק ה')</b><blockquote>בתוך הבאים - מטמינים עצמם שלא יכירום, לפי שצִוום אביהם שלא יתראו כלם בפתח אחד אלא שיכנס כל אחד בפתחו, כדי שלא תשלוט בהם עין הרע, שכולם נאים וכולם גיבורים.</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q6">✏️ "וַיָּבֹאוּ בְּנֵי יִשְׂרָאֵל לִשְׁבֹּר בְּתוֹךְ הַבָּאִים" (פסוק ה').<br>(1) מה הקושי במילים "בְּתוֹךְ הַבָּאִים"?<br>(2) כיצד מיישב רש"י קושי זה?</label><textarea class="answer ws-ta vt-ta" id="f-q6" data-id="q6" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr></tbody></table></section><section class="ws-topic ws-t2" id="t2"><div class="ws-th"><span class="ws-tn">נושא 2</span><h2>🔍 יוסף מכיר את אחיו, והם אינם מכירים אותו</h2><span class="ws-rng">פרק מ"ב, פסוקים ז'-כ'</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>יוסף מתנכר לאחיו, מאשים אותם בריגול ואוסר אותם. אחרי שלושה ימים הוא משאיר אחד מהם, ודורש להביא את בנימין.</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">יוסף מכיר את אחיו ומתנכר להם<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 1 בסוף הנושא</span><span class="vt-bchip">🎓 נשאל בבגרות - שאלה 6 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ז</span><span class="vt-vt">וַיַּרְא יוֹסֵף אֶת אֶחָיו וַיַּכִּרֵם וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת וַיֹּאמֶר אֲלֵהֶם מֵאַיִן בָּאתֶם וַיֹּאמְרוּ מֵאֶרֶץ כְּנַעַן לִשְׁבָּר אֹכֶל</span></td><td class="vt-g vt-gs" rowspan="2">התורה מספרת שיוסף רואה את אחיו <b>ומזהה אותם</b>, אך הוא <b>מתנכר אליהם</b> - מתנהג כאילו הם זרים לו, <b>מדבר איתם קשות</b> ושואל <b>"מֵאַיִן בָּאתֶם"</b>. האחים עונים שבאו מארץ כנען לקנות אוכל. יוסף מכיר אותם, אבל <b>הם אינם מכירים אותו</b>.</td><td class="vt-a" rowspan="2"><div class="vt-q"><label for="f-p3">✏️ איך התנהג יוסף כשראה את אחיו? (פסוקים ז'-ח')</label><textarea class="answer ws-ta vt-ta" id="f-p3" data-id="p3" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ח</span><span class="vt-vt">וַיַּכֵּר יוֹסֵף אֶת אֶחָיו וְהֵם לֹא הִכִּרֻהוּ</span></td></tr><tr class="vt-gt"><td colspan="3">ההאשמה: "מְרַגְּלִים אַתֶּם"<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 2 בסוף הנושא</span><span class="vt-bchip">🎓 נשאל בבגרות - שאלה 5 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ט</span><span class="vt-vt">וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם</span></td><td class="vt-g vt-gs" rowspan="3">באותו רגע יוסף נזכר בחלומות שחלם עליהם, ו<b>מאשים את האחים שהם מרגלים</b>: <b>"מְרַגְּלִים אַתֶּם, לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם"</b> - כלומר, באו לבדוק היכן הארץ חלשה ופרוצה. גם כשהאחים מכחישים, יוסף חוזר על ההאשמה.</td><td class="vt-a" rowspan="3"><div class="vt-q"><label for="f-p4">✏️ במה האשים יוסף את אחיו? (פסוק ט')</label><textarea class="answer ws-ta vt-ta" id="f-p4" data-id="p4" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">…</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יב</span><span class="vt-vt">וַיֹּאמֶר אֲלֵהֶם לֹא כִּי עֶרְוַת הָאָרֶץ בָּאתֶם לִרְאוֹת</span></td></tr><tr class="vt-gt"><td colspan="3">המבחן והגזרה הראשונה<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 3 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">טו</span><span class="vt-vt">בְּזֹאת תִּבָּחֵנוּ חֵי פַרְעֹה אִם תֵּצְאוּ מִזֶּה כִּי אִם בְּבוֹא אֲחִיכֶם הַקָּטֹן הֵנָּה</span></td><td class="vt-g vt-gs" rowspan="2">יוסף קובע מבחן: הם לא ייצאו ממצרים עד שאחיהם הקטן יגיע. ב<b>גזרה הראשונה</b> (פסוק ט"ז) <b>כל האחים ייאסרו, ורק אחד מהם יחזור לכנען להביא את בנימין</b>. כפי שיתברר בהמשך, הגזרה הזאת משתנה ונעשית קלה יותר.</td><td class="vt-a" rowspan="2"><div class="vt-q"><label for="f-q9">✏️ השוו בין גזרתו של יוסף לפני שלושת ימי המאסר (פסוק ט"ז) לגזרתו אחריהם (פסוקים י"ט-כ'). מה השתנה?</label><textarea class="answer ws-ta vt-ta" id="f-q9" data-id="q9" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">טז</span><span class="vt-vt">שִׁלְחוּ מִכֶּם אֶחָד וְיִקַּח אֶת אֲחִיכֶם וְאַתֶּם הֵאָסְרוּ וְיִבָּחֲנוּ דִּבְרֵיכֶם הַאֱמֶת אִתְּכֶם וְאִם לֹא חֵי פַרְעֹה כִּי מְרַגְּלִים אַתֶּם</span></td></tr><tr class="vt-gt"><td colspan="3">המאסר והגזרה השנייה<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 4 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">יז</span><span class="vt-vt">וַיֶּאֱסֹף אֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים</span></td><td class="vt-g vt-gs" rowspan="4">יוסף <b>מכניס את כל האחים למאסר לשלושה ימים</b>. ביום השלישי הוא אומר להם "אֶת הָאֱלֹהִים אֲנִי יָרֵא", ו<b>משנה את הגזרה</b>: <b>רק אח אחד יישאר אסור</b>, ו<b>שאר האחים יחזרו לכנען עם אוכל לבתיהם הרעבים ויביאו את בנימין</b>. כך יוכחו דבריהם - "וְלֹא תָמוּתוּ". האחים מקבלים את התנאי.</td><td class="vt-a" rowspan="4"><div class="vt-q"><label for="f-p5">✏️ מה עשה יוסף לאחים, ולכמה זמן? (פסוק י"ז)</label><textarea class="answer ws-ta vt-ta" id="f-p5" data-id="p5" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יח</span><span class="vt-vt">וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יט</span><span class="vt-vt">אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">כ</span><span class="vt-vt">וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן</span></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק ח')</div><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק ח')</b><blockquote>ויכר יוסף - לפי שהניחם חתומי זקן.<br>והם לא הכרהו - שיצא מאצלם בלא חתימת זקן, ועכשיו בא בחתימת זקן.</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q1">✏️ מדוע יוסף מזהה את אחיו, והם אינם מזהים אותו? הסבירו לפי רש"י.</label><textarea class="answer ws-ta vt-ta" id="f-q1" data-id="q1" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רמב"ן (פסוק ט') / רש"י (פסוק י"ב)</div><div class="vt-cs vt-n2"><div class="vt-c"><b>📜 רמב"ן (פסוק ט')</b><blockquote>העלילה הזאת [האשמת הריגול] יצטרך להיות בה טעם או אמתלא [אחיזה במציאות], כי מה עשו להיות אומר להם ככה?</blockquote></div><div class="vt-c"><b>📜 רש"י (פסוק י"ב)</b><blockquote>כי ערות הארץ - שהרי נכנסתם בעשר שערי העיר, ולמה לא נכנסתם בשער אחד?</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q8">✏️ "מְרַגְּלִים אַתֶּם, לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם" (פסוק ט').<br>(1) מה מקשה רמב"ן על עלילת הריגול?<br>(2) כיצד עונה רש"י (פסוק י"ב) על הקושי?</label><textarea class="answer ws-ta vt-ta" id="f-q8" data-id="q8" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק ז')</div><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק ז')</b><blockquote>ויתנכר אליהם - נעשה להם כנכרי בדברים, לדבר קשות.</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q7">✏️ עיינו בפסוקים ז'-כ'.<br>(1) הביאו שלושה מעשים קשים שעושה יוסף לאחיו.<br>(2) על פי רש"י, מה פירוש "וַיִּתְנַכֵּר אֲלֵיהֶם"?</label><textarea class="answer ws-ta vt-ta" id="f-q7" data-id="q7" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr></tbody></table><div class="vt-mh vt-bh">🎓 שאלות בגרות על הנושא <small>שאלות מבחינות קודמות (שאלון 2381) על הפסוקים שלמדנו</small></div><ol class="ws-bqs vt-bqs"><li class="ws-bq-y">📅 תשפ״ד (2024), קיץ · שאלה 4</li><li class="ws-bq-intro"><div class="pasuk-gloss">יוסף ראה את אחיו וזיהה אותם, אבל התנהג אליהם כזר ודיבר איתם קשות; ואמר להם: מאין באתם? והם אמרו: מארץ כנען, לקנות אוכל</li><li class="ws-bq"><div class="ws-bq-h">1.</div><div class="ws-bq-v"><small>📖 פרק מ"ב, פסוקים ז'–ח'</small> <b>(ז)</b> וַיַּרְא יוֹסֵף אֶת אֶחָיו וַיַּכִּרֵם וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת וַיֹּאמֶר אֲלֵהֶם מֵאַיִן בָּאתֶם וַיֹּאמְרוּ מֵאֶרֶץ כְּנַעַן לִשְׁבָּר אֹכֶל <b>(ח)</b> וַיַּכֵּר יוֹסֵף אֶת אֶחָיו וְהֵם לֹא הִכִּרֻהוּ</div><p>כתבו שתי פעולות שעשה יוסף שבהן ההתנכרות שלו לאחיו באה לידי ביטוי.</p><textarea class="answer ws-ta" id="f-bg1" data-id="bg1" rows="3" aria-label="תשובה לשאלת בגרות 1"></textarea></li><li class="ws-bq"><div class="ws-bq-h">2.</div><div class="ws-bq-v"><small>📖 פרק מ"ב, פסוק ט'</small> <b>(ט)</b> וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם</div><p>על פי מה שלמדתם, כתבו תשובה אחת על השאלה מדוע יוסף התנכר לאחיו.<br>(8 נקודות)</p><textarea class="answer ws-ta" id="f-bg2" data-id="bg2" rows="3" aria-label="תשובה לשאלת בגרות 2"></textarea></li><li class="ws-bq"><div class="ws-bq-h">3.</div><div class="ws-bq-v"><small>📖 פרק מ"ב, פסוקים ט"ו–כ'</small> <b>(טו)</b> בְּזֹאת תִּבָּחֵנוּ חֵי פַרְעֹה אִם תֵּצְאוּ מִזֶּה כִּי אִם בְּבוֹא אֲחִיכֶם הַקָּטֹן הֵנָּה <b>(טז)</b> שִׁלְחוּ מִכֶּם אֶחָד וְיִקַּח אֶת אֲחִיכֶם וְאַתֶּם הֵאָסְרוּ וְיִבָּחֲנוּ דִּבְרֵיכֶם הַאֱמֶת אִתְּכֶם וְאִם לֹא חֵי פַרְעֹה כִּי מְרַגְּלִים אַתֶּם <b>(יז)</b> וַיֶּאֱסֹף אֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים <b>(יח)</b> וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא <b>(יט)</b> אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם <b>(כ)</b> וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן</div><p>מה שליט מצרים (יוסף) מחליט בנוגע לאחים בפסוקים ט"ו–י"ז, ומה הוא מחליט בנוגע לאחים בפסוקים י"ח–כ'?</p><textarea class="answer ws-ta" id="f-bg3" data-id="bg3" rows="3" aria-label="תשובה לשאלת בגרות 3"></textarea></li><li class="ws-bq"><div class="ws-bq-h">4.</div><div class="ws-bq-v"><small>📖 פרק מ"ב, פסוקים י"ח–כ'</small> <b>(יח)</b> וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא <b>(יט)</b> אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם <b>(כ)</b> וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן</div><p>על פי מה שלמדתם, מדוע רק לאחר דברי יוסף שבפסוקים י"ח–כ' האחים מביעים חרטה על מכירת יוסף?<br>(8 נקודות)</p><textarea class="answer ws-ta" id="f-bg4" data-id="bg4" rows="3" aria-label="תשובה לשאלת בגרות 4"></textarea></li><li class="ws-bq-y">📅 תשפ״ו (2026), חורף · שאלה 4</li><li class="ws-bq-intro">עיינו בפרק מ"ב, פסוקים ט'–כ'.</li><li class="ws-bq"><div class="ws-bq-h">5.</div><p>(1) יוסף האשים את אחיו בריגול. מה ענו לו האחים בפסוקים י'–י"א, ומה ענו לו האחים בפסוק י"ג?<br>(2) "בְּזֹאת תִּבָּחֵנוּ" (פסוק ט"ו). מה דרש יוסף מן האחים כדי שיוכיחו לו שהם אינם מרגלים?<br>(9 נקודות)</p><textarea class="answer ws-ta" id="f-bx1" data-id="bx1" rows="3" aria-label="תשובה לשאלת בגרות 5"></textarea></li><li class="ws-bq-y">📅 תשפ״ג (2023), חורף · שאלה 5</li><li class="ws-bq-intro">עיינו בפסוקים ז'–כ"ד.</li><li class="ws-bq"><div class="ws-bq-h">6.</div><p>"וַיַּרְא יוֹסֵף אֶת אֶחָיו וַיַּכִּרֵם וַיִּתְנַכֵּר אֲלֵיהֶם וַיְדַבֵּר אִתָּם קָשׁוֹת" (פסוק ז').<br>כתבו בלשונכם שתי ראיות מן הכתוב לניכור שהתנכר יוסף לאחיו או לדרך הקשה שבה התנהג עימם.</p><textarea class="answer ws-ta" id="f-bx3" data-id="bx3" rows="3" aria-label="תשובה לשאלת בגרות 6"></textarea></li></ol></section><section class="ws-topic ws-t3" id="t3"><div class="ws-th"><span class="ws-tn">נושא 3</span><h2>🤔 מדוע התנכר יוסף לאחיו?</h2><span class="ws-rng">פרק מ"ב, הסבר ר' יצחק עראמה</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>יוסף בוחן את אחיו: האם עדיין שונאים אותו, או שהתחרטו?</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">הבקשות של יוסף - למה?<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 1 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ט</span><span class="vt-vt">וַיִּזְכֹּר יוֹסֵף אֵת הַחֲלֹמוֹת אֲשֶׁר חָלַם לָהֶם וַיֹּאמֶר אֲלֵהֶם מְרַגְּלִים אַתֶּם לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם</span></td><td class="vt-g vt-gs" rowspan="5">בפסוקים אלה חוזרות בקשותיו של יוסף: ההאשמה בריגול (פסוק ט'), המבחן "בְּזֹאת תִּבָּחֵנוּ" (פסוק ט"ו), והדרישה להביא את האח הקטן (פסוק כ'). השאלה הגדולה היא למה יוסף מתנהג כך - והתשובה של ר' יצחק עראמה מובאת למטה, בחלק של הפרשנים.</td><td class="vt-a" rowspan="5"><span class="vt-none">קוראים ומבינים</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">…</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">טו</span><span class="vt-vt">בְּזֹאת תִּבָּחֵנוּ חֵי פַרְעֹה אִם תֵּצְאוּ מִזֶּה כִּי אִם בְּבוֹא אֲחִיכֶם הַקָּטֹן הֵנָּה</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">…</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">כ</span><span class="vt-vt">וְאֶת אֲחִיכֶם הַקָּטֹן תָּבִיאוּ אֵלַי וְיֵאָמְנוּ דִבְרֵיכֶם וְלֹא תָמוּתוּ וַיַּעֲשׂוּ כֵן</span></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 ר' יצחק עראמה (עקידת יצחק)</div><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 ר' יצחק עראמה (עקידת יצחק)</b><blockquote>נראה שכוונת יוסף הייתה לבדוק אותם, אם היו עדיין בשנאתם אותו, או אם נחמו ממעשיהם. הוא לא ראה שתתכן לו זה [=שיוכל להוכח אם הינם בעלי תשובה אמיתיים] אם לא בשייבחנם על דבר אחיו בן אמו, לראות מה יעשו כשיראו אותו בצער או בסכנה, ולזה מיד חשב עלילת הגביע, אלא שלא היה שם בנימין, והוצרך להתעולל עלילות ולגלגל ביאתם.</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q10">✏️ מדוע התנכר יוסף לאחיו? הסבירו לפי ר' יצחק עראמה.</label><textarea class="answer ws-ta vt-ta" id="f-q10" data-id="q10" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr></tbody></table><div class="vt-mh vt-bh">🎓 שאלות בגרות על הנושא <small>שאלות מבחינות קודמות (שאלון 2381) על הפסוקים שלמדנו</small></div><ol class="ws-bqs vt-bqs"><li class="ws-bq-y">📅 תשפ״ו (2026), חורף · שאלה 4</li><li class="ws-bq-intro"><b>"עקדת יצחק" (לפרק מ"ב):</b> "נראה שכוונת יוסף הייתה לבדוק אותם אם היו עדיין בשנאתם אותו... הוא לא ראה שתיתכן לו זה אם לא שיבחנם [שיבחן אותם] על דבר אחיו בן אימו [בנימין] לראות מה יעשו כשיראו אותו בצער או בסכנה, ולזה מייד חשב עלילת הגביע, אלא שלא היה שם בנימין והוצרך להתעולל עלילות ולגלגל ביאתם".</li><li class="ws-bq"><div class="ws-bq-h">1.</div><p>על פי ה"עקדת יצחק", מה רצה יוסף לבדוק בנוגע לאחיו, ומדוע לשם כך ציווה עליהם להביא את בנימין?<br>(8 נקודות)</p><textarea class="answer ws-ta" id="f-bx2" data-id="bx2" rows="3" aria-label="תשובה לשאלת בגרות 1"></textarea></li></ol></section><section class="ws-topic ws-t4" id="t4"><div class="ws-th"><span class="ws-tn">נושא 4</span><h2>💔 תגובת האחים - "אֲבָל אֲשֵׁמִים אֲנַחְנוּ"</h2><span class="ws-rng">פרק מ"ב, פסוקים כ"א-כ"ד</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>האחים מתוודים על אכזריותם כלפי יוסף. יוסף שומע, בוכה, ואוסר את שמעון לעיניהם.</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">שלושת ימי המאסר</td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">יז</span><span class="vt-vt">וַיֶּאֱסֹף אֹתָם אֶל מִשְׁמָר שְׁלֹשֶׁת יָמִים</span></td><td class="vt-g vt-gs" rowspan="3">שלושת ימי המאסר עוברים, ויוסף מודיע שרק אחד מהאחים יישאר אסור, והשאר יחזרו הביתה עם אוכל.</td><td class="vt-a" rowspan="3"><span class="vt-none">קוראים ומבינים</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יח</span><span class="vt-vt">וַיֹּאמֶר אֲלֵהֶם יוֹסֵף בַּיּוֹם הַשְּׁלִישִׁי זֹאת עֲשׂוּ וִחְיוּ אֶת הָאֱלֹהִים אֲנִי יָרֵא</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יט</span><span class="vt-vt">אִם כֵּנִים אַתֶּם אֲחִיכֶם אֶחָד יֵאָסֵר בְּבֵית מִשְׁמַרְכֶם וְאַתֶּם לְכוּ הָבִיאוּ שֶׁבֶר רַעֲבוֹן בָּתֵּיכֶם</span></td></tr><tr class="vt-gt"><td colspan="3">"אֲבָל אֲשֵׁמִים אֲנַחְנוּ"<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 2 בסוף הנושא</span><span class="vt-bchip">🎓 נשאל בבגרות - שאלה 3 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">כא</span><span class="vt-vt">וַיֹּאמְרוּ אִישׁ אֶל אָחִיו אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ בְּהִתְחַנְנוֹ אֵלֵינוּ וְלֹא שָׁמָעְנוּ עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת</span></td><td class="vt-g vt-gs" rowspan="1">דווקא עכשיו האחים אומרים זה לזה <b>"אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ"</b>: הם נזכרים ש<b>ראו את מצוקתו של יוסף כשהתחנן אליהם, ולא שמעו לו</b>, ומבינים ש<b>בגלל זה באה עליהם הצרה הזאת</b>.</td><td class="vt-a" rowspan="1"><div class="vt-q"><label for="f-p6">✏️ על מה אמרו האחים "אֲבָל אֲשֵׁמִים אֲנַחְנוּ"? (פסוק כ"א)</label><textarea class="answer ws-ta vt-ta" id="f-p6" data-id="p6" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class="vt-gt"><td colspan="3">דברי ראובן<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 1 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">כב</span><span class="vt-vt">וַיַּעַן רְאוּבֵן אֹתָם לֵאמֹר הֲלוֹא אָמַרְתִּי אֲלֵיכֶם לֵאמֹר אַל תֶּחֶטְאוּ בַיֶּלֶד וְלֹא שְׁמַעְתֶּם וְגַם דָּמוֹ הִנֵּה נִדְרָשׁ</span></td><td class="vt-g vt-gs" rowspan="1"><b>ראובן</b> מזכיר לאחיו: <b>"הֲלוֹא אָמַרְתִּי אֲלֵיכֶם... אַל תֶּחֶטְאוּ בַיֶּלֶד, וְלֹא שְׁמַעְתֶּם"</b> - הוא הזהיר אותם לא לפגוע ביוסף, והם לא הקשיבו; ועכשיו <b>"גַם דָּמוֹ הִנֵּה נִדְרָשׁ"</b> - הם נענשים על כך.</td><td class="vt-a" rowspan="1"><div class="vt-q"><label for="f-p7">✏️ מה אמר ראובן לאחיו? (פסוק כ"ב)</label><textarea class="answer ws-ta vt-ta" id="f-p7" data-id="p7" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 נחמה לייבוביץ (עיונים בספר בראשית, עמ' 331)</div><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 נחמה לייבוביץ (עיונים בספר בראשית, עמ' 331)</b><blockquote>מדוע זה רק אחרי שלושה ימים במשמר, רק אחרי שהוצאו מתוכו... מדוע התעורר רק עתה רגש האשמה בלבם", ומדוע לא נזכרו במכירת אחיהם במשך שלושת ימי המאסר הארוכים, בשבתם שם בפחד, שלא ישובו הביתה?.... ונראית לנו תשובת בעל [הפירוש] עקדת יצחק, שרק עתה בשוותם לנגד עיניהם ששוב יבואו אל אביהם ואחד מהם נעדר, בזוכרם ששוב יצאו עשרה ויחזרו תשעה [כי שמעון נאסר], ויהיה עליהם לעמוד בפני אביהם הזקן ולתת תשובה והסבר להעדר האחד – עכשיו עלתה אסוסציאציה של: אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ לנגד עיניהם, וראו את החטא ואת עונשו – מידה כנגד מידה: עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q11">✏️ מדוע עלו רגשות האשמה בלב האחים רק עכשיו, ולא בשלושת ימי המאסר? הסבירו לפי נחמה לייבוביץ (בעקבות עקידת יצחק).</label><textarea class="answer ws-ta vt-ta" id="f-q11" data-id="q11" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רד"ק (פסוק כ"א) / ספורנו (פסוק כ"א)</div><div class="vt-cs vt-n2"><div class="vt-c"><b>📜 רד"ק (פסוק כ"א)</b><blockquote>למדנו בסיפור הזה כי כשתבוא צרה לאדם, ראוי לו לפשפש במעשיו ולבדוק מה היה המעשה הרע שעשה, ושיתחרט עליו ויתוודה לפני האל ויבקש ממנו כפרה.</blockquote></div><div class="vt-c"><b>📜 ספורנו (פסוק כ"א)</b><blockquote>וְהָיִינוּ אַכְזָרִים נֶגֶד אָחִינוּ, אַף עַל פִּי שֶׁחֲשַׁבְנוּהוּ לְרוֹדֵף הָיָה לָנוּ לְרַחֵם 'בְּהִתְחַנְנוֹ'. וּכְנֶגֶד מִדַּת אַכְזָרִיּוּתֵנוּ זֶה הָאִישׁ מִתְאַכְזֵר נֶגְדֵּנוּ.</blockquote></div></div><div class="vt-q vt-qc"><label for="f-q2">✏️ "אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ" (פסוק כ"א).<br>(1) על פי רד"ק, איזה לקח לומדים מדברי האחים?<br>(2) על פי ספורנו, כיצד הייתה הצרה מידה כנגד מידה?</label><textarea class="answer ws-ta vt-ta" id="f-q2" data-id="q2" rows="4" placeholder="התשובה שלי"></textarea></div></td></tr></tbody></table><div class="vt-mh vt-bh">🎓 שאלות בגרות על הנושא <small>שאלות מבחינות קודמות (שאלון 2381) על הפסוקים שלמדנו</small></div><ol class="ws-bqs vt-bqs"><li class="ws-bq-y">📅 תש״ף (2020), קיץ · שאלה 5</li><li class="ws-bq"><div class="ws-bq-h">1.</div><div class="ws-bq-v"><small>📖 פרק מ"ב, פסוקים כ"ו–כ"ח</small> <b>(כו)</b> וַיִּשְׂאוּ אֶת שִׁבְרָם עַל חֲמֹרֵיהֶם וַיֵּלְכוּ מִשָּׁם <b>(כז)</b> וַיִּפְתַּח הָאֶחָד אֶת שַׂקּוֹ לָתֵת מִסְפּוֹא לַחֲמֹרוֹ בַּמָּלוֹן וַיַּרְא אֶת כַּסְפּוֹ וְהִנֵּה הוּא בְּפִי אַמְתַּחְתּוֹ <b>(כח)</b> וַיֹּאמֶר אֶל אֶחָיו הוּשַׁב כַּסְפִּי וְגַם הִנֵּה בְאַמְתַּחְתִּי וַיֵּצֵא לִבָּם וַיֶּחֶרְדוּ אִישׁ אֶל אָחִיו לֵאמֹר מַה זֹּאת עָשָׂה אֱלֹהִים לָנוּ</div><p>עיין בפרק מ"ב, פסוקים כ"ו-כ"ח.<br>מדוע נחרדו האחים ממציאת כספם באמתחותיהם?</p><textarea class="answer ws-ta" id="f-bg5" data-id="bg5" rows="3" aria-label="תשובה לשאלת בגרות 1"></textarea></li><li class="ws-bq"><div class="ws-bq-h">2.</div><div class="ws-bq-v"><small>📖 פרק מ"ב, פסוק כ"א · פרק מ"ב, פסוק כ"ח</small> <b>(כא)</b> וַיֹּאמְרוּ אִישׁ אֶל אָחִיו אֲבָל אֲשֵׁמִים אֲנַחְנוּ עַל אָחִינוּ אֲשֶׁר רָאִינוּ צָרַת נַפְשׁוֹ בְּהִתְחַנְנוֹ אֵלֵינוּ וְלֹא שָׁמָעְנוּ עַל כֵּן בָּאָה אֵלֵינוּ הַצָּרָה הַזֹּאת <b>(כח)</b> וַיֹּאמֶר אֶל אֶחָיו הוּשַׁב כַּסְפִּי וְגַם הִנֵּה בְאַמְתַּחְתִּי וַיֵּצֵא לִבָּם וַיֶּחֶרְדוּ אִישׁ אֶל אָחִיו לֵאמֹר מַה זֹּאת עָשָׂה אֱלֹהִים לָנוּ</div><p>עיין בפרק מ"ב, פסוקים כ"א-כ"ב.<br>הסבר נקודת דמיון אחת בין תגובת האחים בפסוק כ"א על דברי יוסף ובין תגובתם בפסוקים כ"ו-כ"ח על מציאת כספם באמתחותיהם.<br>(8 נקודות)</p><textarea class="answer ws-ta" id="f-bg6" data-id="bg6" rows="3" aria-label="תשובה לשאלת בגרות 2"></textarea></li><li class="ws-bq-y">📅 תשפ״ג (2023), חורף · שאלה 5</li><li class="ws-bq-intro">עיינו בפסוקים ז'–כ"ד.</li><li class="ws-bq"><div class="ws-bq-h">3.</div><p>על פי פסוק כ"א, הסבירו מה אמרו האחים זה לזה בעקבות דברי יוסף.</p><textarea class="answer ws-ta" id="f-bx4" data-id="bx4" rows="3" aria-label="תשובה לשאלת בגרות 3"></textarea></li></ol></section>
+<div class="ws-tools toolbar">
+ <button class="btn primary bm-send-btn" type="button" id="sendToTeacherBtn" data-assignment="בראשית פרק מ&quot;ב, האחים יורדים למצרים" aria-controls="bmSendPanel" aria-expanded="false">📤 שלחו למורה</button>
+ <button class="btn" type="button" id="printBtn">🖨️ הדפסה</button>
+ <button class="btn danger" type="button" id="clearBtn">נקו את כל התשובות</button>
 </div>
 <div class="bm-send-panel" id="bmSendPanel" role="region" aria-label="שליחה למורה" hidden></div>
-<div class="bm-save-info" id="printHelp">
-  <p><span aria-hidden="true">💾</span> <b>מה נשמר?</b> כל מה שכותבים בדף נשמר לבד, בדפדפן במחשב הזה. אפשר לסגור את הדף ולחזור אחר כך.</p>
-  <p><span aria-hidden="true">📤</span> <b>מה נשלח?</b> "שלחו למורה" שולח למורה את השם, הכיתה והתשובות שכתבתם בדף הזה - ושום דבר אחר.</p>
-  <p><span aria-hidden="true">🖨️</span> <b>הדפסה</b> - רק אם רוצים את הדף גם על נייר.</p>
-  <p class="bm-send-last" id="bmSendLast" hidden></p>
-</div>
-
-<footer class="credit">ספר בראשית, פרק מ"ב · התשובות נשמרות אוטומטית בדפדפן שלכם</footer>
-
+<p class="bm-send-last" id="bmSendLast" hidden></p>
+<nav class="ws-chnav" aria-label="ניווט בין פרקים"><a href="bereshit-37.html">→ פרק ל&quot;ז</a><a href="index.html#tab-ya">↺ חזרה ליחידה</a><a href="bereshit-44.html">פרק מ&quot;ד ←</a></nav>
+</main>
 <script>
-const STORAGE_KEY = 'bereshit-ch42-answers';
-const NAME_KEY = 'bereshit-ch42-student';
-const textareas = Array.from(document.querySelectorAll('textarea.answer'));
-const progressFill = document.getElementById('progressFill');
-const progressTrack = document.getElementById('progressTrack');
-const progressLabel = document.getElementById('progressLabel');
-const saveNote = document.getElementById('saveNote');
-const nameInput = document.getElementById('studentName');
-const classInput = document.getElementById('studentClass');
-const printNameLine = document.getElementById('printNameLine');
-let saveTimer = null;
-let noteTimer = null;
-
-function updatePrintNameLine(){
-  const name = (nameInput.value || '').trim();
-  const cls = (classInput.value || '').trim();
-  if(!name && !cls){ printNameLine.textContent = 'שם: __________________    כיתה: ________'; return; }
-  printNameLine.textContent = 'שם: ' + (name || '____________') + '    כיתה: ' + (cls || '______');
-}
-
-function saveStudentInfo(){
-  try{
-    localStorage.setItem(NAME_KEY, JSON.stringify({ name: nameInput.value, cls: classInput.value }));
-  }catch(e){ /* אחסון חסום */ }
-  updatePrintNameLine();
-}
-
-function loadStudentInfo(){
-  try{
-    const raw = localStorage.getItem(NAME_KEY);
-    if(raw){
-      const data = JSON.parse(raw);
-      nameInput.value = data.name || '';
-      classInput.value = data.cls || '';
-    }
-  }catch(e){ /* אחסון חסום */ }
-  updatePrintNameLine();
-}
-
-function updateProgress(){
-  const filled = textareas.filter(t => t.value.trim().length > 0).length;
-  const pct = textareas.length ? Math.round(filled / textareas.length * 100) : 0;
-  progressFill.style.width = pct + '%';
-  if(progressTrack) progressTrack.setAttribute('aria-valuenow', String(pct));
-  progressLabel.textContent = filled + ' / ' + textareas.length + ' שאלות';
-}
-
-function markFilled(t){
-  if(t.value.trim().length > 0) t.classList.add('filled');
-  else t.classList.remove('filled');
-}
-
-function flashSaved(){
-  saveNote.classList.add('show');
-  clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => saveNote.classList.remove('show'), 1200);
-}
-
-function saveAnswers(){
-  const data = {};
-  textareas.forEach(t => { data[t.dataset.id] = t.value; });
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    flashSaved();
-  }catch(e){
-    console.error('שגיאת שמירה', e);
-  }
-}
-
-function loadAnswers(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      const data = JSON.parse(raw);
-      textareas.forEach(t => {
-        if(data[t.dataset.id]){
-          t.value = data[t.dataset.id];
-          markFilled(t);
-        }
+(function(){
+  var KEY='bm-ws:bereshit-42';
+  var data={}; try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} }
+  /* העברת תשובות מהדף הקודם של הפרק - שום דבר לא הולך לאיבוד */
+  try{ var old=JSON.parse(localStorage.getItem('bereshit-ch42-answers')||'{}')||{}, ch=false;
+    Object.keys(old).forEach(function(k){ if(old[k] && data[k]==null){ data[k]=old[k]; ch=true; } }); if(ch) save();
+    var st=JSON.parse(localStorage.getItem('bereshit-ch42-student')||'null');
+    if(st){ var n=document.getElementById('studentName'), c=document.getElementById('studentClass');
+      if(n && !n.value && st.name) n.value=st.name; if(c && !c.value && st.cls) c.value=st.cls; } }catch(e){}
+  /* תשובות כתובות */
+  document.querySelectorAll('.answer[data-id]').forEach(function(f){
+    var id=f.getAttribute('data-id'); if(data[id]!=null) f.value=data[id];
+    f.addEventListener('input',function(){ data[id]=f.value; save(); });
+  });
+  /* בדיקת שאלות ההבנה: מציג תשובה מוצעת מתחת לכל שורה */
+  document.querySelectorAll('[data-check]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var keys=b.closest('.ws-act').querySelectorAll('.ws-key'), show=keys.length && keys[0].hidden;
+      keys.forEach(function(k){ k.hidden=!show; });
+      b.textContent=show?'הסתרת התשובות':'בדיקה';
+    });
+  });
+  /* עשו או יעקב */
+  document.querySelectorAll('.ws-sort').forEach(function(ul,si){
+    var items=ul.querySelectorAll('.ws-sort-i'), score=ul.closest('.ws-act').querySelector('[data-score]');
+    function paint(){
+      var ok=0,done=0;
+      items.forEach(function(li,i){
+        var p=data['sort'+si+'_'+i]; li.classList.remove('ok','bad');
+        li.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-pick')===p); b.setAttribute('aria-pressed',b.getAttribute('data-pick')===p?'true':'false'); });
+        if(p){ done++; if(p===li.getAttribute('data-ans')){ok++;li.classList.add('ok');} else li.classList.add('bad'); }
       });
+      score.textContent=done?('✓ '+ok+' מתוך '+items.length+' נכונים'):'';
     }
-  }catch(e){
-    // אין תשובות שמורות עדיין, או שהדפדפן חוסם אחסון מקומי
-  }
-  updateProgress();
-}
-
-textareas.forEach(t => {
-  t.addEventListener('input', () => {
-    markFilled(t);
-    updateProgress();
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveAnswers, 500);
+    items.forEach(function(li,i){
+      li.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ data['sort'+si+'_'+i]=b.getAttribute('data-pick'); save(); paint(); }); });
+    });
+    paint();
   });
-});
-
-document.querySelectorAll('.hint-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const box = btn.nextElementSibling;
-    const showing = box.hidden;
-    box.hidden = !showing;
-    btn.textContent = showing ? '🙈 הסתר תשובה' : '🔎 הצג תשובה';
+  /* סידור אירועים */
+  document.querySelectorAll('.ws-seq').forEach(function(ol,qi){
+    var msg=ol.parentNode.querySelector('[data-seqmsg]');
+    var saved=data['seq'+qi];
+    if(Array.isArray(saved)) saved.forEach(function(p){ var li=ol.querySelector('[data-pos="'+p+'"]'); if(li) ol.appendChild(li); });
+    function num(){ ol.querySelectorAll('.ws-seq-i').forEach(function(li,i){ li.querySelector('.ws-seq-n').textContent=i+1; li.classList.remove('ok','bad'); }); msg.textContent=''; }
+    function store(){ data['seq'+qi]=Array.prototype.map.call(ol.children,function(li){return li.getAttribute('data-pos');}); save(); }
+    ol.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return; var li=b.closest('.ws-seq-i');
+      if(b.hasAttribute('data-up') && li.previousElementSibling) ol.insertBefore(li,li.previousElementSibling);
+      if(b.hasAttribute('data-down') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling,li);
+      num(); store(); b.focus();
+    });
+    ol.parentNode.querySelector('[data-seqcheck]').addEventListener('click',function(){
+      var ok=0, all=ol.children.length;
+      Array.prototype.forEach.call(ol.children,function(li,i){ var good=String(i)===li.getAttribute('data-pos'); li.classList.toggle('ok',good); li.classList.toggle('bad',!good); if(good) ok++; });
+      msg.textContent= ok===all ? '🎉 כל הכבוד! הכול מסודר נכון.' : ok+' מתוך '+all+' במקום הנכון. האדומים צריכים לזוז.';
+    });
+    num();
   });
-});
-
-document.getElementById('clearBtn').addEventListener('click', () => {
-  if(!confirm('למחוק את כל התשובות בדף העבודה? אי אפשר לשחזר לאחר מכן.')) return;
-  textareas.forEach(t => { t.value = ''; markFilled(t); });
-  updateProgress();
-  saveAnswers();
-});
-
-document.getElementById('printBtn').addEventListener('click', () => {
-  if(!nameInput.value.trim()){ nameInput.focus(); alert('לפני ההגשה, כתבו למעלה את שמכם כדי שאדע ממי הקובץ.'); return; }
-  window.print();
-});
-
-[nameInput, classInput].forEach(inp => { inp.addEventListener('input', saveStudentInfo); });
-
-loadStudentInfo();
-loadAnswers();
+  document.getElementById('printBtn').addEventListener('click',function(){ window.print(); });
+  /* חלוקה לעמודים: כל נושא בעמוד משלו, והעמוד האחרון - שאלות הבגרות. הכרטיסים למעלה הם הלשוניות */
+  (function(){
+    var pages=[].slice.call(document.querySelectorAll('main .ws-topic'));
+    if(pages.length<2) return;
+    var tabs=[].slice.call(document.querySelectorAll('.ws-map a')), KP=KEY+':page';
+    function idx(id){ for(var i=0;i<pages.length;i++) if(pages[i].id===id) return i; return -1; }
+    pages.forEach(function(p,i){
+      var nav=document.createElement('div'); nav.className='ws-pager';
+      nav.innerHTML=(i>0?'<button type="button" data-go="'+(i-1)+'">→ לעמוד הקודם</button>':'<span></span>')+
+        '<span class="ws-pg">עמוד '+(i+1)+' מתוך '+pages.length+'</span>'+
+        (i<pages.length-1?'<button type="button" class="next" data-go="'+(i+1)+'">לעמוד הבא ←</button>':'<span></span>');
+      p.appendChild(nav);
+    });
+    function show(i,scroll){
+      i=Math.max(0,Math.min(pages.length-1,i||0));
+      pages.forEach(function(p,k){ p.hidden=(k!==i); });
+      tabs.forEach(function(t,k){ t.classList.toggle('on',k===i); if(k===i) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
+      try{ localStorage.setItem(KP,String(i)); }catch(e){}
+      if(scroll){ var top=document.querySelector('.ws-map')||pages[i]; top.scrollIntoView({behavior:'smooth',block:'start'}); }
+    }
+    function go(i){ show(i,true); try{ history.replaceState(null,'','#'+pages[Math.max(0,Math.min(pages.length-1,i))].id); }catch(e){} }
+    tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+    document.addEventListener('click',function(e){ var b=e.target.closest && e.target.closest('[data-go]'); if(b) go(+b.getAttribute('data-go')); });
+    window.addEventListener('hashchange',function(){ var i=idx(location.hash.slice(1)); if(i>=0) show(i,false); });
+    var start=idx(location.hash.slice(1));
+    if(start<0){ try{ start=+(localStorage.getItem(KP)||0); }catch(e){ start=0; } }
+    show(start,false);
+  })();
+  document.getElementById('clearBtn').addEventListener('click',function(){
+    if(!confirm('למחוק את כל התשובות בדף?')) return;
+    data={}; save(); location.reload();
+  });
+})();
 </script>
 <script src="assets/progress-tracker.js"></script>
-<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
-
-<script src="assets/guide/bereshit-42.js"></script>
-<script src="assets/steps.js?v=5"></script>
-<script src="assets/guide.js"></script>
 <script src="assets/units-data.js"></script>
 <script src="assets/bm-api.js"></script>
 <script src="assets/direct-submit.js?v=3"></script>
 <script src="assets/send-to-teacher.js?v=6"></script>
 <script src="assets/lesson-mode.js?v=18"></script>
 <script src="assets/class-dock.js?v=14"></script>
+<script src="assets/answer-key.js?v=6"></script>
 <script src="assets/teacher-key-link.js?v=9"></script>
 </body>
 </html>
