@@ -122,7 +122,92 @@
     page.addEventListener('change', function(){ remember('bm-pp-task', page.value); box.refresh(); });
   }
 
+  /* ---- סידור הרשימות הנפתחות בקבוצות ----
+     שיעורים לפי סדרות (תצורת השם, משקלים, מיקוד…) ← דפי עבודה ותרגול ← סיכומים וטבלאות ← מבחנים */
+  var SERIES_NAME = { 'גזרת':'גזרות' };
+  function kind(title){
+    var t = norm(title);
+    if(/^חזרה למבחן|לקראת המבחן/.test(t)) return 'work';
+    if(/מבחן/.test(t)) return 'exam';
+    if(/דף עבודה|תרגול|בדיקה עצמית|משימת סיכום|חזרה/.test(t)) return 'work';
+    if(/סיכום|טבלא|טבלת/.test(t)) return 'sum';
+    return 'lesson';
+  }
+  var KIND_LABEL = { work:'✏️ דפי עבודה ותרגול', sum:'📋 סיכומים וטבלאות', exam:'📝 מבחנים' };
+  function seriesOf(title){
+    var m = String(title).split(/\s*[,:—–]\s*|\s+-\s+/);
+    if(m.length > 1 && m[0].length < 30) return m[0].trim();
+    var w = String(title).trim().split(/\s+/)[0];
+    return SERIES_NAME[w] ? w : '';
+  }
+  /* opts: מערך option. מחזיר [{label, opts}] לפי הסדר */
+  function groupOptions(opts, prefix){
+    var lessons = [], other = { work:[], sum:[], exam:[] };
+    opts.forEach(function(o){ var k = kind(o.textContent); if(k === 'lesson') lessons.push(o); else other[k].push(o); });
+    var count = {}; lessons.forEach(function(o){ var s = seriesOf(o.textContent); if(s) count[s] = (count[s] || 0) + 1; });
+    var groups = [], byName = {}, general = [];
+    lessons.forEach(function(o){
+      var s = seriesOf(o.textContent);
+      if(s && count[s] > 1){
+        if(!byName[s]){ byName[s] = { label:'📚 ' + (SERIES_NAME[s] || s), opts:[] }; groups.push(byName[s]); }
+        byName[s].opts.push(o);
+      } else general.push(o);
+    });
+    if(general.length) groups.unshift({ label:'📚 שיעורים', opts:general });
+    ['work', 'sum', 'exam'].forEach(function(k){ if(other[k].length) groups.push({ label:KIND_LABEL[k], opts:other[k] }); });
+    if(prefix) groups.forEach(function(g){ g.label = prefix + ' · ' + g.label; });
+    return groups;
+  }
+  function fill(sel, groups, before){
+    var val = sel.value;
+    sel.replaceChildren.apply(sel, before || []);
+    groups.forEach(function(g){
+      if(g.opts.length === 1 && g.plain){ sel.appendChild(g.opts[0]); return; }
+      var og = document.createElement('optgroup'); og.label = g.label;
+      g.opts.forEach(function(o){ og.appendChild(o); }); sel.appendChild(og);
+    });
+    sel.value = val; if(sel.selectedIndex < 0) sel.selectedIndex = 0;
+  }
+  /* "דף" במשימה חדשה: מתמלא מחדש בכל החלפת יחידה */
+  function organizeTaskPage(){
+    var page = document.getElementById('ttTaskPage');
+    if(!page || page.dataset.ppOrg) return; page.dataset.ppOrg = '1';
+    var busy = false;
+    function run(){
+      if(busy || page.querySelector('optgroup') || page.options.length < 8) return;
+      busy = true;
+      try{ fill(page, groupOptions(Array.prototype.slice.call(page.options))); } finally { busy = false; }
+    }
+    run();
+    new MutationObserver(run).observe(page, { childList:true });
+  }
+  /* "שליחת הכיתה לדף" / "דף פתיחה": כל יחידה מתחלקת לכמה קבוצות */
+  function organizeTargets(sel){
+    if(!sel || sel.dataset.ppOrg) return; sel.dataset.ppOrg = '1';
+    var val = sel.value, out = [];
+    Array.prototype.forEach.call(sel.children, function(og){
+      if(og.tagName !== 'OPTGROUP'){ out.push({ raw:og }); return; }
+      var opts = Array.prototype.slice.call(og.children);
+      if(opts.length < 8){ out.push({ raw:og }); return; }
+      var whole = opts.filter(function(o){ return / - כל היחידה$/.test(o.textContent); });
+      var rest = opts.filter(function(o){ return whole.indexOf(o) < 0; });
+      var gs = groupOptions(rest, og.label);
+      if(whole.length && gs.length) gs[0].opts = whole.concat(gs[0].opts);
+      gs.forEach(function(g){ out.push(g); });
+    });
+    sel.replaceChildren();
+    out.forEach(function(g){
+      if(g.raw){ sel.appendChild(g.raw); return; }
+      var og = document.createElement('optgroup'); og.label = g.label;
+      g.opts.forEach(function(o){ og.appendChild(o); }); sel.appendChild(og);
+    });
+    sel.value = val; if(sel.selectedIndex < 0) sel.selectedIndex = 0;
+  }
+
   function scan(){
+    organizeTargets(document.getElementById('ttNavTarget'));
+    organizeTargets(document.getElementById('ttLessonTarget'));
+    organizeTaskPage();
     enhanceSelect(document.getElementById('ttNavTarget'), 'bm-pp-nav');
     enhanceSelect(document.getElementById('ttLessonTarget'), 'bm-pp-nav');
     enhanceTask();
