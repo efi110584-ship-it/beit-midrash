@@ -68,8 +68,11 @@
       var span = parseInt(td.getAttribute("rowspan") || "1", 10) || 1;
       var verses = [];
       for(var j = i; j < rows.length && j < i + span; j++){
-        var n = rows[j].querySelector(".vt-vn"), t = rows[j].querySelector(".vt-vt");
-        if(t) verses.push([n ? n.textContent.trim() : "", t.textContent.trim()]);
+        /* תא פסוקים יכול להכיל כמה פסוקים (כל vt-vt עם ה-vt-vn שלפניו) */
+        rows[j].querySelectorAll("td.vt-v .vt-vt").forEach(function(t){
+          var n = t.previousElementSibling;
+          verses.push([n && n.classList.contains("vt-vn") ? n.textContent.trim() : "", t.textContent.trim()]);
+        });
       }
       var body = document.createElement("div");
       body.className = "vtx-body";
@@ -156,8 +159,10 @@
   function versesRefs(){
     var list = [];
     document.querySelectorAll("td.vt-v").forEach(function(td){
-      var n = td.querySelector(".vt-vn"), t = td.querySelector(".vt-vt");
-      if(n && t) list.push({ el:td, n:n.textContent.replace(/[⭐\s]+$/,"").trim(), k:lbl(n.textContent), t:t.textContent.trim() });
+      td.querySelectorAll(".vt-vt").forEach(function(t){
+        var n = t.previousElementSibling;
+        if(n && n.classList.contains("vt-vn")) list.push({ el:n, n:n.textContent.replace(/[⭐\s]+$/,"").trim(), k:lbl(n.textContent), t:t.textContent.trim() });
+      });
     });
     if(!list.length) return;
     function before(x, y){ return !!(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING); }
