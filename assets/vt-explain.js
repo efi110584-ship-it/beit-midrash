@@ -150,35 +150,67 @@
   /* ---------- הפסוק לפני דברי הפרשן ----------
      בכותרת של פרשן כמו 'רש"י (פסוק ב')' או 'רש"י (פסוקים י'-י"א)' מוסיפים
      לפני הציטוט את הפסוק עצמו, כפי שהוא מופיע בטבלת הפסוקים בדף. */
-  function lbl(s){ return String(s || "").replace(/[\s'"׳״`]/g, ""); }
+  /* מספר פסוק -> אותיות בלבד ("כ"ז, מ"א⭐" -> "מא") */
+  function lbl(s){ s = String(s || ""); var i = s.lastIndexOf(","); if(i >= 0) s = s.slice(i + 1); return s.replace(/[^א-ת]/g, ""); }
+  var REF = /פסוק(?:ים)?\s+([א-ת][א-ת"'׳״]{0,4})(?:\s*[-–]\s*([א-ת][א-ת"'׳״]{0,4})(?=[\s),;.]|$))?/;
   function versesRefs(){
     var list = [];
     document.querySelectorAll("td.vt-v").forEach(function(td){
       var n = td.querySelector(".vt-vn"), t = td.querySelector(".vt-vt");
-      if(n && t) list.push({ n:n.textContent.trim(), k:lbl(n.textContent), t:t.textContent.trim() });
+      if(n && t) list.push({ el:td, n:n.textContent.replace(/[⭐\s]+$/,"").trim(), k:lbl(n.textContent), t:t.textContent.trim() });
     });
     if(!list.length) return;
-    function find(k, from){ for(var i = from || 0; i < list.length; i++) if(list[i].k === k) return i; return -1; }
-    document.querySelectorAll(".vt-c").forEach(function(c){
-      var b = c.querySelector(":scope > b");
-      if(!b || c.querySelector(".vt-src, .vtx-src")) return;
-      var m = b.textContent.match(/\(\s*פסוק(?:ים)?\s+([^)\-–]+?)\s*(?:[-–]\s*([^)]+?))?\s*\)/);
-      if(!m) return;
-      var a = find(lbl(m[1])); if(a < 0) return;
-      var z = m[2] ? find(lbl(m[2]), a) : a; if(z < 0) z = a;
+    function before(x, y){ return !!(x.compareDocumentPosition(y) & Node.DOCUMENT_POSITION_FOLLOWING); }
+    /* הפסוק הקרוב ביותר שמופיע לפני הפרשן (בדף עם שני פרקים מספרים חוזרים) */
+    function find(k, at){
+      var best = -1, after = -1;
+      for(var i = 0; i < list.length; i++){
+        if(list[i].k !== k) continue;
+        if(before(list[i].el, at)) best = i; else if(after < 0) after = i;
+      }
+      return best >= 0 ? best : after;
+    }
+    function box(text, at){
+      var m = text.match(REF);
+      if(!m) return null;
+      var a = find(lbl(m[1]), at); if(a < 0) return null;
+      var z = a;
+      if(m[2]){ var kz = lbl(m[2]); for(var j = a; j < list.length && j <= a + 6; j++) if(list[j].k === kz){ z = j; break; } }
       if(z - a > 5) z = a + 5;
-      var box = document.createElement("div");
-      box.className = "vt-src vtx-src";
+      var d = document.createElement("div");
+      d.className = "vt-src vtx-src";
+      d.dataset.rng = a + "-" + z;
       var sm = document.createElement("small");
       sm.textContent = "📖 " + (z > a ? "הפסוקים:" : "הפסוק:");
-      box.appendChild(sm);
+      d.appendChild(sm);
       for(var i = a; i <= z; i++){
         var row = document.createElement("div");
         var vb = document.createElement("b"); vb.textContent = "(" + list[i].n + ") ";
         row.appendChild(vb); row.appendChild(document.createTextNode(list[i].t));
-        box.appendChild(row);
+        d.appendChild(row);
       }
-      b.insertAdjacentElement("afterend", box);
+      return d;
+    }
+    document.querySelectorAll(".vt-prow").forEach(function(tr){
+      var seen = {}, any = false;
+      tr.querySelectorAll(".vt-c").forEach(function(c){
+        var b = c.querySelector(":scope > b");
+        if(!b || c.querySelector(".vt-src")) return;
+        var anchor = b, txt = b.textContent;
+        var sm = b.nextElementSibling;
+        if(sm && sm.tagName === "SMALL"){ txt += " " + sm.textContent; anchor = sm; }
+        var d = box(txt, c);
+        if(!d) return;
+        any = true;
+        if(seen[d.dataset.rng]) return;
+        seen[d.dataset.rng] = 1;
+        anchor.insertAdjacentElement("afterend", d);
+      });
+      var ph = tr.querySelector(".vt-ph");
+      if(!any && ph && !tr.querySelector(".vt-src")){
+        var d = box(ph.textContent, ph);
+        if(d) ph.insertAdjacentElement("afterend", d);
+      }
     });
     /* פרשן יחיד: הכותרת שלו זהה לכותרת שמעליו - לא מציגים פעמיים */
     document.querySelectorAll(".vt-prow").forEach(function(tr){
