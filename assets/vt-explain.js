@@ -38,6 +38,7 @@
     + ".vtx-ft button{font:inherit;font-weight:600;background:#F1F5FB;border:1px solid #D5DEEC;color:#2C4F7A;border-radius:10px;padding:6px 14px;cursor:pointer}"
     + ".vtx-ft button:disabled{opacity:.4;cursor:default}"
     + ".vtx-ft span{align-self:center;color:#5E6B76;font-size:.9rem}"
+    + ".vtx-src>div{font-size:1.15rem}.vtx-src small{display:block;color:#8A6A3A;font-family:inherit;font-size:.85rem;font-weight:700}.vtx-src b{color:#8A6A3A;font-size:.85rem}"
     + "@media (max-width:600px){.vtx-ov{padding:0;align-items:flex-end}.vtx-pn{border-radius:16px 16px 0 0;max-height:92vh}.vtx-btn{max-width:none}}"
     + "@media print{.vtx-body{display:block!important}.vtx-btn,.vtx-bar,.vtx-ov{display:none!important}}";
 
@@ -146,12 +147,56 @@
     store(KEY, on ? "1" : "0");
   }
 
+  /* ---------- הפסוק לפני דברי הפרשן ----------
+     בכותרת של פרשן כמו 'רש"י (פסוק ב')' או 'רש"י (פסוקים י'-י"א)' מוסיפים
+     לפני הציטוט את הפסוק עצמו, כפי שהוא מופיע בטבלת הפסוקים בדף. */
+  function lbl(s){ return String(s || "").replace(/[\s'"׳״`]/g, ""); }
+  function versesRefs(){
+    var list = [];
+    document.querySelectorAll("td.vt-v").forEach(function(td){
+      var n = td.querySelector(".vt-vn"), t = td.querySelector(".vt-vt");
+      if(n && t) list.push({ n:n.textContent.trim(), k:lbl(n.textContent), t:t.textContent.trim() });
+    });
+    if(!list.length) return;
+    function find(k, from){ for(var i = from || 0; i < list.length; i++) if(list[i].k === k) return i; return -1; }
+    document.querySelectorAll(".vt-c").forEach(function(c){
+      var b = c.querySelector(":scope > b");
+      if(!b || c.querySelector(".vt-src, .vtx-src")) return;
+      var m = b.textContent.match(/\(\s*פסוק(?:ים)?\s+([^)\-–]+?)\s*(?:[-–]\s*([^)]+?))?\s*\)/);
+      if(!m) return;
+      var a = find(lbl(m[1])); if(a < 0) return;
+      var z = m[2] ? find(lbl(m[2]), a) : a; if(z < 0) z = a;
+      if(z - a > 5) z = a + 5;
+      var box = document.createElement("div");
+      box.className = "vt-src vtx-src";
+      var sm = document.createElement("small");
+      sm.textContent = "📖 " + (z > a ? "הפסוקים:" : "הפסוק:");
+      box.appendChild(sm);
+      for(var i = a; i <= z; i++){
+        var row = document.createElement("div");
+        var vb = document.createElement("b"); vb.textContent = "(" + list[i].n + ") ";
+        row.appendChild(vb); row.appendChild(document.createTextNode(list[i].t));
+        box.appendChild(row);
+      }
+      b.insertAdjacentElement("afterend", box);
+    });
+    /* פרשן יחיד: הכותרת שלו זהה לכותרת שמעליו - לא מציגים פעמיים */
+    document.querySelectorAll(".vt-prow").forEach(function(tr){
+      var ph = tr.querySelector(".vt-ph"), cs = tr.querySelectorAll(".vt-c");
+      if(ph && cs.length === 1){
+        var b = cs[0].querySelector(":scope > b");
+        if(b && b.textContent.trim() === ph.textContent.trim()) b.hidden = true;
+      }
+    });
+  }
+
   function init(){
     var tables = Array.prototype.slice.call(document.querySelectorAll("table.vt"));
     if(!tables.length) return;
     var st = document.createElement("style");
     st.textContent = css;
     document.head.appendChild(st);
+    try{ versesRefs(); }catch(e){}
     tables.forEach(prepare);
     if(!items.length) return;
     build();
