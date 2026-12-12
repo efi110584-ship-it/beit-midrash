@@ -328,10 +328,13 @@ function evalText(d,val){
  var acc=[d.ans].concat(d.acc||[]).map(norm);
  var full=acc.map(function(a){return norm(pre+a);});
  if(full.indexOf(v)>=0)return {k:"ok"};
+ /* אחוזים: המספר לבד (בלי המילה "אחוז") גם נכון - הסימן % כבר כתוב בשאלה */
+ var noPct=function(a){return a.replace(/ אחוזים?$/,"");};
+ if(full.map(noPct).indexOf(v)>=0)return {k:"ok"};
  if(d.okForm&&(v==="תקין"))return {k:"ok"};
  if(pre&&acc.indexOf(v)>=0)return {k:"mid"};
  var err=d.err||{};
- for(var key in err){var nk=norm(key);if(v===nk||v===norm(pre+key))return {k:"bad",msg:err[key]};}
+ for(var key in err){var nk=norm(key);if(v===nk||v===norm(pre+key)||v===noPct(nk)||v===noPct(norm(pre+key)))return {k:"bad",msg:err[key]};}
  if(/(^| )שניים עשר|(^| )שתיים עשרה/.test(v))return {k:"bad",msg:"ב־12 כותבים שנים / שתים – עם י' אחת."};
  if(d.passage){ if(!d.okForm&&v==="תקין")return {k:"bad",msg:"שם המספר הזה שגוי. מצאו מה לא מתאים."};
    if(!d.okForm&&v===norm(d.shown))return {k:"bad",msg:"זו הצורה שבקטע – והיא שגויה."};}
