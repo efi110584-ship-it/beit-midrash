@@ -634,6 +634,13 @@
         "teacherOnly": true
       },
       {
+        "title": "בגרות קיץ תשפ״ו — שם המספר ומערכת הצורות",
+        "url": "ivrit-bagrut-11281-kayitz-2026.html",
+        "k": "מבחן בגרות 11281 קיץ תשפו שם המספר אותיות השימוש מערכת הצורות בניינים גזרות שם הפועל שם פעולה משקלים משקל בסיס וצורן צורן סופי שם תואר בינוני חלק דיבר מוזיקה",
+        "extra": true,
+        "teacherOnly": true
+      },
+      {
         "title": "מבחן תצורת השם — שורש ומשקל, בסיס וצורן סופי",
         "url": "ivrit-bagrut-tzurat-hashem.html",
         "k": "מבחן בגרות 11281 תצורת השם משקל משקלים שורש ומשקל בסיס וצורן צורן סופי צורן גזירה צורן נטייה בעלי מקצוע",
@@ -1484,6 +1491,35 @@
     "chapters": 13,
     "chaptersLabel": "שאלות",
     "url": "ivrit-bagrut-11281-b.html"
+  },
+  {
+    "key": "ivrit-bagrut-11281-kayitz-2026-key",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מורה",
+    "category": "עברית",
+    "icon": "🗝️",
+    "title": "מחוון - בגרות קיץ תשפ\"ו בעברית (שם המספר ומערכת הצורות)",
+    "desc": "פרק א ופרק ג מבחינת הבגרות קיץ תשפ\"ו (11281), אחד לאחד. התלמידים לא רואים אותו ברשימות - משייכים אותו להם ב\"משימות לתלמידים\" (עברית - דקדוק).",
+    "chapters": 6,
+    "chaptersLabel": "שאלות",
+    "url": "ivrit-bagrut-11281-kayitz-2026.html?key=1"
+  },
+  {
+    "key": "ivrit-bagrut-11281-kayitz-2026-student",
+    "pair": "ivrit-bagrut-11281-kayitz-2026-key",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מבחן",
+    "category": "מבחנים",
+    "icon": "📝",
+    "title": "בגרות קיץ תשפ\"ו בעברית - שם המספר ומערכת הצורות (גרסת תלמיד)",
+    "desc": "המבחן כמו שהתלמידים רואים אותו, בלי התשובות.",
+    "chapters": 6,
+    "chaptersLabel": "שאלות",
+    "url": "ivrit-bagrut-11281-kayitz-2026.html"
   },
   {
     "key": "ivrit-bagrut-tzurat-hashem-student",
