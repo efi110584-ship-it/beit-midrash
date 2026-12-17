@@ -31,9 +31,23 @@
   }
   /* שדה שורש: התשובה במחוון כתובה עם נקודות (ע.נ.ה) */
   function isRoot(f){ return /\./.test(f.getAttribute('data-answer') || ''); }
+  /* בניין: "פעל" (וגם "קל פעל") = בניין קל. לכן "פעל" לא נחשב תשובה נכונה כשהתשובה היא פיעל או פועל (בלי ניקוד הן נכתבות "פעל") */
+  var QAL = { 'קל':1, 'פעל':1, 'פעלקל':1, 'קלפעל':1 };
+  function binyanCheck(f, v){
+    var al = f.getAttribute('data-answer').split('|').map(letters), got = letters(v);
+    if(!QAL[got]) return null;
+    /* כתוב בניקוד: פִּעֵל (חיריק) / פֻּעַל (קובוץ) */
+    var m = String(v).trim().match(/^פ([\u05B0-\u05BC]*)/), marks = m ? m[1] : '';
+    if(got === 'פעל' && /\u05B4/.test(marks)) return al.indexOf('פיעל') !== -1;
+    if(got === 'פעל' && /\u05BB/.test(marks)) return al.indexOf('פועל') !== -1;
+    if(al.indexOf('קל') !== -1 || al.indexOf('פעלקל') !== -1) return true;
+    if(al.indexOf('פיעל') !== -1 || al.indexOf('פועל') !== -1) return false;
+    return null;
+  }
   function isRight(f){
     var v = f.value;
     if(f.tagName === 'SELECT') return f.getAttribute('data-answer').split('|').indexOf(v) !== -1;
+    var bc = binyanCheck(f, v); if(bc !== null) return bc;
     return slashVariants(v).some(function(x){
       var L = letters(x);
       return matches(f, L) || (isRoot(f) && pairVariants(L).some(function(y){ return matches(f, y); }));
