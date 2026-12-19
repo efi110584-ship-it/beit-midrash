@@ -1,3 +1,8 @@
+/* מורה שנכנס לאזור האישי במכשיר הזה (index.html שומר "bm-teacher-pass" ל־30 יום, ויציאה מוחקת אותו):
+   דפים נעולים בקוד שיעור נפתחים לו בכל לשונית, גם בלי הקוד. */
+window.BM_TEACHER_PASS = function(){
+  try{ var t = JSON.parse(localStorage.getItem("bm-teacher-pass") || "null"); return !!(t && t.until > Date.now()); }catch(e){ return false; }
+};
 /* A correction is a separate teacher-authorized attempt, never a reset of the exam. */
 (function(){
   "use strict";
@@ -48,7 +53,7 @@ try{
   var page = location.pathname.split("/").pop() || "index.html";
   if(!API || page === "index.html" || page === "screen.html" || /-(questions|answers)\.html$/.test(page)) return;
   try{
-    if(sessionStorage.getItem("bm-teacher-token") || sessionStorage.getItem("teacherAreaUnlocked") === "1") return;
+    if(sessionStorage.getItem("bm-teacher-token") || sessionStorage.getItem("teacherAreaUnlocked") === "1" || window.BM_TEACHER_PASS()) return;
   }catch(e){}
 
   var KEY_STORE = "bm-lesson-key";   /* {code, page, until} - הקוד שהתלמיד הקליד */
@@ -932,7 +937,7 @@ try{
   var st = null;
   try{ st = JSON.parse(localStorage.getItem(KEY) || "null"); }catch(e){}
   if(!st || !st.code || !st.sid || !(st.until > Date.now())) return;
-  try{ if(sessionStorage.getItem("bm-teacher-token") || sessionStorage.getItem("teacherAreaUnlocked") === "1") return; }catch(e){}
+  try{ if(sessionStorage.getItem("bm-teacher-token") || sessionStorage.getItem("teacherAreaUnlocked") === "1" || window.BM_TEACHER_PASS()) return; }catch(e){}
   var API = window.BM_API_URL;
   if(!API) return;
   var page = location.pathname.split("/").pop() || "index.html";
