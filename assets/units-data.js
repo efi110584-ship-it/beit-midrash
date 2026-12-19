@@ -1635,6 +1635,20 @@
     "url": "ivrit-daf-tzurot-moreh.html"
   },
   {
+    "key": "ivrit-chazara-bagrut-moreh",
+    "byClaude": true,
+    "class": "teacher",
+    "grade": "יא",
+    "subject": "מורה",
+    "category": "עברית",
+    "icon": "🗝️",
+    "title": "חזרה לבגרות: שם המספר ומערכת הצורות - גרסת מורה",
+    "desc": "שלושת דפי החזרה לבגרות (בסגנון שאלון 11281, לפי מיקוד תשפ\"ז) עם כל התשובות, התשובות הנוספות שמתקבלות, הסבר לכל שאלה והערות על המקומות שבהם התלמידים נתקעים. את גרסת התלמיד (בדיקה עצמית) משייכים ב\"משימות לתלמידים\" (עברית - דקדוק).",
+    "chapters": 3,
+    "chaptersLabel": "דפים",
+    "url": "ivrit-chazara-bagrut-moreh.html"
+  },
+  {
     "key": "ivrit-verbs-exam-key",
     "byClaude": true,
     "class": "teacher",
