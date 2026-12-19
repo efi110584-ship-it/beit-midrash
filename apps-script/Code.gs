@@ -2805,7 +2805,7 @@ function pagePollReset_(poll) {
 
 // ---------- סיסמה ----------
 // ---------- נתוני בוגרים (פרטי - רק עם סיסמת המורה) ----------
-// הרשימה יושבת בקובץ bogrim-data.json בדרייב (בתיקייה הראשית של ההגשות) ולא באתר.
+// הרשימה יושבת בדרייב (גיליון לעריכה, ובגיבוי הקובץ bogrim-data.json) ולא באתר.
 var BOGRIM_DATA_FILE_ID = '1QoC1FAdw4hWfiemlduUUj3rwGwMvniP0';
 // קוד המורה (אותו קוד של דפי המחוונים) - שמור רק במאפייני הסקריפט, לא בקוד
 function checkAreaCode_(code) {
@@ -2813,7 +2813,38 @@ function checkAreaCode_(code) {
   return !!real && String(code || '').trim() === String(real).trim();
 }
 
+// הנתונים נקראים מגיליון ה-Google Sheets "בוגרים - נתונים (לעריכה)" בדרייב - שם עורכים אותם.
+// אם הגיליון לא נמצא, נקרא הקובץ הישן bogrim-data.json (גיבוי).
+var BOGRIM_SHEET_ID = '10E6lLy9aYEJPPQRhBB7eBG2yKrZYIVdsVc8_dkc4PVE';
+// כותרות העמודות בלשונית "בוגרים" -> שמות השדות שהאתר מכיר. אפשר לשנות את סדר העמודות.
+var BOGRIM_COLS_ = { 'מחזור': 'm', 'שנת סיום': 'y', 'שם': 'n', 'מגדר': 'g', 'תאריך לידה': 'b', 'סטטוס שירות': 's',
+  'פרטי שירות': 'd', 'קרבי': 'c', 'השכלה': 'e', 'עיסוק נוכחי': 'w', 'הערות שירות': 'sr', 'הערות השכלה': 'ed' };
+
+function bogrimFromSheet_() {
+  var ss = null;
+  try { ss = SpreadsheetApp.openById(BOGRIM_SHEET_ID); } catch (e) { return null; }
+  function rows(name) { var sh = ss.getSheetByName(name); return sh ? sh.getDataRange().getDisplayValues() : []; }
+  function t(x) { return String(x == null ? '' : x).trim(); }
+  var v = rows('בוגרים');
+  if (!v.length) return null;
+  var head = v[0].map(function (h) { return BOGRIM_COLS_[t(h)] || ''; });
+  var roster = [];
+  for (var i = 1; i < v.length; i++) {
+    var r = { m: '', y: '', n: '', g: '', s: '', d: '', c: false, e: '', w: '', sr: '', ed: '', b: '' };
+    head.forEach(function (k, j) { if (k) r[k] = t(v[i][j]); });
+    if (!r.n) continue;   // שורה בלי שם - לא נכנסת
+    r.g = r.g === 'בן' ? 'M' : r.g === 'בת' ? 'F' : '';
+    r.c = /^(כן|v|✓|✔|true|1)$/i.test(t(r.c));
+    roster.push(r);
+  }
+  var bm = rows('בית המדרש').slice(1).map(function (x) { return t(x[0]); }).filter(function (x) { return x; });
+  var sp = rows('ניצוצות').slice(1).map(function (x) { return [t(x[0]), t(x[1])]; }).filter(function (x) { return x[0] || x[1]; });
+  return { v: 1, roster: roster, beitMidrash: bm, sparks: sp };
+}
+
 function bogrimData_() {
+  var fromSheet = bogrimFromSheet_();
+  if (fromSheet) return { ok: true, data: fromSheet };
   var f = null;
   try { f = DriveApp.getFileById(BOGRIM_DATA_FILE_ID); } catch (e) {}
   if (!f) {
