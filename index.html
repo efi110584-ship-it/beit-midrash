@@ -2758,7 +2758,11 @@
   function isTeacherUnlocked(){ return !!teacherToken(); }
   function lockTeacherArea(){
     try{ sessionStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem("teacherAreaUnlocked"); sessionStorage.removeItem("bm-board-cache"); }catch(e){}
+    try{ localStorage.removeItem("bm-teacher-pass"); }catch(e){}
   }
+  /* מורה מחובר: דפים נעולים בקוד שיעור נפתחים לו בכל לשונית במכשיר הזה (assets/lesson-mode.js) */
+  function setTeacherPass(){ try{ localStorage.setItem("bm-teacher-pass", JSON.stringify({ until: Date.now() + 30 * 24 * 3600 * 1000 })); }catch(e){} }
+  if(teacherToken()) setTeacherPass();
 
   var loginOverlay = document.getElementById("loginOverlay");
   var loginForm = document.getElementById("loginForm");
@@ -2793,7 +2797,8 @@
           sessionStorage.setItem(TOKEN_KEY, pw);
           sessionStorage.setItem("teacherAreaUnlocked", "1"); /* דפי המחוונים בודקים את זה */
         }catch(err){}
-        try{ localStorage.setItem("bm-teacher-device", "1"); }catch(err){}   /* המחשב של המורה: בדף הבית תוצג גם המערכת של המורה (assets/day-strip.js) */
+        try{ localStorage.setItem("bm-teacher-device", "1"); }catch(err){}
+        setTeacherPass();   /* המחשב של המורה: בדף הבית תוצג גם המערכת של המורה (assets/day-strip.js) */
         if(window.BM_DAY_STRIP) window.BM_DAY_STRIP.mount(document.getElementById("dayStrip"));
         if(window.BM_CLEAR_STUDENT) window.BM_CLEAR_STUDENT();   /* מכשיר של מורה - בלי כניסת תלמיד שנשמרה */
         closeLogin();
@@ -4011,7 +4016,7 @@
 })();
 
 </script>
-<script src="assets/lesson-mode.js?v=19"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
 <script src="assets/class-dock.js?v=15"></script>
 <script src="assets/my-work.js?v=2"></script>
 <script src="assets/page-picker.js?v=2"></script>
