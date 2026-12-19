@@ -1,316 +1,244 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" data-css="theme bereshit-15 steps guide lesson-tools">
+<html lang="he" dir="rtl">
 <head>
+<meta name="bm-exam-key" content="assets/exam-keys/bereshit-15.json">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ספר בראשית — דף עבודה אינטראקטיבי (פרק ט"ו)</title>
+<title>בראשית פרק ט"ו · ברית בין הבתרים · דף עבודה</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=45">
-
-
-
-
 <script src="assets/a11y.js"></script>
+<style>
+:root{--ws-ink:#1F3A4D;--ws-mute:#5E6B76;--ws-line:#DDD3BF;--ws-paper:#FFFDF8;--ws-bg:#F4EFE4;--ws-gold:#A9752E;--ws-ok:#2E7D4F;--ws-okb:#E3F2E8;--ws-bad:#B23B2E;--ws-badb:#FBE6E3;
+ --t1:#3F6E66;--t1b:#E6F0EE;--t2:#A9752E;--t2b:#F6EEDF;--t3:#8A3B2E;--t3b:#F7E8E4;--tb:#2C4F7A;--tbb:#E5EDF7}
+body{background:var(--ws-bg);color:var(--ws-ink);font-family:Heebo,Arial,sans-serif}
+.ws-wrap{max-width:none;margin:0 auto;padding:18px clamp(16px,2.5vw,40px) 60px}
+.ws-hero{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ws-hero h1{font-family:"Frank Ruhl Libre",serif;font-size:1.8rem;margin:0;color:var(--ws-ink)}
+.ws-hero .ws-sub{color:var(--ws-mute);margin:.2rem 0 0;font-size:.95rem}
+.ws-who{display:flex;gap:10px;flex-wrap:wrap}
+.ws-who label{font-weight:600;font-size:.95rem}
+.ws-who input{font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 10px;width:11rem;background:#fff}
+.ws-map{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.ws-map a{flex:1 1 180px;text-decoration:none;color:inherit;background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:10px;padding:8px 12px;font-weight:600}
+.ws-map a small{display:block;color:var(--ws-mute);font-weight:400}
+.ws-howto{font-size:.92rem;color:var(--ws-mute);margin:6px 2px 0}
+.ws-topic{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;margin-top:18px;overflow:hidden}
+.ws-th{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;color:#fff}
+.ws-th h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.45rem;color:#fff}
+.ws-tn{background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.ws-rng{margin-inline-start:auto;font-size:.9rem;opacity:.95}
+.ws-t1 .ws-th{background:var(--t1)} .ws-t2 .ws-th{background:var(--t2)} .ws-t3 .ws-th{background:var(--t3)} .ws-bag .ws-th{background:var(--tb)}
+.ws-topic > :not(.ws-th){margin-inline:16px}
+.ws-step{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:16px 16px 8px;color:var(--ws-ink)}
+.ws-step span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ws-ink);color:#fff;font-size:.85rem}
+.ws-verses{display:grid;gap:6px}
+.ws-v{display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:6px 10px;border-radius:8px}
+.ws-t1 .ws-v{background:var(--t1b)} .ws-t2 .ws-v{background:var(--t2b)} .ws-t3 .ws-v{background:var(--t3b)}
+.ws-vn{grid-row:span 2;font-weight:700;color:var(--ws-gold);font-family:"Frank Ruhl Libre",serif;font-size:1.05rem;padding-top:2px}
+.ws-vt{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.28rem;line-height:1.65}
+.ws-vp{margin:0;font-size:.92rem;color:var(--ws-mute)}
+.ws-act{border:2px dashed var(--ws-line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ws-act-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.ws-help{margin:0 0 6px;font-size:.9rem;color:var(--ws-mute)}
+.ws-btn,.ws-sort-b button,.ws-seq-b button{font:inherit;border:1px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:8px;padding:4px 12px;cursor:pointer;min-height:34px}
+.ws-btn:hover,.ws-sort-b button:hover,.ws-seq-b button:hover{background:var(--ws-ink);color:#fff}
+.ws-btn:focus-visible,.ws-sort-b button:focus-visible,.ws-seq-b button:focus-visible{outline:3px solid var(--ws-gold);outline-offset:2px}
+.ws-quiz{width:100%;border-collapse:collapse}
+.ws-quiz th{text-align:right;font-size:.85rem;color:var(--ws-mute);padding:4px 6px;border-bottom:1px solid var(--ws-line)}
+.ws-quiz td{padding:6px;border-bottom:1px solid var(--ws-line);vertical-align:top}
+.ws-q{width:52%;font-weight:500}
+.ws-src{color:var(--ws-mute);font-size:.82rem;font-weight:400}
+.ws-in{width:100%;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:5px 8px;background:#fff}
+.ws-key[hidden]{display:none !important}
+.ws-key{display:block;margin-top:3px;font-size:.88rem;color:var(--ws-ok);font-weight:600}
+.ws-sort{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ws-sort-i{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:6px 8px;background:#fff}
+.ws-sort-t{font-family:"Frank Ruhl Libre",serif;font-size:1.08rem}
+.ws-sort-b{display:flex;gap:4px;flex-shrink:0}
+.ws-sort-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-sort-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-sort-i.ok button.on{background:var(--ws-ok);color:#fff;border-color:var(--ws-ok)} .ws-sort-i.bad button.on{background:var(--ws-bad);color:#fff;border-color:var(--ws-bad)}
+.ws-score{font-size:.9rem;color:var(--ws-ok)}
+.ws-seq{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ws-seq-i{display:flex;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:5px 8px;background:#fff}
+.ws-seq-n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:7px;background:var(--t3b);font-weight:700}
+.ws-seq-t{flex:1}
+.ws-seq-b{display:flex;gap:4px}
+.ws-seq-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-seq-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-seq-msg{margin:6px 0 0;font-weight:600;min-height:1.2em}
+.ws-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.ws-card{border:1px solid var(--ws-line);border-radius:12px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.ws-card header{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:7px 10px;background:var(--ws-bg);border-bottom:1px solid var(--ws-line)}
+.ws-card header b{font-family:"Frank Ruhl Libre",serif;font-size:1.15rem}
+.ws-card header span{font-size:.82rem;color:var(--ws-mute)}
+.ws-ctext{margin:8px 10px 0;font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;line-height:1.6;border-inline-start:3px solid var(--ws-gold);padding-inline-start:8px}
+.ws-cq{margin:8px 10px 4px;font-weight:600}
+.ws-ta{display:block;width:calc(100% - 20px);margin:0 10px 10px;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 8px;resize:vertical;margin-top:auto}
+.ws-bqs{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
+.ws-bq{border:1px solid var(--ws-line);border-radius:10px;background:#fff;padding:8px 10px}
+.ws-bq-h{font-weight:700} .ws-bq-h span{font-weight:400;color:var(--ws-mute);font-size:.88rem}
+.ws-bq p{margin:3px 0 6px}
+.ws-bq .ws-ta{width:100%;margin:0}
 
+.ws-res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 2px 0;font-size:.92rem}
+.ws-res a{color:var(--ws-ink);background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:99px;padding:3px 12px;text-decoration:none}
+.ws-chnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.ws-chnav a{color:var(--ws-ink);font-weight:600}
+.ws-note{background:transparent !important;border:1px dashed var(--ws-line)}
+.ws-note .ws-vp{font-style:italic}
+.ws-cwho{margin:8px 10px 0;font-weight:700;font-family:"Frank Ruhl Libre",serif}
+.ws-cwho + .ws-ctext{margin-top:2px}
+.ws-wide{grid-column:1 / -1}
+.ws-sort3 .ws-sort-i{flex-wrap:wrap}
+.ws-bq-y{font-weight:700;color:var(--tb);margin-top:6px}
+.ws-bq-intro{color:var(--ws-mute);font-size:.95rem}
+.ws-v.ws-kv{background:#FFF0C2 !important;box-shadow:inset -4px 0 0 #D49A1E}
+.ws-v.ws-kv .ws-vt{font-weight:700}
+.ws-star{display:block;font-size:.8rem;line-height:1}
+.ws-legend{margin:0 0 6px;font-size:.88rem;color:var(--ws-mute);display:flex;align-items:center;gap:6px}
+.ws-legend-sw{display:inline-block;width:18px;height:12px;border-radius:3px;background:#FFF0C2;box-shadow:inset -3px 0 0 #D49A1E}
+.ws-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+@media (max-width:600px){.ws-q{width:auto}.ws-quiz,.ws-quiz tbody,.ws-quiz tr,.ws-quiz td{display:block;width:100%}.ws-quiz thead{display:none}.ws-quiz td{border:0;padding:3px 0}.ws-quiz tr{border-bottom:1px solid var(--ws-line);padding:6px 0}.ws-vt{font-size:1.18rem}}
+.ws-map a.on{background:var(--ws-ink);color:#fff;border-color:var(--ws-ink)}.ws-map a.on small{color:#E8EEF3}
+.ws-topic[hidden]{display:none}
+.ws-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 16px 16px;padding-top:12px;border-top:1px solid var(--ws-line)}
+.ws-pager button{font:inherit;font-weight:700;font-size:1.02rem;border:2px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:12px;padding:8px 16px;cursor:pointer}
+.ws-pager button.next{background:var(--ws-ink);color:#fff}
+.ws-pager button:focus-visible{outline:3px solid #F0B44C;outline-offset:2px}
+.ws-pg{color:var(--ws-mute);font-weight:600}
+@media print{.ws-topic[hidden]{display:block !important}.ws-pager{display:none}.ws-topic + .ws-topic{break-before:page}}
+@media print{
+ @page{size:A4;margin:7mm 8mm}
+ body{background:#fff;font-size:10pt}
+ .ws-wrap{max-width:none;padding:0}
+ .ws-map,.ws-howto,.ws-tools,.bm-send-panel,.bm-save-info,.ws-btn,.ws-score,.ws-help,.ws-seq-b,.ws-seq-msg,.ws-key,nav,.bm-skip-link{display:none !important}
+ .ws-hero{border:0;padding:0 0 4px;border-bottom:2px solid var(--ws-ink);border-radius:0}
+ .ws-hero h1{font-size:15pt}
+ .ws-who input{border:0;border-bottom:1px solid #999;border-radius:0;width:8rem}
+ .ws-topic{break-before:page;border:0;border-radius:0;margin-top:0}
+ .ws-t1{break-before:auto;margin-top:6px}
+ .ws-th{padding:4px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-th h2{font-size:13pt}
+ .ws-topic > :not(.ws-th){margin-inline:0}
+ .ws-step{margin:4px 0 2px;font-size:10pt}
+ .ws-step span{width:18px;height:18px;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-verses{display:block;column-count:2;column-gap:10px}
+ .ws-v{break-inside:avoid;margin-bottom:2px}
+ .ws-v{padding:2px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-vt{font-size:10.5pt;line-height:1.35}
+ .ws-vp{font-size:8pt;line-height:1.25}
+ .ws-act{padding:5px 8px;margin-top:5px;border-width:1px}
+ .ws-act-h{margin-bottom:2px;font-size:10pt}
+ .ws-quiz td{padding:2px 4px}
+ .ws-in{border:0;border-bottom:1px dotted #888;border-radius:0;padding:2px 0}
+ .ws-sort{grid-template-columns:repeat(3,1fr);gap:3px}
+ .ws-sort-i{padding:2px 6px}
+ .ws-sort-t{font-size:10pt}
+ .ws-sort-b button{min-height:0;padding:0 6px;font-size:8.5pt;border-radius:99px;background:#fff !important;color:var(--ws-ink) !important}
+ .ws-sort-i.ok,.ws-sort-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:2px 8px}
+ .ws-seq-i.ok,.ws-seq-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq-i{padding:2px 6px}
+ .ws-seq-n{min-width:22px;height:20px;background:#fff;border:1px solid #888;color:transparent}
+ .ws-cards{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:0}
+ .ws-card{break-inside:avoid}
+ .ws-card header{padding:3px 8px}
+ .ws-card header b{font-size:10.5pt}
+ .ws-ctext{font-size:8.5pt;line-height:1.3;margin:2px 8px 0}
+ .ws-cq{margin:4px 8px 2px;font-size:9.5pt}
+ .ws-ta{border:0;border-bottom:1px dotted #888;border-radius:0;height:2.3em !important;min-height:0;resize:none;margin-bottom:3px}
+ ::placeholder{color:transparent !important}
+ .ws-cards.c3{grid-template-columns:repeat(3,1fr)}
+ .ws-in{height:1.45em}
+ .ws-quiz td,.ws-quiz th{font-size:9.3pt;padding:1px 4px}
+ .ws-bq{break-inside:avoid;padding:5px 8px}
+ .ws-bq .ws-ta{height:2.6em !important}
+ .ws-bq{padding:3px 8px}
+ .ws-bq p{margin:1px 0 2px;font-size:9.5pt}
+ .ws-bqs{gap:5px;margin-top:6px}
+ .ws-res,.ws-chnav{display:none !important}
+ .ws-v.ws-kv,.ws-legend-sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-legend{font-size:8pt;margin:0 0 2px}
+ .ws-star{font-size:7pt}
+ .ws-cwho{margin:3px 8px 0;font-size:9.5pt}
+ .ws-bq-y{margin-top:2px;font-size:10pt}
+ .ws-sort3{grid-template-columns:1fr 1fr}
+
+}
+</style>
+<style>.vt-intro{margin:10px;padding:10px 14px;border-radius:10px;background:#FFF8E6;border-inline-start:5px solid #C9971C;font-size:1.02rem;line-height:1.7}.vt-intro b{display:block;color:#7A5A10;margin-bottom:2px}</style>
+<style>.ws-t4 .ws-th{background:#4E5A86}.ws-t5 .ws-th{background:#6A4E7A}.vt-x{margin:14px 10px;padding:10px 12px;border:1px solid var(--ws-line);border-radius:10px;background:#fff}.vt-xh{font-weight:700;color:#2C4F7A;margin-bottom:4px}.vt-x p{margin:2px 0 8px}.vt-xw{overflow-x:auto}.vt-xt{width:100%;border-collapse:collapse}.vt-xt th,.vt-xt td{border:1px solid var(--ws-line);padding:6px 8px;text-align:right;vertical-align:top}.vt-xt th{background:#EEF2F8}.vt-mh{margin:18px 10px 0;padding:8px 12px;border-radius:10px 10px 0 0;background:#2C4F7A;color:#fff;font-weight:700;font-size:1.1rem}.vt-mh small{display:block;font-weight:400;opacity:.9;font-size:.9rem}.vt-mt{margin-top:0}.vt-bchip{display:inline-block;margin-inline-start:10px;font-size:.82rem;font-weight:600;color:#fff;background:#2C4F7A;border-radius:99px;padding:1px 10px;vertical-align:middle}.vt-src{background:#FBF7EC;border-radius:6px;padding:4px 8px;margin:0 0 6px;font-family:"Frank Ruhl Libre",serif;line-height:1.7}.vt-src small{display:block;font-family:Heebo,Arial,sans-serif;color:#5E6B76}.vt-gt td{background:#E9EEF5;color:#1F3A5C;font-weight:700;font-size:1.08rem;padding:7px 12px;border-top:3px solid #9FB2CC}.vt-gs{background:#F7FAF4;line-height:1.8;font-size:1.04rem}.vt-gs p{margin:0 0 .7em}.vt-gs i{font-style:normal;color:#8A5A10;font-weight:600}.vt-gs b{color:#1F4E3A}.vt-gsh{display:block;font-size:.85rem;color:#5E6B76 !important;margin-bottom:2px}.vt-bh{background:#2C4F7A;margin-top:22px}.vt-bqs{margin:0 10px 16px;padding:10px;background:#F1F5FB;border-radius:0 0 10px 10px}.ws-bq-v{background:#FBF7EC;border-radius:6px;padding:4px 8px;margin:4px 0;font-family:"Frank Ruhl Libre",serif;font-size:1.08rem;line-height:1.7}.ws-bq-v small{display:block;font-family:Heebo,Arial,sans-serif;color:var(--ws-mute);font-size:.82rem}</style>
+<style>/* תשובה תמיד בצד שמאל */.vt-side{display:grid;grid-template-columns:62fr 38fr;gap:12px;align-items:start}.vt-side .vt-q{background:#FFFDF6;border:1px solid #E6DCC4;border-radius:8px;padding:8px 10px}.vt-side .vt-ta{min-height:9em}.vt-side>div:last-child .vt-q+.vt-q{margin-top:10px;border-top:1px solid #E6DCC4}.ws-bqs .ws-bq{display:grid;grid-template-columns:minmax(0,62fr) minmax(0,38fr);column-gap:12px;align-items:start}.ws-bqs .ws-bq>*{grid-column:1}.ws-bqs .ws-bq>.ws-ta{grid-column:2;grid-row:1/span 9;min-height:7em;height:100%;align-self:stretch}@media (max-width:700px){.vt-side{grid-template-columns:1fr}.ws-bqs .ws-bq{display:block}.ws-bqs .ws-bq>.ws-ta{min-height:6em;height:auto}}</style>
+<style>.vt-cue{margin:0 0 6px;font-size:.92rem;color:#5E6B76}.vt-old{margin-top:8px}.vt-old table{width:100%;border-collapse:collapse;background:#fff}.vt-old th{background:#2C4F7A !important;color:#fff !important;padding:6px 8px;text-align:right}.vt-old td{border:1px solid #DDD3BF;padding:5px 8px;color:#1F2A37 !important;background:#fff !important;vertical-align:top}.vt-old td:first-child,.vt-old th:first-child{font-weight:700}</style>
 </head>
 <body>
 <a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
-
-<nav class="breadcrumbs" aria-label="נתיב ניווט">
-  <a href="index.html">הכיתה הדיגיטלית</a>
-  <span class="sep">›</span>
-  <a href="index.html#tab-ya">כיתה י"א</a>
-  <span class="sep">›</span>
-  <a href="index.html#tab-ya">ספר בראשית</a>
-  <span class="sep">›</span>
-  <span class="current">פרק ט"ו</span>
-</nav>
-
-<header>
-  <div class="eyebrow">ספר בראשית · חוברת תלמיד דיגיטלית · 3 יח"ל</div>
-  <div class="focus-tags" aria-label="מיקוד הבגרות: שאלון 2381, מיקוד תשפ&quot;ז, 3 יחידות לימוד"><span class="focus-tag">שאלון 2381</span><span class="focus-tag">מיקוד תשפ"ז</span><span class="focus-tag">3 יח"ל</span></div>
-  <h1>דף עבודה — פרק ט"ו, "ברית בין הבתרים"</h1>
-  <p class="sub">בכל נושא: קודם קוראים את הפסוקים בקובייה העליונה, ואז עוברים על כל קוביית-שאלה שמסתעפת ממנה - קוראים את דברי הפרשן (אם יש), כותבים תשובה, ורק אז לוחצים "הצג תשובה" לבדיקה עצמית. הכול נשמר אוטומטית במכשיר שלכם.</p>
-  <p class="print-only" id="printNameLine" style="font-size:1rem;font-weight:600;margin-top:.4rem;"></p>
-
-  <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none">
-    <path d="M0 20 Q 50 4, 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20"
-      fill="none" stroke="#A9752E" stroke-width="2" opacity="0.55"/>
-    <path d="M0 27 Q 50 11, 100 27 T 200 27 T 300 27 T 400 27 T 500 27 T 600 27 T 700 27 T 800 27 T 900 27 T 1000 27 T 1100 27 T 1200 27"
-      fill="none" stroke="#3F6E66" stroke-width="2" opacity="0.45"/>
-  </svg>
+<main id="main-content" class="ws-wrap">
+<header class="ws-hero">
+ <div><h1>בראשית פרק ט"ו · ברית בין הבתרים</h1><p class="ws-sub">אברהם אבינו · דף עבודה · שאלון 2381</p></div>
+ <div class="ws-who" id="printHeader">
+  <label>שם: <input type="text" id="studentName" data-bm-persist="ws-bereshit" autocomplete="off"></label>
+  <label>כיתה: <input type="text" id="studentClass" data-bm-persist="ws-bereshit" autocomplete="off" style="width:6rem"></label>
+ </div>
 </header>
-
-<div class="student-bar" id="printHeader">
-  <label>שם: <input type="text" id="studentName" placeholder="השם שלכם..."></label>
-  <label>כיתה: <input type="text" id="studentClass" placeholder="למשל: י&quot;א 3" style="width:8rem;"></label>
-</div>
-<p class="privacy-note"><span class="icon" aria-hidden="true">💾</span>התשובות נשמרות אוטומטית במכשיר ובדפדפן הנוכחיים. מעבר למכשיר אחר או ניקוי נתוני הדפדפן עלולים להסיר אותן.</p>
-
-<div class="progress-wrap">
-  <span class="progress-label" id="progressLabel">0 / 13 שאלות</span>
-  <div class="progress-track" id="progressTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="התקדמות בדף העבודה"><div class="progress-fill" id="progressFill"></div></div>
-</div>
-<div class="save-note" id="saveNote" aria-live="polite">✓ נשמר</div>
-
-<details class="bm-resources"><summary>סרטונים, מצגות וחומרי עזר</summary><p style="text-align:center; margin:0 0 1.2rem; display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap;">
-  <a class="chip-link" href="bereshit-15-questions.html"><span class="chip-icon" aria-hidden="true">📝</span>שאלות ותשובות לחזרה</a>
-  <a class="chip-link" href="bereshit-15-text.html"><span class="chip-icon" aria-hidden="true">🔍</span>קריאה אינטראקטיבית בפסוקים</a>
-  <a class="chip-link" href="bereshit-15-summary.html"><span class="chip-icon" aria-hidden="true">📚</span>סיכום הפרק</a>
-</p></details>
-
-<main id="main-content">
-  <div class="grid" id="grid" data-answer-kind="suggested">
-
-    <!-- תקציר הפרק -->
-    <section class="card" data-stage="intro" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">תקציר הפרק</span>
-        <h2 class="card-title">מה קורה בפרק ט"ו?</h2>
-      </div>
-      <div class="card-body">
-        <div class="story-summary">
-          <div class="story-label"><span aria-hidden="true">📖</span>הסיפור בקצרה</div>
-          לאחר הפרידה מלוט ומלחמת המלכים (סוף פרק י"ג-י"ד), ה' נגלה אל אברם במחזה ומבטיח לו שכר גדול. אברם מתלונן שאין לו יורש, ואליעזר עבדו עתיד לרשת אותו - אך ה' מבטיח לו שדווקא בן שייצא ממעיו יירש אותו, ומראה לו את ריבוי הכוכבים כסמל לריבוי זרעו. אברם מאמין בלי לשאול שום אות. כשה' ממשיך ומבטיח לו גם את הארץ, אברם כן מבקש אות: "במה אדע כי אירשנה". ה' מצווה עליו טקס ברית מיוחד - בקיעת בהמות והנחתן זו מול זו, כשהציפורים דווקא לא נבקעות. עם רדת החשיכה נופלת על אברם תרדמה, ובה מתגלה לו חזון קשה: זרעו יהיה גר בארץ לא לו ובהמשך יסבול שעבוד ועינוי. תקופת הגרות נמשכת 400 שנה לפי רש״י, מלידת יצחק עד יציאת מצרים; השהייה במצרים נמשכה 210 שנה, ולא כל התקופה הייתה שעבוד, אך בסופו של דבר יֵצא ברכוש גדול. לבסוף עוברים "תנור עשן ולפיד אש" בין הבתרים, וה' כורת עם אברם ברית רשמית - הבטחת הארץ מנהר מצרים ועד נהר פרת, ארץ עשרת העמים.
-        </div>
-      </div>
-    </section>
-
-    <!-- נושא 1 -->
-    <div class="topic-col" data-stage="learn_together" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#8A5C21; --acc-soft:#F3E7D2;">
-      <span class="topic-icon" aria-hidden="true">⭐</span>
-      <div>
-        <div class="topic-eyebrow">נושא 1 מתוך 5</div>
-        <div class="topic-title">הבטחת הזרע</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#8A5C21; --acc-soft:#F3E7D2;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">⭐</span>
-        <div class="qb-root-label">פסוקים א'-ו'</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">ה' מבטיח לאברם הגנה ושכר</div>
-          <div class="pasuk-line"><b>א:</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר: אַל תִּירָא אַבְרָם, אָנֹכִי מָגֵן לָךְ, שְׂכָרְךָ הַרְבֵּה מְאֹד.</div>
-          <div class="pasuk-gloss">תגובת אברם ותלונתו שאין לו ילדים</div>
-          <div class="pasuk-line"><b>ב:</b> וַיֹּאמֶר אַבְרָם: אֲדֹנָי ה' מַה תִּתֶּן לִי וְאָנֹכִי הוֹלֵךְ עֲרִירִי, וּבֶן מֶשֶׁק בֵּיתִי הוּא דַּמֶּשֶׂק אֱלִיעֶזֶר.<br>
-          <b>ג:</b> וַיֹּאמֶר אַבְרָם: הֵן לִי לֹא נָתַתָּה זָרַע, וְהִנֵּה בֶן בֵּיתִי יוֹרֵשׁ אֹתִי.</div>
-          <div class="pasuk-gloss">הבטחת ה' שדווקא זרעו של אברם יירש אותו</div>
-          <div class="pasuk-line"><b>ד:</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר: לֹא יִירָשְׁךָ זֶה, כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ.</div>
-          <div class="pasuk-gloss">ה' מראה לאברם את הכוכבים כסמל לריבוי זרעו</div>
-          <div class="pasuk-line"><b>ה:</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר: הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם; וַיֹּאמֶר לוֹ: כֹּה יִהְיֶה זַרְעֶךָ.</div>
-          <div class="pasuk-gloss">אברם מאמין בה' ללא כל אות, וזה נחשב לו לצדקה</div>
-          <div class="pasuk-line"><b>ו:</b> וְהֶאֱמִן בַּה', וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה.</div>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הבנת דברי פרשן או מדרש</span></div><p class="q-cue">תזכורת: "אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם... אַל תִּירָא אַבְרָם" (פסוק א')</p><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק א') - "אַחַר הַדְּבָרִים הָאֵלֶּה"</span>
-            אחר שנעשה לו נס שניצח את המלכים והיה דואג ואומר: שמא כבר קיבלתי שכר על כל צדקותי - לכן אמר לו המקום "אל תירא אברם... אנכי מגן לך" מן העונש, "שכרך הרבה מאד".
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-1" type="button">אישור</button></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">1</span><span class="q-text" id="a11y-lbl-1">(1) מה הקושי במילים "אַל תִּירָא אַבְרָם"?<br>(2) על פי רש"י, ממה חשש אברם אחרי מלחמת המלכים, וכיצד הרגיע אותו ה'?</span></div>
-<textarea aria-labelledby="a11y-lbl-1" class="answer" data-id="q1" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) לא מסופר שאברם פחד, ובכל זאת ה' אומר לו "אל תירא" - ולכן יש לברר ממה פחד. (2) אחרי הנס שבו ניצח את המלכים, אברם חשש: "שמא כבר קיבלתי שכר על כל צדקותי". ה' הרגיע אותו: "אנכי מגן לך" - מן העונש, ו"שכרך הרבה מאד".</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> זיהוי דו-שיח בכתוב ומעקב אחר הדוברים. זיהוי דרכי הביטוי של התורה - ויאמר ויאמר</span></div><div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ב'–ג'</div><b>(ב)</b> וַיֹּאמֶר אַבְרָם אֲדֹנָי ה' מַה תִּתֶּן לִי וְאָנֹכִי הוֹלֵךְ עֲרִירִי וּבֶן מֶשֶׁק בֵּיתִי הוּא דַּמֶּשֶׂק אֱלִיעֶזֶר <b>(ג)</b> וַיֹּאמֶר אַבְרָם הֵן לִי לֹא נָתַתָּה זָרַע וְהִנֵּה בֶן בֵּיתִי יוֹרֵשׁ אֹתִי</div><p class="q-cue">תזכורת: פסוק ב' - "וַיֹּאמֶר אַבְרָם... מַה תִּתֶּן לִי וְאָנֹכִי הוֹלֵךְ עֲרִירִי" לעומת פסוק ג' - "וַיֹּאמֶר אַבְרָם: הֵן לִי לֹא נָתַתָּה זָרַע" - שימו לב: המילה "וַיֹּאמֶר" חוזרת פעמיים</p><div class="qb-meforesh">
-<span class="qb-src">אברבנאל (פסוק ג')</span>
-            פעמים רבות יקרה לאדם העניו שיבוש ויכלם מלשאול שאלה מאדניו בפירוש וישאלה ברמיזות, ואם האדון לא יבין רמיזותיו או לא ישיב עליהם אז יצטרך השואל לשאול בדבור שני אותה שאלה בפירוש... והש"י ראה מחשבות לבו ולא השיבו דבר עד אשר ידבר דבריו בביאור מפורש, כי כמ"ש חז"ל 'הקדוש ברוך הוא מתאוה לתפלתם של צדיקים', וכאשר ראה אברהם שלא השיבו יתברך, חזר לדבר פעם שנית בביאור ולא ברמיזות, באמרו 'הן לי לא נתת זרע', כי להיות זה דבור שני בפני עצמו אחרי השתיקה הוצרך לומר שנית 'ויאמר אברם', וענינו: אם אתה אלהי רוצה שאבאר עוד דברי לו שמעני, שהן לי לא נתת זרע, וזהו פי' "ואנכי הולך ערירי" שאמרתי.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-2" type="button">אישור</button></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">2</span><span class="q-text" id="a11y-lbl-2">בפסוקים ב'-ג' חוזרת המילה "וַיֹּאמֶר אַבְרָם" פעמיים.<br>(1) מה הקושי בכפילות זו?<br>(2) כיצד מיישב אברבנאל קושי זה?</span></div>
-<textarea aria-labelledby="a11y-lbl-2" class="answer" data-id="q2" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) הדובר לא התחלף - אברם ממשיך לדבר - ובכל זאת חוזרת המילה "ויאמר". (2) לפי אברבנאל, אלה שני דיבורים: תחילה אברם רמז ("מה תתן לי... ערירי"), כי העניו "יכלם מלשאול שאלה מאדניו בפירוש". ה' לא ענה, כי "מתאוה לתפלתם של צדיקים", ולכן אברם "חזר לדבר פעם שנית בביאור": "הֵן לִי לֹא נָתַתָּה זָרַע".</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> זיהוי מעשה סמלי והבנת מטרתו. הכרת מבנה הפירוש, הכרת דרכי הפשט והדרש</span></div><p class="q-cue">תזכורת: "וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר: הַבֶּט נָא הַשָּׁמַיְמָה" (פסוק ה')</p><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק ה') - "וַיּוֹצֵא אֹתוֹ הַחוּצָה"</span>
-            לפי פשוטו הוציאו מאהלו לחוץ לראות הכוכבים. ולפי מדרשו: אמר לו צא מאצטגנינות שלך שראית במזלות שאינך עתיד להעמיד בן. אברם אין לו בן, אבל אברהם יש לו בן. וכן שרי לא תלד, אבל שרה תלד. אני קורא לכם שם אחר וישתנה המזל. דבר אחר: הוציאו מחללו של עולם והגביהו למעלה מן הכוכבים, וזהו לשון הבטה מלמעלה למטה.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-3" type="button">אישור</button></div>
-</div><div aria-label="שלוש הדרכים בהן מסביר רש" class="mini-timeline" role="img" את="" אתו="" החוצה"="" ויוצא="" י="">
+<nav class="ws-map" aria-label="נושאי הפרק"><a href="#t1">⭐ נושא 1<small>הבטחת הזרע</small></a><a href="#t2">🕊️ נושא 2<small>"בַּמָּה אֵדַע" – הבטחת הארץ וטקס הברית</small></a><a href="#t3">⛓️ נושא 3<small>גזירת הגלות והגאולה</small></a><a href="#t4">🔥 נושא 4<small>כריתת הברית – הבטחת הארץ</small></a></nav>
+<div class="ws-res"><a href="bereshit-15-summary.html">📚 סיכום הפרק</a><a href="bereshit-15-questions.html">📝 שאלות ותשובות לחזרה</a><a href="bereshit-15-text.html">📖 הפרק המלא</a></div>
+<p class="ws-howto">בכל נושא יש טבלה: קוראים את <b>הפסוק</b> ואת <b>ההסבר</b>, ואם יש - גם את <b>הפרשן</b>. אחר כך עונים על <b>השאלה</b> שבאותה שורה. הכול נשמר לבד במכשיר.</p>
+<style>
+.vt{width:calc(100% - 20px);margin:10px;border-collapse:collapse;table-layout:fixed;font-size:1rem}
+.vt td{overflow-wrap:anywhere}
+.vt th{background:var(--ws-ink,#14284B);color:#fff;padding:6px 8px;text-align:right;font-size:.95rem}
+.vt th.vt-hv{width:36%}.vt th.vt-hg{width:29%}.vt th.vt-ha{width:35%}
+.vt td{border:1px solid var(--ws-line,#DDD3BF);padding:6px 8px;vertical-align:top}
+.vt tr.vt-first td{border-top:3px solid var(--ws-line,#C9BC9F)}
+.vt-vn{display:block;font-size:.8rem;font-weight:700;color:#8A6A3A}
+.vt-vt{font-family:"Frank Ruhl Libre","David Libre",serif;font-size:1.22rem;line-height:1.7}
+.vt tr.vt-kv td.vt-v,.vt tr.vt-kv td.vt-g{background:#FFF4CF}
+.vt-g{color:#38404F;line-height:1.55}
+.vt-prow td{background:#F4F7FC;border-top:2px solid #B9C6DA}
+.vt-ph{font-weight:700;color:#2C4F7A;margin-bottom:6px}.vt-ph small{font-weight:400;color:#6B7385}
+.vt-cs{display:grid;gap:10px;margin-bottom:8px}.vt-n2{grid-template-columns:1fr 1fr}.vt-n3{grid-template-columns:1fr 1fr 1fr}
+.vt-c{background:#fff;border:1px solid #D5DEEC;border-radius:8px;padding:6px 10px;font-size:.95rem}
+.vt-sum{margin-top:8px;background:#EEF6EF;border:1px solid #BFDCC6;border-radius:6px;padding:5px 8px;font-size:.92rem}
+.vt-sum b{color:#1F6A35}.vt-sum p{margin:3px 0 0;line-height:1.5}
+.vt-prow .vt-q{background:#FFFDF6;border:1px solid #E6DCC4;border-radius:8px;padding:8px 10px}
+.vt-c b{color:#2C4F7A}.vt-c small{color:#6B7385}
+.vt-c blockquote{margin:3px 0 0;line-height:1.55}
+.vt-a{background:#FFFDF6}
+.vt .ws-act.vt-q,.vt-q{border:0;padding:0;margin:0}
+.vt-q+.vt-q{margin-top:10px;padding-top:8px;border-top:1px dashed #E2D6BC}
+.vt-q label{display:block;font-weight:700;line-height:1.45}
+.vt-q .ws-in,.vt-q .ws-ta{display:block;width:100%;max-width:100%;box-sizing:border-box;margin:4px 0 0}
+.vt-ta{min-height:6.5em;line-height:1.6;resize:vertical;background:#fff}
+.vt-none{color:#9AA2B1}
+@media (max-width:760px){
+ .vt thead{display:none}
+ .vt,.vt tbody,.vt tr,.vt td{display:block;width:auto}
+ .vt{margin:8px}
+ .vt td{border-width:0 1px 1px}
+ .vt tr.vt-first td.vt-v{border-top:3px solid var(--ws-line,#C9BC9F)}
+ .vt-n2,.vt-n3{grid-template-columns:1fr}
+}
+@media print{
+ .vt{font-size:9.5pt}.vt-vt{font-size:11.5pt}
+ .vt tr{break-inside:avoid}
+ .vt .vt-ta{height:6em !important;min-height:6em;border:1px solid #bbb;border-radius:4px;background:repeating-linear-gradient(transparent,transparent 1.45em,#ddd 1.45em,#ddd calc(1.45em + 1px))}
+}
+</style><section class="ws-topic ws-t1" id="t1"><div class="ws-th"><span class="ws-tn">נושא 1</span><h2>⭐ הבטחת הזרע</h2><span class="ws-rng">פרק ט"ו, פסוקים א'-ו'</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>ה' מבטיח לאברם הגנה ושכר. אברם מתלונן שאין לו בן, וה' מראה לו את הכוכבים ומבטיח לו זרע רב. אברם מאמין בה'.</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">"אַל תִּירָא אַבְרָם"<span class="vt-bchip">🎓 נשאל בבגרות - שאלות 1, 2, 3, 5 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">א</span><span class="vt-vt">אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר: אַל תִּירָא אַבְרָם, אָנֹכִי מָגֵן לָךְ, שְׂכָרְךָ הַרְבֵּה מְאֹד.</span></td><td class="vt-g vt-gs" rowspan="1">התורה מספרת ש<b>"אַחַר הַדְּבָרִים הָאֵלֶּה"</b> ה' נגלה לאברם במחזה ומרגיע אותו: <b>"אַל תִּירָא"</b>. ה' מבטיח לו שני דברים: <b>"אָנֹכִי מָגֵן לָךְ"</b> – ה' יגן עליו, ו<b>"שְׂכָרְךָ הַרְבֵּה מְאֹד"</b> – שכרו יהיה גדול מאוד.</td><td class="vt-a" rowspan="1"><div class="vt-q"><label for="f-p1">✏️ מה מבטיח ה' לאברם בפסוק א'?</label><textarea class="answer ws-ta vt-ta" id="f-p1" data-id="p1" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class="vt-gt"><td colspan="3">תלונת אברם: "הוֹלֵךְ עֲרִירִי"</td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ב</span><span class="vt-vt">וַיֹּאמֶר אַבְרָם: אֲדֹנָי ה' מַה תִּתֶּן לִי וְאָנֹכִי הוֹלֵךְ עֲרִירִי, וּבֶן מֶשֶׁק בֵּיתִי הוּא דַּמֶּשֶׂק אֱלִיעֶזֶר.</span></td><td class="vt-g vt-gs" rowspan="2">אברם עונה בצער: מה תועיל לו כל המתנה, כשהוא <b>"הוֹלֵךְ עֲרִירִי"</b> – בלי ילדים. <b>"הֵן לִי לֹא נָתַתָּה זָרַע"</b>, ולכן מי שיירש את ביתו הוא <b>"בֶּן מֶשֶׁק בֵּיתִי" – אליעזר מדמשק</b>, המשרת שלו. התורה חוזרת פעמיים על <b>"וַיֹּאמֶר אַבְרָם"</b>.</td><td class="vt-a" rowspan="2"><div class="vt-q"><label for="f-p2">✏️ על מה מתלונן אברם בפסוקים ב'-ג', ומי עתיד לרשת אותו?</label><textarea class="answer ws-ta vt-ta" id="f-p2" data-id="p2" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ג</span><span class="vt-vt">וַיֹּאמֶר אַבְרָם: הֵן לִי לֹא נָתַתָּה זָרַע, וְהִנֵּה בֶן בֵּיתִי יוֹרֵשׁ אֹתִי.</span></td></tr><tr class="vt-gt"><td colspan="3">"כֹּה יִהְיֶה זַרְעֶךָ"<span class="vt-bchip">🎓 נשאל בבגרות - שאלות 4, 6, 7, 8, 9, 10, 11 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ד</span><span class="vt-vt">וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר: לֹא יִירָשְׁךָ זֶה, כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ.</span></td><td class="vt-g vt-gs" rowspan="3">ה' משיב מיד: <b>"לֹא יִירָשְׁךָ זֶה"</b> – בן שייצא ממנו הוא שיירש אותו. ה' מוציא את אברם החוצה ומראה לו את הכוכבים: <b>"הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים... כֹּה יִהְיֶה זַרְעֶךָ"</b> – זרעו יהיה רב כמו הכוכבים. אברם <b>"הֶאֱמִן בַּה'"</b>, וה' <b>"וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה"</b>.</td><td class="vt-a" rowspan="3"><div class="vt-q"><label for="f-p3">✏️ מה מראה ה' לאברם, ומה הוא מבטיח לו? כיצד מגיב אברם? (פסוקים ה'-ו')</label><textarea class="answer ws-ta vt-ta" id="f-p3" data-id="p3" rows="3" placeholder="התשובה שלי"></textarea></div><div class="vt-q"><label for="f-q14">✏️ השוו את הבטחת הזרע בפרק שלנו (פסוקים ד'-ו') להבטחה הקודמת בפרק י"ב (פסוק ב'). מה מוסיפה ההבטחה בפרק ט"ו? ציינו שלושה דברים.</label><textarea class="answer ws-ta vt-ta" id="f-q14" data-id="q14" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ה</span><span class="vt-vt">וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר: הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם; וַיֹּאמֶר לוֹ: כֹּה יִהְיֶה זַרְעֶךָ.</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ו</span><span class="vt-vt">וְהֶאֱמִן בַּה', וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה.</span></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק א') - "אַחַר הַדְּבָרִים הָאֵלֶּה"</div><div class="vt-side"><div><p class="vt-cue">תזכורת: "אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם... אַל תִּירָא אַבְרָם" (פסוק א')</p><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק א') - "אַחַר הַדְּבָרִים הָאֵלֶּה"</b><blockquote>אחר שנעשה לו נס שניצח את המלכים והיה דואג ואומר: שמא כבר קיבלתי שכר על כל צדקותי - לכן אמר לו המקום "אל תירא אברם... אנכי מגן לך" מן העונש, "שכרך הרבה מאד".
+            <div class="qb-meforesh-foot"></blockquote></div></div></div><div><div class="vt-q vt-qc"><label for="f-q1">✏️ (1) מה הקושי במילים "אַל תִּירָא אַבְרָם"?<br>(2) על פי רש"י, ממה חשש אברם אחרי מלחמת המלכים, וכיצד הרגיע אותו ה'?</label><textarea class="answer ws-ta vt-ta" id="f-q1" data-id="q1" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 אברבנאל (פסוק ג')</div><div class="vt-side"><div><p class="vt-cue">תזכורת: פסוק ב' - "וַיֹּאמֶר אַבְרָם... מַה תִּתֶּן לִי וְאָנֹכִי הוֹלֵךְ עֲרִירִי" לעומת פסוק ג' - "וַיֹּאמֶר אַבְרָם: הֵן לִי לֹא נָתַתָּה זָרַע" - שימו לב: המילה "וַיֹּאמֶר" חוזרת פעמיים</p><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 אברבנאל (פסוק ג')</b><blockquote>פעמים רבות יקרה לאדם העניו שיבוש ויכלם מלשאול שאלה מאדניו בפירוש וישאלה ברמיזות, ואם האדון לא יבין רמיזותיו או לא ישיב עליהם אז יצטרך השואל לשאול בדבור שני אותה שאלה בפירוש... והש"י ראה מחשבות לבו ולא השיבו דבר עד אשר ידבר דבריו בביאור מפורש, כי כמ"ש חז"ל 'הקדוש ברוך הוא מתאוה לתפלתם של צדיקים', וכאשר ראה אברהם שלא השיבו יתברך, חזר לדבר פעם שנית בביאור ולא ברמיזות, באמרו 'הן לי לא נתת זרע', כי להיות זה דבור שני בפני עצמו אחרי השתיקה הוצרך לומר שנית 'ויאמר אברם', וענינו: אם אתה אלהי רוצה שאבאר עוד דברי לו שמעני, שהן לי לא נתת זרע, וזהו פי' "ואנכי הולך ערירי" שאמרתי.
+            <div class="qb-meforesh-foot"></blockquote></div></div></div><div><div class="vt-q vt-qc"><label for="f-q2">✏️ בפסוקים ב'-ג' חוזרת המילה "וַיֹּאמֶר אַבְרָם" פעמיים.<br>(1) מה הקושי בכפילות זו?<br>(2) כיצד מיישב אברבנאל קושי זה?</label><textarea class="answer ws-ta vt-ta" id="f-q2" data-id="q2" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק ה') - "וַיּוֹצֵא אֹתוֹ הַחוּצָה"</div><div class="vt-side"><div><p class="vt-cue">תזכורת: "וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר: הַבֶּט נָא הַשָּׁמַיְמָה" (פסוק ה')</p><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק ה') - "וַיּוֹצֵא אֹתוֹ הַחוּצָה"</b><blockquote>לפי פשוטו הוציאו מאהלו לחוץ לראות הכוכבים. ולפי מדרשו: אמר לו צא מאצטגנינות שלך שראית במזלות שאינך עתיד להעמיד בן. אברם אין לו בן, אבל אברהם יש לו בן. וכן שרי לא תלד, אבל שרה תלד. אני קורא לכם שם אחר וישתנה המזל. דבר אחר: הוציאו מחללו של עולם והגביהו למעלה מן הכוכבים, וזהו לשון הבטה מלמעלה למטה.
+            <div class="qb-meforesh-foot"></blockquote></div></div><div class="vt-old" data-css="theme tpl-bereshit-25"><div aria-label="שלוש הדרכים בהן מסביר רש" class="mini-timeline" role="img" את="" אתו="" החוצה"="" ויוצא="" י="">
 <div class="step"><span aria-hidden="true" class="step-icon">👁️</span>פשט<br/><small>הוציאו לראות כוכבים</small></div>
 <div aria-hidden="true" class="arrow">←</div>
 <div class="step"><span aria-hidden="true" class="step-icon">🔮</span>דרש א'<br/><small>צא מהאצטגנינות</small></div>
 <div aria-hidden="true" class="arrow">←</div>
 <div class="step"><span aria-hidden="true" class="step-icon">⬆️</span>דרש ב'<br/><small>הגביהו מעל הכוכבים</small></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">3</span><span class="q-text" id="a11y-lbl-3">הביאו את שלוש הדרכים שבהן מסביר רש"י את "ויוצא אתו החוצה" - לפי הפשט ולפי שני מדרשים.</span></div>
-<textarea aria-labelledby="a11y-lbl-3" class="answer" data-id="q3" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> פשט: הוציאו מהאוהל לראות את הכוכבים. דרש א': "צא מאצטגנינות שלך" - שינוי השמות (אברם ← אברהם, שרי ← שרה) ישנה את המזל. דרש ב': הגביהו מעל הכוכבים - ולכן "הבט", מבט מלמעלה למטה.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> ניסוח מחדש של תוכן הכתוב על פי הפירוש. זיהוי הנושא התחבירי</span></div><div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ו'</div><b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה</div><p class="q-cue">תזכורת: "וְהֶאֱמִן בַּה', וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה" (פסוק ו')</p><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק ו') - "וְהֶאֱמִן בַּה'"</span>
-            והאמין בה' - לא שאל לו אות על זאת... ויחשבה לו צדקה - הקב"ה חשבה לאברם לזכות ולצדקה על האמונה שהאמין בו.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-4" type="button">אישור</button></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">4</span><span class="q-text" id="a11y-lbl-4">"וְהֶאֱמִן בַּה', וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה" (פסוק ו').<br>(1) על פי רש"י, מה מיוחד באמונתו של אברם כאן?<br>(2) על פי רש"י, למי מתייחסת המילה "וְהֶאֱמִן", ולמי מתייחסת המילה "וַיַּחְשְׁבֶהָ"?</span></div>
-<textarea aria-labelledby="a11y-lbl-4" class="answer" data-id="q4" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) אברם האמין בהבטחת הזרע בלי לבקש אות: "לא שאל לו אות על זאת". (2) "והאמין" מתייחס לאברם - אברם האמין בה'. "ויחשבה" מתייחס לקב"ה - "הקב"ה חשבה לאברם לזכות ולצדקה על האמונה שהאמין בו".</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> מבט רוחב, הדרגה בין ההבטחות לאורך הפרקים</span></div><div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק י"ב, פסוק ב'</div><b>(ב)</b> וְאֶעֶשְׂךָ לְגוֹי גָּדוֹל וַאֲבָרֶכְךָ וַאֲגַדְּלָה שְׁמֶךָ וֶהְיֵה בְּרָכָה</div><p class="q-cue">השוו: ההבטחה בפרק י"ב מול ההבטחה בפרק ט"ו</p><div class="pasuk-block mini"><div class="pasuk-gloss">ואעשה אותך לעם גדול, אברך אותך ואגדל את שמך; ותהיה ברכה</div><b>י"ב, ב:</b> וְאֶעֶשְׂךָ לְגוֹי גָּדוֹל וַאֲבָרֶכְךָ וַאֲגַדְּלָה שְׁמֶךָ, וֶהְיֵה בְּרָכָה.</div><div class="pasuk-block mini"><div class="pasuk-gloss">והנה דבר ה' אליו: לא זה (אליעזר) יירש אותך, אלא מי שייוולד ממך - הוא יירש אותך</div><b>ד:</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר: לֹא יִירָשְׁךָ זֶה, כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ.<br><div class="pasuk-gloss">ה' הוציא אותו החוצה ואמר: הבט אל השמיים וספור את הכוכבים - אם תוכל לספור אותם; ואמר לו: כך יהיה זרעך</div><b>ה:</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר: הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם; וַיֹּאמֶר לוֹ: כֹּה יִהְיֶה זַרְעֶךָ.<br><div class="pasuk-gloss">אברם האמין בה', וה' חשב לו זאת לצדקה (לזכות)</div><b>ו:</b> וְהֶאֱמִן בַּה', וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה.</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">5</span><span class="q-text" id="a11y-lbl-5">השוו את הבטחת הזרע בפרק שלנו (פסוקים ד'-ו') להבטחה הקודמת בפרק י"ב (פסוק ב'). מה מוסיפה ההבטחה בפרק ט"ו? ציינו שלושה דברים.</span></div>
-<textarea aria-labelledby="a11y-lbl-5" class="answer" data-id="q14" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> 1. לראשונה - הבטחה מפורשת לבן מאברהם עצמו: "אֲשֶׁר יֵצֵא מִמֵּעֶיךָ". 2. מעשה סמלי מחזק אותה - ההבטה בכוכבים. 3. התורה מציינת את תגובת אברהם: "וְהֶאֱמִן בַּה'".</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- נושא 2 -->
-    <div class="topic-col" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#3F6E66; --acc-soft:#E4EEEA;">
-      <span class="topic-icon" aria-hidden="true">🕊️</span>
-      <div>
-        <div class="topic-eyebrow">נושא 2 מתוך 5</div>
-        <div class="topic-title">"במה אדע" - הבטחת הארץ, בקשת האות וטקס הברית</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#3F6E66; --acc-soft:#E4EEEA;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">🕊️</span>
-        <div class="qb-root-label">פסוקים ז'-י"א</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">ה' מזכיר לאברם שהוציא אותו מאור כשדים כדי לתת לו את הארץ</div>
-          <div class="pasuk-line"><b>ז:</b> וַיֹּאמֶר אֵלָיו: אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ.</div>
-          <div class="pasuk-gloss">אברם מבקש אות לכך שאכן יירש את הארץ</div>
-          <div class="pasuk-line"><b>ח:</b> וַיֹּאמַר: אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה.</div>
-          <div class="pasuk-gloss">ה' מצווה על אברם להביא בהמות ועופות לטקס הברית</div>
-          <div class="pasuk-line"><b>ט:</b> וַיֹּאמֶר אֵלָיו: קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ, וְתֹר וְגוֹזָל.</div>
-          <div class="pasuk-gloss">אברם מבתר את הבהמות ומניח את הבתרים זה מול זה, ואת הציפורים אינו מבתר</div>
-          <div class="pasuk-line"><b>י:</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ, וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ; וְאֶת הַצִּפֹּר לֹא בָתָר.</div>
-          <div class="pasuk-gloss">עיט יורד על הפגרים, ואברם מבריח אותו</div>
-          <div class="pasuk-line"><b>יא:</b> וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים, וַיַּשֵּׁב אֹתָם אַבְרָם.</div>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> קישור למקור אחר בתנ"ך</span></div><div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ז'</div><b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ</div><p class="q-cue">תזכורת: "אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים" (פסוק ז')</p><div aria-label="השוואת לשון פתיחה: ברית בין הבתרים מול עשרת הדברות" class="vs-compare" role="img">
-<div class="vs-side vs-a">
-<span aria-hidden="true" class="vs-icon">🕊️</span>
-<div class="vs-title">ברית בין הבתרים (ט"ו, ז')</div>
-<div class="vs-desc">"אני ה' אשר הוצאתיך מאור כשדים"</div>
-</div>
-<div aria-hidden="true" class="vs-mid">מול</div>
-<div class="vs-side vs-b">
-<span aria-hidden="true" class="vs-icon">📜</span>
-<div class="vs-title">עשרת הדברות (שמות כ', ב')</div>
-<div class="vs-desc">"אנכי ה' אלהיך אשר הוצאתיך מארץ מצרים"</div>
-</div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">6</span><span class="q-text" id="a11y-lbl-6">"אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים" (פסוק ז').<br>(1) באיזה מקום אחר בתורה פותח ה' בלשון דומה?<br>(2) הסבירו מה משותף לשני המקומות.</span></div>
-<textarea aria-labelledby="a11y-lbl-6" class="answer" data-id="q5" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) בעשרת הדברות: "אָנֹכִי ה' אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם". (2) בשני המקומות ה' פותח בלשון מרוממת ומזכיר שהוציא אותם, לפני הבטחה או ציווי.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הבנת דברי פרשן או מדרש</span></div><p class="q-cue">תזכורת: "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה" (פסוק ח')</p><div class="qb-meforesh">
-<span class="qb-src">רמב"ן (פסוק ח') - "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה"</span>
-            במה אדע כי אירשנה... בקש אברהם שידע ידיעה אמיתית שיירשנה ולא יגרום חטאו או חטא זרעו למונעה מהם, או שמא יעשו הכנענים תשובה, ויקיים בהם: "רגע אדבר על גוי ועל ממלכה לנתוש ולנתוץ להאביד, ושב הגוי ההוא מרעתו ונחמתי על הרעה" (ירמיהו י"ח, ז'-ח'). והקב"ה כרת עמו ברית שיירשנה על כל פנים.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-5" type="button">אישור</button></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">7</span><span class="q-text" id="a11y-lbl-7">(1) מה הקושי בשאלת אברם "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה", לאחר שה' כבר הבטיח לו את הארץ?<br>(2) על פי רמב"ן, ממה חשש אברם, וכיצד ענה לו ה'?</span></div>
-<textarea aria-labelledby="a11y-lbl-7" class="answer" data-id="q6" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) נראה כאילו אברם מטיל ספק בהבטחת ה', אף שבהבטחת הזרע "הֶאֱמִן בַּה'". (2) לפי רמב"ן, אברם ביקש "ידיעה אמיתית": הוא חשש ש"יגרום חטאו או חטא זרעו" למנוע את ירושת הארץ, או "שמא יעשו הכנענים תשובה". ה' ענה בכך ש"כרת עמו ברית שיירשנה על כל פנים".</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> זיהוי מעשה סמלי והבנת מטרתו</span><span class="skill-tag"><b><span aria-hidden="true">📘 </span>מושג:</b> ברית, בתרים</span></div><div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ט'–י"א</div><b>(ט)</b> וַיֹּאמֶר אֵלָיו קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ וְתֹר וְגוֹזָל <b>(י)</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ וְאֶת הַצִפֹּר לֹא בָתָר <b>(יא)</b> וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים וַיַּשֵּׁב אֹתָם אַבְרָם</div><p class="q-cue">תזכורת: "וַיְבַתֵּר אֹתָם בַּתָּוֶךְ... וְאֶת הַצִּפֹּר לֹא בָתָר" (פסוק י')</p><div aria-label="שלבי טקס ברית בין הבתרים" class="mini-timeline compact" role="img">
-<div class="step"><span aria-hidden="true" class="step-icon">🐐</span>מביא בהמות</div>
-<div aria-hidden="true" class="arrow">←</div>
-<div class="step"><span aria-hidden="true" class="step-icon">✂️</span>בוקע לשניים</div>
-<div aria-hidden="true" class="arrow">←</div>
-<div class="step fail"><span aria-hidden="true" class="step-icon">🦅</span>עיט יורד</div>
-<div aria-hidden="true" class="arrow">←</div>
-<div class="step"><span aria-hidden="true" class="step-icon">✋</span>אברם מבריח</div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">8</span><span class="q-text" id="a11y-lbl-8">עיינו בפסוקים ט'-י"א.<br>(1) תארו את הטקס שה' מצווה על אברם לעשות.<br>(2) מה עושה העיט, וכיצד מגיב אברם?</span></div>
-<textarea aria-labelledby="a11y-lbl-8" class="answer" data-id="q7" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) אברם לוקח עגלה, עז ואיל "משולשים", תור וגוזל; מבתר את הבהמות לשניים ומניח כל חלק מול חברו, ואת הציפור אינו מבתר. (2) העיט יורד על הפגרים, ואברם מבריח אותו: "וַיַּשֵּׁב אֹתָם אַבְרָם".</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- נושא 3 -->
-    <div class="topic-col" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#1E2761; --acc-soft:#E3E5F3;">
-      <span class="topic-icon" aria-hidden="true">🦅</span>
-      <div>
-        <div class="topic-eyebrow">נושא 3 מתוך 5</div>
-        <div class="topic-title">סמליות הברית - בהמות מול ציפור</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#1E2761; --acc-soft:#E3E5F3;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">🦅</span>
-        <div class="qb-root-label">פסוקים י'-י"א (המשך)</div>
-        <div class="qb-root-pasuk" style="font-style:italic;">"וַיְבַתֵּר אֹתָם בַּתָּוֶךְ... וְאֶת הַצִּפֹּר לֹא בָתָר... וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים"</div>
-        <div class="qb-root-note">אותם פסוקים שבנושא הקודם מלמדים גם על סמליות עמוקה יותר של הטקס.</div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הבחנה בין פשט לדרש. ביסוס דברי הפרשן באמצעות פסוק</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">אברם לקח לו את כל אלה, חתך אותם באמצע, ושם כל חצי מול החצי השני; ואת הציפור לא חתך</div><b>י:</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ, וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ; וְאֶת הַצִּפֹּר לֹא בָתָר.<br><div class="pasuk-gloss">העיט (עוף טורף) ירד על הפגרים, ואברם הבריח אותם</div><b>יא:</b> וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים, וַיַּשֵּׁב אֹתָם אַבְרָם.</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק י') - "וְאֶת הַצִּפֹּר לֹא בָתָר"</span>
-            ואת הצפור לא בתר - לפי שהאומות נמשלו לפרים ואילים ושעירים [שנאמר (תהילים כ"ב, י"ג) "סבבוני פרים רבים" וגו'. ואומר (דניאל ח', כ') "והאיל אשר ראית בעל הקרנים מלכי מדי ופרס". ואומר (שם, כ"א) "והצפיר והשעיר מלך יון"], וישראל נמשלו לבני יונה [שנאמר (שיר השירים ב', י"ד) "יונתי בחגוי הסלע"], לפיכך בתר הבהמות רמז על האומות שיהיו כלין והולכין, "ואת הציפור לא בתר" - רמז שיהיו ישראל קיימין לעולם.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-6" type="button">אישור</button></div>
-</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק י"א) - "וַיַּשֵּׁב"</span>
-            וישב - לשון נשיבה והפרחה, כמו (תהילים קמ"ז, י"ח) "ישב רוחו", רמז שיבא דוד בן ישי לכלותם, ואין מניחין אותו מן השמים עד שיבוא מלך המשיח.
-</div><div aria-label="השוואה: הבהמות מסמלות את האומות, הציפור מסמלת את ישראל" class="vs-compare" role="img">
+</div></div></div><div><div class="vt-q vt-qc"><label for="f-q3">✏️ הביאו את שלוש הדרכים שבהן מסביר רש"י את "ויוצא אתו החוצה" - לפי הפשט ולפי שני מדרשים.</label><textarea class="answer ws-ta vt-ta" id="f-q3" data-id="q3" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק ו') - "וְהֶאֱמִן בַּה'"</div><div class="vt-side"><div><p class="vt-cue">תזכורת: "וְהֶאֱמִן בַּה', וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה" (פסוק ו')</p><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק ו') - "וְהֶאֱמִן בַּה'"</b><blockquote>והאמין בה' - לא שאל לו אות על זאת... ויחשבה לו צדקה - הקב"ה חשבה לאברם לזכות ולצדקה על האמונה שהאמין בו.
+            <div class="qb-meforesh-foot"></blockquote></div></div></div><div><div class="vt-q vt-qc"><label for="f-q4">✏️ "וְהֶאֱמִן בַּה', וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה" (פסוק ו').<br>(1) על פי רש"י, מה מיוחד באמונתו של אברם כאן?<br>(2) על פי רש"י, למי מתייחסת המילה "וְהֶאֱמִן", ולמי מתייחסת המילה "וַיַּחְשְׁבֶהָ"?</label><textarea class="answer ws-ta vt-ta" id="f-q4" data-id="q4" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr></tbody></table><div class="vt-mh vt-bh">🎓 שאלות בגרות על הנושא <small>שאלות מבחינות קודמות (שאלון 2381) על הפסוקים שלמדנו</small></div><ol class="ws-bqs vt-bqs"><li class="ws-bq-y">📅 בגרות חורף תשפ"ו (שאלון 2381)</li><li class="ws-bq"><div class="ws-bq-h">1.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק א'</small> <b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</div><p>"אַחַר הַדְּבָרִים הָאֵלֶּה" (פסוק א'). מה הם "הדברים האלה"?</p><textarea class="answer ws-ta" id="f-bg7" data-id="bg7" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 1"></textarea></li><li class="ws-bq"><div class="ws-bq-h">2.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק א'</small> <b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</div><p>הסבירו את הקשר בין "הדברים האלה" ובין הבטחת ה' לאברהם בהמשך הפסוק.</p><textarea class="answer ws-ta" id="f-bg8" data-id="bg8" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 2"></textarea></li><li class="ws-bq-y">📅 בגרות קיץ תשפ"ד (שאלון 2381)</li><li class="ws-bq"><div class="ws-bq-h">3.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק א'</small> <b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</div><p>מה הבטיח ה' לאברהם בפסוק א', ומה שאל אברהם את ה' בנוגע להבטחה זו?</p><textarea class="answer ws-ta" id="f-bg13" data-id="bg13" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 3"></textarea></li><li class="ws-bq-y">📅 מאגר שאלות ותשובות מבגרויות (שאלון 2381)</li><li class="ws-bq-intro"><div class="pasuk-gloss">אברם האמין בה', וה' חשב לו זאת לצדקה (לזכות)</li><li class="ws-bq"><div class="ws-bq-h">4.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק ו'</small> <b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה</div><p>על פי פירוש שלמדת, הסבר מהי משמעות המילה "צדקה" בפסוק זה, ולמי המילה "וַיַּחְשְׁבֶהָ" מתייחסת - מי חשב, ועל מי הוא חשב זאת?</p><textarea class="answer ws-ta" id="f-bg1" data-id="bg1" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 4"></textarea></li><li class="ws-bq-y">📅 קיץ תשע״ד (2014), שאלון 2112</li><li class="ws-bq"><div class="ws-bq-h">5.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק א'</small> <b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</div><p>(1) מהו האירוע שלאחריו דיבר ה' אל אברהם, ומה גרם לאברהם לחשוש? ענה על פי פירוש שלמדת.</p><textarea class="answer ws-ta" id="f-bg14" data-id="bg14" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 5"></textarea></li><li class="ws-bq-y">📅 חורף תשע״ד (2014), שאלון 2102</li><li class="ws-bq"><div class="ws-bq-h">6.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים ה'–ח'</small> <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה <b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div><p>א. עיין בפסוקים ה'-ח'.<br>מה ההבדל בין תגובת אברהם על הבטחת הזרע ובין תגובתו על הבטחת הארץ?</p><textarea class="answer ws-ta" id="f-bg18" data-id="bg18" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 6"></textarea></li><li class="ws-bq-y">📅 קיץ תשע״ח (2018), שאלון 2381</li><li class="ws-bq"><div class="ws-bq-h">7.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים ד'–ה' · פרק ט"ו, פסוק ז'</small> <b>(ד)</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר לֹא יִירָשְׁךָ זֶה כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ</div><p>א. (1) בפסוקים ד'-ז' מפורטות כמה הבטחות שהבטיח ה' לאברם.<br>כתוב בלשונך מה הבטיח ה' לאברם בפסוק ד', מה הבטיח לו ה' בפסוק ה' ומה הבטיח לו ה' בפסוק ז'.</p><textarea class="answer ws-ta" id="f-bg21" data-id="bg21" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 7"></textarea></li><li class="ws-bq"><div class="ws-bq-h">8.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק ה'</small> <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ</div><p>(2) מה הייתה מטרת המעשה המתואר בפסוק ה'?</p><textarea class="answer ws-ta" id="f-bg22" data-id="bg22" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 8"></textarea></li><li class="ws-bq"><div class="ws-bq-h">9.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים ד'–ו'</small> <b>(ד)</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר לֹא יִירָשְׁךָ זֶה כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה</div><p>(1) על פי ההקשר בפסוקים ב'-ז', כתוב במה האמין אברם.</p><textarea class="answer ws-ta" id="f-bg23" data-id="bg23" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 9"></textarea></li><li class="ws-bq-y">📅 חורף תשע״ז (2017), שאלון 2381</li><li class="ws-bq"><div class="ws-bq-h">10.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים ד'–ה' · פרק ט"ו, פסוק ז'</small> <b>(ד)</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר לֹא יִירָשְׁךָ זֶה כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ</div><p>א. (1) עיין בפרק ט"ו, פסוקים ב'-ח'.<br>בפסוקים אלה כתובות הבטחות של ה' לאברהם בשני תחומים. צטט הבטחה אחת מכל תחום, והסבר אותה.</p><textarea class="answer ws-ta" id="f-bg24" data-id="bg24" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 10"></textarea></li><li class="ws-bq"><div class="ws-bq-h">11.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק ו' · פרק ט"ו, פסוק ח'</small> <b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div><p>(2) מה הייתה התגובה של אברהם על ההבטחה הראשונה? מה הייתה התגובה של אברהם על ההבטחה השנייה?</p><textarea class="answer ws-ta" id="f-bg25" data-id="bg25" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 11"></textarea></li></ol></section><section class="ws-topic ws-t2" id="t2"><div class="ws-th"><span class="ws-tn">נושא 2</span><h2>🕊️ "בַּמָּה אֵדַע" – הבטחת הארץ וטקס הברית</h2><span class="ws-rng">פרק ט"ו, פסוקים ז'-י"א</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>ה' מבטיח לאברם את הארץ. אברם מבקש לדעת שאכן יירש אותה, וה' מצווה עליו להכין בהמות ועופות לטקס של ברית.</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">הבטחת הארץ ושאלת אברם<span class="vt-bchip">🎓 נשאל בבגרות - שאלות 2, 4, 6 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ז</span><span class="vt-vt">וַיֹּאמֶר אֵלָיו: אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ.</span></td><td class="vt-g vt-gs" rowspan="2">ה' פותח במילים <b>"אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים"</b> ומבטיח: <b>"לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ"</b>. אברם שואל: <b>"בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה"</b> – הוא מבקש לדעת במה יהיה בטוח שאכן יירש את הארץ.</td><td class="vt-a" rowspan="2"><div class="vt-q"><label for="f-p4">✏️ מה מבטיח ה' לאברם בפסוק ז', ומה שואל אברם בפסוק ח'?</label><textarea class="answer ws-ta vt-ta" id="f-p4" data-id="p4" rows="3" placeholder="התשובה שלי"></textarea></div><div class="vt-q"><label for="f-q5">✏️ "אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים" (פסוק ז').<br>(1) באיזה מקום אחר בתורה פותח ה' בלשון דומה?<br>(2) הסבירו מה משותף לשני המקומות.</label><textarea class="answer ws-ta vt-ta" id="f-q5" data-id="q5" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">ח</span><span class="vt-vt">וַיֹּאמַר: אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה.</span></td></tr><tr class="vt-gt"><td colspan="3">טקס הבתרים<span class="vt-bchip">🎓 נשאל בבגרות - שאלות 3, 7, 8, 9 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">ט</span><span class="vt-vt">וַיֹּאמֶר אֵלָיו: קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ, וְתֹר וְגוֹזָל.</span></td><td class="vt-g vt-gs" rowspan="3">ה' מצווה על אברם לקחת <b>עגלה, עז ואיל "מְשֻׁלָּשִׁים"</b>, ו<b>תור וגוזל</b>. אברם <b>חוצה את הבהמות לשניים</b> ומניח כל חצי מול חברו, אבל <b>את הציפור הוא לא חוצה</b>. <b>"וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים"</b> – ואברם <b>מגרש אותו</b>: <b>"וַיַּשֵּׁב אֹתָם אַבְרָם"</b>.</td><td class="vt-a" rowspan="3"><div class="vt-q"><label for="f-q7">✏️ עיינו בפסוקים ט'-י"א.<br>(1) תארו את הטקס שה' מצווה על אברם לעשות.<br>(2) מה עושה העיט, וכיצד מגיב אברם?</label><textarea class="answer ws-ta vt-ta" id="f-q7" data-id="q7" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">י</span><span class="vt-vt">וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ, וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ; וְאֶת הַצִּפֹּר לֹא בָתָר.</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יא</span><span class="vt-vt">וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים, וַיַּשֵּׁב אֹתָם אַבְרָם.</span></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רמב"ן (פסוק ח') - "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה"</div><div class="vt-side"><div><p class="vt-cue">תזכורת: "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה" (פסוק ח')</p><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רמב"ן (פסוק ח') - "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה"</b><blockquote>במה אדע כי אירשנה... בקש אברהם שידע ידיעה אמיתית שיירשנה ולא יגרום חטאו או חטא זרעו למונעה מהם, או שמא יעשו הכנענים תשובה, ויקיים בהם: "רגע אדבר על גוי ועל ממלכה לנתוש ולנתוץ להאביד, ושב הגוי ההוא מרעתו ונחמתי על הרעה" (ירמיהו י"ח, ז'-ח'). והקב"ה כרת עמו ברית שיירשנה על כל פנים.
+            <div class="qb-meforesh-foot"></blockquote></div></div></div><div><div class="vt-q vt-qc"><label for="f-q6">✏️ (1) מה הקושי בשאלת אברם "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה", לאחר שה' כבר הבטיח לו את הארץ?<br>(2) על פי רמב"ן, ממה חשש אברם, וכיצד ענה לו ה'?</label><textarea class="answer ws-ta vt-ta" id="f-q6" data-id="q6" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק י') - "וְאֶת הַצִּפֹּר לֹא בָתָר" / רש"י (פסוק י"א) - "וַיַּשֵּׁב"</div><div class="vt-side"><div><div class="vt-cs vt-n2"><div class="vt-c"><b>📜 רש"י (פסוק י') - "וְאֶת הַצִּפֹּר לֹא בָתָר"</b><blockquote>ואת הצפור לא בתר - לפי שהאומות נמשלו לפרים ואילים ושעירים [שנאמר (תהילים כ"ב, י"ג) "סבבוני פרים רבים" וגו'. ואומר (דניאל ח', כ') "והאיל אשר ראית בעל הקרנים מלכי מדי ופרס". ואומר (שם, כ"א) "והצפיר והשעיר מלך יון"], וישראל נמשלו לבני יונה [שנאמר (שיר השירים ב', י"ד) "יונתי בחגוי הסלע"], לפיכך בתר הבהמות רמז על האומות שיהיו כלין והולכין, "ואת הציפור לא בתר" - רמז שיהיו ישראל קיימין לעולם.
+            <div class="qb-meforesh-foot"></blockquote></div><div class="vt-c"><b>📜 רש"י (פסוק י"א) - "וַיַּשֵּׁב"</b><blockquote>וישב - לשון נשיבה והפרחה, כמו (תהילים קמ"ז, י"ח) "ישב רוחו", רמז שיבא דוד בן ישי לכלותם, ואין מניחין אותו מן השמים עד שיבוא מלך המשיח.</blockquote></div></div><div class="vt-old" data-css="theme tpl-bereshit-25"><div aria-label="השוואה: הבהמות מסמלות את האומות, הציפור מסמלת את ישראל" class="vs-compare" role="img">
 <div class="vs-side vs-a">
 <span aria-hidden="true" class="vs-icon">🐐</span>
 <div class="vs-title">הבהמות - האומות</div>
@@ -322,775 +250,123 @@
 <div class="vs-title">הציפור - ישראל</div>
 <div class="vs-desc">שלא נבתרה - רומז שישראל יתקיימו לעולם.</div>
 </div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">9</span><span class="q-text" id="a11y-lbl-9">לפי רש"י, מה מסמלות הבהמות שאברם ביתר, ומה מסמלת הציפור שלא ביתר? ומה, לפי זה, מסמלת בריחת העיט?</span></div>
-<textarea aria-labelledby="a11y-lbl-9" class="answer" data-id="q8" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> הבהמות שבותרו - האומות, "שיהיו כלין והולכין". הציפור שלא בותרה - ישראל, "שיהיו קיימין לעולם". העיט היורד על הפגרים - רמז לדוד שיבוא לכלות את האומות; ו"וַיַּשֵּׁב אֹתָם אַבְרָם" - מן השמים לא מניחים לו, "עד שיבוא מלך המשיח".</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- נושא 4 -->
-    <div class="topic-col" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#8B4A34; --acc-soft:#F1E2DA;">
-      <span class="topic-icon" aria-hidden="true">⛓️</span>
-      <div>
-        <div class="topic-eyebrow">נושא 4 מתוך 5</div>
-        <div class="topic-title">גזירת הגלות והגאולה</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#8B4A34; --acc-soft:#F1E2DA;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">⛓️</span>
-        <div class="qb-root-label">פסוקים י"ב-ט"ז</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">תרדמה ואימה חשוכה גדולה נופלות על אברם</div>
-          <div class="pasuk-line"><b>יב:</b> וַיְהִי הַשֶּׁמֶשׁ לָבוֹא וְתַרְדֵּמָה נָפְלָה עַל אַבְרָם, וְהִנֵּה אֵימָה חֲשֵׁכָה גְדֹלָה נֹפֶלֶת עָלָיו.</div>
-          <div class="pasuk-gloss">ה' מבשר על גרות, שעבוד ועינוי; לפי רש״י, 400 שנות הגרות נמנות מלידת יצחק</div>
-          <div class="pasuk-line"><b>יג:</b> וַיֹּאמֶר לְאַבְרָם: יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם, וַעֲבָדוּם וְעִנּוּ אֹתָם אַרְבַּע מֵאוֹת שָׁנָה.</div>
-          <div class="pasuk-gloss">ה' מבטיח לדון את האומה המשעבדת, ושזרעו של אברם ייצא ברכוש גדול</div>
-          <div class="pasuk-line"><b>יד:</b> וְגַם אֶת הַגּוֹי אֲשֶׁר יַעֲבֹדוּ דָּן אָנֹכִי, וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל.</div>
-          <div class="pasuk-gloss">הבטחה אישית לאברם - ימות בשלום ובשיבה טובה</div>
-          <div class="pasuk-line"><b>טו:</b> וְאַתָּה תָּבוֹא אֶל אֲבֹתֶיךָ בְּשָׁלוֹם, תִּקָּבֵר בְּשֵׂיבָה טוֹבָה.</div>
-          <div class="pasuk-gloss">זרעו של אברם ישוב לארץ בדור הרביעי, כשעוון האמורי יתמלא</div>
-          <div class="pasuk-line"><b>טז:</b> וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה, כִּי לֹא שָׁלֵם עֲוֹן הָאֱמֹרִי עַד הֵנָּה.</div>
-        </div>
-        <div class="mini-timeline" role="img" aria-label="שלבי חזון הגלות והגאולה">
-          <div class="step fail"><span class="step-icon" aria-hidden="true">😢</span>גרות, שעבוד ועינוי<br><small>400 שנות גרות לפי רש״י</small></div>
-          <div class="arrow" aria-hidden="true">←</div>
-          <div class="step"><span class="step-icon" aria-hidden="true">⚖️</span>עונש לאומה המשעבדת</div>
-          <div class="arrow" aria-hidden="true">←</div>
-          <div class="step"><span class="step-icon" aria-hidden="true">💰</span>יציאה ברכוש גדול</div>
-          <div class="arrow" aria-hidden="true">←</div>
-          <div class="step"><span class="step-icon" aria-hidden="true">🏡</span>שיבה - דור רביעי</div>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> זיהוי רעיונות מרכזיים: גלות וגאולה</span></div><div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים י"ג–י"ד</div><b>(יג)</b> וַיֹּאמֶר לְאַבְרָם יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם וַעֲבָדוּם וְעִנּוּ אֹתָם אַרְבַּע מֵאוֹת שָׁנָה <b>(יד)</b> וְגַם אֶת הַגּוֹי אֲשֶׁר יַעֲבֹדוּ דָּן אָנֹכִי וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל</div><p class="q-cue">תזכורת: "יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ... וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל" (פסוקים י"ג-י"ד)</p><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק י"ב) - "וְהִנֵּה אֵימָה"</span>
-            והנה אימה וגו' - רמז לצרות וחושך של גלויות.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-7" type="button">אישור</button></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">10</span><span class="q-text" id="a11y-lbl-10">עיינו בפסוקים י"ג-י"ד.<br>ציינו שלושה דברים שה' מודיע לאברם על עתיד זרעו.</span></div>
-<textarea aria-labelledby="a11y-lbl-10" class="answer" data-id="q9" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> 1. זרעו יהיה גר "בְּאֶרֶץ לֹא לָהֶם" - שם ישעבדו ויענו אותו 400 שנה. 2. ה' ידון את הגוי המשעבד: "דָּן אָנֹכִי". 3. אחר כך "יֵצְאוּ בִּרְכֻשׁ גָּדוֹל".</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> זיהוי רעיונות מרכזיים: גלות וגאולה. קשר בין עם ישראל לארץ ישראל</span></div><p class="q-cue">תזכורת: "וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה" (פסוק ט"ז)</p><div class="qb-meforesh">
-<span class="qb-src">הרב חנן פורת, "מעט מן האור", גיליון "לך לך" תשס"ו</span>
-            בדרך הטבע, הקשר בין עם לארץ נוצר מתוך היותה "תבנית נוף מולדתו": בה גדל, אל נופיה התרגל, כאן ביתו, וכאן חברתו ושפת אימו. אבל אחרי דורות רבים של גלות בארץ אחרת, הרי האדם מסתגל לאותה ארץ - ומה איפוא ישיב אותו אל ארץ אבותיו? ובאמת כך קרה במהלך ההיסטוריה לעמים רבים שגלו מארצם - מרצון או מאונס - ולאחר תקופה ממושכת נטמעו בארץ אחרת, ומצאו בה את מולדתם. נקודה עמוקה זו באה לידי ביטוי בשאלת אברהם "במה אידע כי אירשנה" - ירושת עולם, שלא תאבד, ועל כך באה תשובתו הפרדוכסלית של ה' יתברך: "ידוע תדע כי גר יהיה זרעך - בארץ לא להם". ריבון העולמים אומר כביכול לאברהם: זרעך לא יפרה וירבה בארץ כנען באופן טבעי כמו שאר העמים, כי אם כל הקשר שלו לארצו יתבסס רק על כך שגדל בה, עלול קשר זה להתבטל בשעה שיתנתק ממנה, כמו שקרה לעמים אחרים. לכן על העם הזה להתגבש - שלא כדרך הטבע - בארץ לא לו, תוך שיעבוד וסבל, ולצאת ממנה בדרך נס, כאשר אני - ורק אני - אוציא אותו מעבדות לחירות אל הארץ הטובה אשר בחרתי אני למענו. במעשה זה - שאין דוגמתו בכל תולדות העולם - אחתום בקרבו שתי הכרות יסוד שהן אחת: האחת: ידוע ידע שהקשר בינו לבין ארצו אינו מבוסס על לידתו בה, אלא על הצו האלוקי 'הרועם עליו', ועל כן דווקא "דור רביעי" - שאין לו כבר קשר אפילו לסבא שנולד בארץ - "ישובו הנה". והשניה: ידוע ידע שקשר זה חתום בחותם של נצח, וגם אם יגלה ממנה בעתיד עוד ישוב אליה, ותמיד יאמר לעצמו: "עברנו את פרעה, נעבור גם את זה"... נמצא איפוא שלגלות הראשונה - למצרים - אין סיבה - הנעוצה בחטאי העבר - אלא תכלית - שנועדה לבנות את העתיד. ולהשיב תשובה ניצחת לשאלתו של אברהם: "במה אידע כי אירשנה?"... ובכן יציאת מצרים היא הנקודה המחלצת את העם מ'שטן הייאוש' עד דור אחרון, ומבשרת לו כי עוד יזכה לשוב לארץ ישראל.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-8" type="button">אישור</button></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">11</span><span class="q-text" id="a11y-lbl-11">על פי הרב חנן פורת, מדוע נוצר הקשר בין עם ישראל לארצו "שלא כדרך הטבע" - בגלות, בשעבוד וביציאה בדרך נס?</span></div>
-<textarea aria-labelledby="a11y-lbl-11" class="answer" data-id="q10" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> קשר טבעי לארץ ("תבנית נוף מולדתו": לידה, נוף, שפה) נעלם כשהעם גולה ונטמע בארץ אחרת. לכן ה' יצר את העם "שלא כדרך הטבע" - בגלות, והוציא אותו בנס - כדי שיידע שהקשר לארצו מבוסס על צו ה', ולכן הוא נצחי: גם אחרי גלות ישוב אליה.</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-    <!-- טבלת סיכום: ברית בין הבתרים -->
-    <section class="card" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">🧩 משחק התאמה</span>
-        <h2 class="card-title">ברית בין הבתרים - מרכיבי הטקס ומשמעותם</h2>
-      </div>
-      <div class="card-body">
-        <div class="table-wrap">
-          <table data-match-game style="width:100%; border-collapse:collapse; font-size:1rem; text-align:right;">
-            <thead>
-              <tr style="border-bottom:1.5px solid var(--paper-line); background:var(--acc-soft);">
-                <th style="padding:.5rem .6rem;">מרכיב בטקס / בנבואה</th>
-                <th style="padding:.5rem .6rem;">מה נאמר או נעשה</th>
-                <th style="padding:.5rem .6rem;">המשמעות</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">הבקשה לאות</td><td style="padding:.5rem .6rem;">אברם שואל: "בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה" (פסוק ח')</td><td style="padding:.5rem .6rem;">לפי הרמב"ן: ביקש ודאות שההבטחה תתקיים "על כל פנים" - גם אם יחטא הוא או זרעו, וגם אם הכנענים יעשו תשובה</td></tr>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">בהמות מבותרות (עגלה, עז, איל)</td><td style="padding:.5rem .6rem;">נבתרו לשניים והונחו זו מול זו (פסוק י')</td><td style="padding:.5rem .6rem;">לפי רש"י: האומות - "שיהיו כלין והולכין"</td></tr>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">ציפורים שלמות (תור וגוזל)</td><td style="padding:.5rem .6rem;">לא נבתרו (פסוק י')</td><td style="padding:.5rem .6rem;">לפי רש"י: ישראל - "שיהיו קיימין לעולם"</td></tr>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">העיט היורד</td><td style="padding:.5rem .6rem;">אברם מבריח אותו מעל הפגרים (פסוק י"א)</td><td style="padding:.5rem .6rem;">לפי רש"י: רמז לדוד שיבוא לכלות את האומות - ומן השמים לא מניחים לו עד שיבוא מלך המשיח</td></tr>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">תרדמה ואימה חשוכה</td><td style="padding:.5rem .6rem;">נופלות על אברם עם רדת החשכה (פסוק י"ב)</td><td style="padding:.5rem .6rem;">לפי רש"י: "רמז לצרות וחושך של גלויות"</td></tr>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">גזרת השעבוד</td><td style="padding:.5rem .6rem;">"גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם, וַעֲבָדוּם וְעִנּוּ אֹתָם אַרְבַּע מֵאוֹת שָׁנָה" (פסוק י"ג)</td><td style="padding:.5rem .6rem;">לפי הרב חנן פורת: הגלות והיציאה בנס בונות קשר לארץ שאינו טבעי אלא מצו ה' - ולכן נצחי</td></tr>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">עונש למשעבד ורכוש גדול</td><td style="padding:.5rem .6rem;">ה' דן את האומה המשעבדת; זרעו יצא ברכוש רב (פסוק י"ד)</td><td style="padding:.5rem .6rem;">הגלות מסתיימת בצדק ובשגשוג, לא בריקנות</td></tr>
-              <tr style="border-bottom:1px solid var(--paper-line);"><td style="padding:.5rem .6rem; font-weight:700;">שיבה בדור הרביעי</td><td style="padding:.5rem .6rem;">"כִּי לֹא שָׁלֵם עֲוֹן הָאֱמֹרִי עַד הֵנָּה" (פסוק ט"ז)</td><td style="padding:.5rem .6rem;">מועד השיבה תלוי גם בחטאי הכנענים, לא רק בסבל ישראל</td></tr>
-              <tr><td style="padding:.5rem .6rem; font-weight:700;">תנור עשן ולפיד אש</td><td style="padding:.5rem .6rem;">עוברים בין הבתרים, ואברם אינו עובר (פסוק י"ז)</td><td style="padding:.5rem .6rem;">לפי רש"י: "שלוחו של שכינה שהוא אש" - ה' לבדו מתחייב: ברית חד-צדדית</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- נושא 5 (ממשיך את שלב "לומדים ביחד") -->
-    <div class="topic-col" data-keep-together="true">
-    <div class="topic-banner" style="--acc:#7A4A73; --acc-soft:#EFE3EC;">
-      <span class="topic-icon" aria-hidden="true">🔥</span>
-      <div>
-        <div class="topic-eyebrow">נושא 5 מתוך 5</div>
-        <div class="topic-title">כריתת הברית - הבטחת הארץ</div>
-      </div>
-    </div>
-    <div class="qb-topic" style="--acc:#7A4A73; --acc-soft:#EFE3EC;">
-      <div class="qb-root">
-        <span class="qb-root-icon" aria-hidden="true">🔥</span>
-        <div class="qb-root-label">פסוקים י"ז-כ"א</div>
-        <div class="qb-root-pasuk">
-          <div class="pasuk-gloss">תנור עשן ולפיד אש עוברים בין הבתרים בחשכה</div>
-          <div class="pasuk-line"><b>יז:</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה, וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה.</div>
-          <div class="pasuk-gloss">ה' כורת עם אברם ברית רשמית ומבטיח לו את הארץ</div>
-          <div class="pasuk-line"><b>יח:</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר: לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת, מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת.</div>
-          <div class="pasuk-gloss">פירוט עשרת העמים היושבים בגבולות הארץ המובטחת</div>
-          <div class="pasuk-line"><b>יט-כא:</b> אֶת הַקֵּינִי וְאֶת הַקְּנִזִּי וְאֵת הַקַּדְמֹנִי. וְאֶת הַחִתִּי וְאֶת הַפְּרִזִּי וְאֶת הָרְפָאִים. וְאֶת הָאֱמֹרִי וְאֶת הַכְּנַעֲנִי וְאֶת הַגִּרְגָּשִׁי וְאֶת הַיְבוּסִי.</div>
-        </div>
-        <div class="border-strip" role="img" aria-label="גבולות הארץ המובטחת: מנהר מצרים עד נהר פרת">
-          <span class="border-end">🏞️ נהר מצרים</span>
-          <span class="border-arrow" aria-hidden="true">⟷</span>
-          <span class="border-end">🌊 נהר פרת</span>
-        </div>
-        <div class="nations-grid">
-          <span class="nation-chip">קֵינִי</span>
-          <span class="nation-chip">קְנִזִּי</span>
-          <span class="nation-chip">קַדְמֹנִי</span>
-          <span class="nation-chip">חִתִּי</span>
-          <span class="nation-chip">פְּרִזִּי</span>
-          <span class="nation-chip">רְפָאִים</span>
-          <span class="nation-chip">אֱמֹרִי</span>
-          <span class="nation-chip">כְּנַעֲנִי</span>
-          <span class="nation-chip">גִּרְגָּשִׁי</span>
-          <span class="nation-chip">יְבוּסִי</span>
-        </div>
-      </div>
-      <div class="qb-connector" aria-hidden="true"></div>
-      <div class="qb-branches">
-
-        <div class="qb-card">
-
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הבחנה בין פשט לדרש</span><span class="skill-tag"><b><span aria-hidden="true">📘 </span>מושג:</b> אין מקרא יוצא מידי פשוטו</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">כשהשמש שקעה והיה חושך, הנה תנור עשן ולפיד אש עברו בין החלקים האלה</div><b>יז:</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה, וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה.<br><div class="pasuk-gloss">ביום ההוא כרת ה' ברית עם אברם ואמר: לזרעך נתתי את הארץ הזאת - מנהר מצרים עד הנהר הגדול, נהר פרת</div><b>יח:</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר: לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת, מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת.</div><div class="qb-meforesh">
-<span class="qb-src">רש"י (פסוק י') - "וַיְבַתֵּר אֹתָם" (פירוש ראשון - פשט)</span>
-            ויבתר אותם - חלק כל אחד לשני חלקים. אין המקרא יוצא מידי פשוטו: לפי שהיה כורת עמו ברית לשמור הבטחתו להוריש לבניו את הארץ, כדכתיב: "ביום ההוא כרת ה' את אברם ברית" וגו' (פסוק י"ח). ודרך כורתי ברית לחלק בהמה ולעבר בין בתריה, כמו שנאמר להלן: "העוברים בין בתרי העגל" (ירמיהו ל"ד, י"ט); ואף כאן: "תנור עשן ולפיד אש אשר עבר בין הגזרים" (פסוק י"ז) - שלוחו של שכינה שהוא אש.
-            <div class="qb-meforesh-foot"><button class="mp-tile-btn" data-unit-id="bereshit15-mp-9" type="button">אישור</button></div>
-</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">12</span><span class="q-text" id="a11y-lbl-12">(1) הסבירו את הכלל "אין המקרא יוצא מידי פשוטו".<br>(2) על פי פשוטו של מקרא, מה מסמלים "תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ" העוברים בין הבתרים?</span></div>
-<textarea aria-labelledby="a11y-lbl-12" class="answer" data-id="q11" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) גם כשיש דרש, הפשט נשאר בתוקף - הדרש מוסיף רובד ואינו מבטל אותו. (2) "דרך כורתי ברית לחלק בהמה ולעבר בין בתריה"; "תנור עשן ולפיד אש" הם "שלוחו של שכינה שהוא אש" - ה' עובר בין הבתרים, כלומר ה' הוא המתחייב בברית.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הסקת מסקנות מן הכתוב</span></div><div class="pasuk-block mini"><div class="pasuk-gloss">ביום ההוא כרת ה' ברית עם אברם ואמר: לזרעך נתתי את הארץ הזאת - מנהר מצרים עד הנהר הגדול, נהר פרת</div><b>יח:</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר: לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת, מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת.<br><div class="pasuk-gloss">את הקיני, הקניזי והקדמוני</div><b>יט:</b> אֶת הַקֵּינִי וְאֶת הַקְּנִזִּי וְאֵת הַקַּדְמֹנִי:<br><div class="pasuk-gloss">ואת החתי, הפריזי והרפאים</div><b>כ:</b> וְאֶת הַחִתִּי וְאֶת הַפְּרִזִּי וְאֶת הָרְפָאִים:<br><div class="pasuk-gloss">ואת האמורי, הכנעני, הגרגשי והיבוסי</div><b>כא:</b> וְאֶת הָאֱמֹרִי וְאֶת הַכְּנַעֲנִי וְאֶת הַגִּרְגָּשִׁי וְאֶת הַיְבוּסִי:</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">13</span><span class="q-text" id="a11y-lbl-13">עיינו בפסוקים י"ט-כ"א.<br>(1) כמה עמים מוזכרים כיושבי הארץ המובטחת?<br>(2) מדוע מפרטת התורה את העמים בשמם?</span></div>
-<textarea aria-labelledby="a11y-lbl-13" class="answer" data-id="q12" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> (1) עשרה עמים. (2) הפירוט מראה שההבטחה מוגדרת ומפורטת: אלה העמים שאת ארצם יירש עם ישראל.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> הסקת מסקנות מן הכתוב</span><span class="skill-tag"><b><span aria-hidden="true">📘 </span>מושג:</b> ברית חד-צדדית</span></div><p class="q-cue">שימו לב: בטקס כולו, רק "תנור עשן ולפיד אש" עוברים בין הבתרים - אברם עצמו לא עובר</p><div class="pasuk-block mini"><div class="pasuk-gloss">כשהשמש שקעה והיה חושך, הנה תנור עשן ולפיד אש עברו בין החלקים האלה</div><b>יז:</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה, וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה.<br><div class="pasuk-gloss">ביום ההוא כרת ה' ברית עם אברם ואמר: לזרעך נתתי את הארץ הזאת - מנהר מצרים עד הנהר הגדול, נהר פרת</div><b>יח:</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר: לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת, מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת.</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">14</span><span class="q-text" id="a11y-lbl-14">אברם עצמו לא עובר בין הבתרים - רק "תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ" עוברים.<br>הסבירו מדוע ברית בין הבתרים היא ברית חד-צדדית.</span></div>
-<textarea aria-labelledby="a11y-lbl-14" class="answer" data-id="q13" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> רק ה' ("לפיד אש" - שלוחו של שכינה) עובר בין הבתרים, ולכן רק ה' מתחייב בברית. אברם אינו נדרש להתחייב, וההבטחה אינה תלויה במעשיו.</div>
-</div></div></div>
-
-        <div class="qb-card">
-
-
-<div class="qb-source"><div class="skill-tags"><span class="skill-tag"><b><span aria-hidden="true">🛠️ </span>מיומנות:</b> מבט רוחב, הדרגה בין ההבטחות לאורך הפרקים</span></div><div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק י"ב, פסוק ז'</div><b>(ז)</b> וַיֵּרָא ה' אֶל אַבְרָם וַיֹּאמֶר לְזַרְעֲךָ אֶתֵּן אֶת הָאָרֶץ הַזֹּאת וַיִּבֶן שָׁם מִזְבֵּחַ לַה' הַנִּרְאֶה אֵלָיו</div><p class="q-cue">השוו: הבטחת הארץ בפרק י"ב מול הבטחת הארץ בברית בין הבתרים</p><div class="pasuk-block mini"><div class="pasuk-gloss">ה' נראה אל אברם ואמר: לזרעך אתן את הארץ הזאת; ואברם בנה שם מזבח לה' שנראה אליו</div><b>י"ב, ז:</b> וַיֵּרָא ה' אֶל אַבְרָם וַיֹּאמֶר: לְזַרְעֲךָ אֶתֵּן אֶת הָאָרֶץ הַזֹּאת, וַיִּבֶן שָׁם מִזְבֵּחַ לַה' הַנִּרְאֶה אֵלָיו.</div><div class="pasuk-block mini"><div class="pasuk-gloss">אברם אמר: ה' אלוהים, איך אדע שאירש אותה (את הארץ)?</div><b>ח:</b> וַיֹּאמַר: אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה.<br><div class="pasuk-gloss">ביום ההוא כרת ה' ברית עם אברם ואמר: לזרעך נתתי את הארץ הזאת - מנהר מצרים עד הנהר הגדול, נהר פרת</div><b>יח:</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר: לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת, מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת.<br><div class="pasuk-gloss">את הקיני, הקניזי והקדמוני</div><b>יט:</b> אֶת הַקֵּינִי וְאֶת הַקְּנִזִּי וְאֵת הַקַּדְמֹנִי:<br><div class="pasuk-gloss">ואת החתי, הפריזי והרפאים</div><b>כ:</b> וְאֶת הַחִתִּי וְאֶת הַפְּרִזִּי וְאֶת הָרְפָאִים:<br><div class="pasuk-gloss">ואת האמורי, הכנעני, הגרגשי והיבוסי</div><b>כא:</b> וְאֶת הָאֱמֹרִי וְאֶת הַכְּנַעֲנִי וְאֶת הַגִּרְגָּשִׁי וְאֶת הַיְבוּסִי:</div></div><div class="qb-question"><div class="question-block">
-<div class="question-row"><span class="q-num">15</span><span class="q-text" id="a11y-lbl-15">השוו את הבטחת הארץ בברית בין הבתרים להבטחה הקודמת בפרק י"ב (פסוק ז'). מה מוסיפה הבטחת הארץ בפרק ט"ו? ציינו שלושה דברים.</span></div>
-<textarea aria-labelledby="a11y-lbl-15" class="answer" data-id="q15" placeholder="כתבו כאן את התשובה..."></textarea>
-<button class="hint-btn" type="button">🔎 הצג תשובה</button>
-<div class="hint-box" hidden=""><b>✓ תשובה מוצעת:</b> 1. נכרתת ברית שמחזקת את ההבטחה. 2. אברהם מבקש ("בַּמָּה אֵדַע") ומקבל ערבות שבניו יירשו את הארץ, במעשה סמלי. 3. פירוט: גבולות הארץ - "מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת" - ועשרת העמים היושבים בה.</div>
-</div></div></div>
-
-      </div>
-    </div>
-    </div>
-
-
-    <!-- שאלות בגרות (שלב ג׳): נושאים חוזרים מקובץ שאלות הבגרות של המורה -->
-    <section class="card" data-stage="bagrut" data-answer-kind="official" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">🎓 שאלות בגרות</span>
-        <h2 class="card-title">שאלות בגרות על פרק ט״ו</h2>
-      </div>
-      <div class="card-body">
-        <div class="exam-tag">📅 בגרות חורף תשפ"ו (שאלון 2381)</div>
-        <p class="q-cue">עיינו בפסוקים א'-ו'.</p>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק א'</div><b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</div>
-            <div class="question-row"><span class="part-label">1</span><span class="q-text" id="bg-lbl-7">"אַחַר הַדְּבָרִים הָאֵלֶּה" (פסוק א'). מה הם "הדברים האלה"?</span></div>
-            <textarea class="answer" data-id="bg7" aria-labelledby="bg-lbl-7" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <details class="pasuk-block mini bg-verses"><summary class="pasuk-gloss" style="cursor:pointer">📖 הפסוקים לשאלה: פרק ט"ו, פסוק א' (אותם פסוקים כמו בשאלה הקודמת) - לחצו לפתיחה</summary><b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</details>
-            <div class="question-row"><span class="part-label">2</span><span class="q-text" id="bg-lbl-8">הסבירו את הקשר בין "הדברים האלה" ובין הבטחת ה' לאברהם בהמשך הפסוק.</span></div>
-            <textarea class="answer" data-id="bg8" aria-labelledby="bg-lbl-8" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-        <div class="exam-tag">📅 בגרות קיץ תשפ"ד (שאלון 2381)</div>
-        <p class="q-cue">עיינו בפסוקים א'-ו'.</p>
-          <div class="question-block">
-            <details class="pasuk-block mini bg-verses"><summary class="pasuk-gloss" style="cursor:pointer">📖 הפסוקים לשאלה: פרק ט"ו, פסוק א' (אותם פסוקים כמו בשאלה הקודמת) - לחצו לפתיחה</summary><b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</details>
-            <div class="question-row"><span class="part-label">3</span><span class="q-text" id="bg-lbl-13">מה הבטיח ה' לאברהם בפסוק א', ומה שאל אברהם את ה' בנוגע להבטחה זו?</span></div>
-            <textarea class="answer" data-id="bg13" aria-labelledby="bg-lbl-13" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        <div class="exam-tag">📅 מאגר שאלות ותשובות מבגרויות (שאלון 2381)</div>
-        <div class="pasuk-block mini"><div class="pasuk-gloss">אברם האמין בה', וה' חשב לו זאת לצדקה (לזכות)</div>"וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה" (פסוק ו').</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ו'</div><b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה</div>
-          <div class="question-row"><span class="part-label">4</span><span class="q-text" id="bg-lbl-1">על פי פירוש שלמדת, הסבר מהי משמעות המילה "צדקה" בפסוק זה, ולמי המילה "וַיַּחְשְׁבֶהָ" מתייחסת - מי חשב, ועל מי הוא חשב זאת?</span></div>
-          <textarea class="answer" data-id="bg1" aria-labelledby="bg-lbl-1" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 בגרות חורף תשפ"ה (שאלון 2381)</div>
-        <p class="q-cue">עיינו בפסוקים ז'-כ"א.</p>
-        <div class="pasuk-block mini">"וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ" (פסוק ז').<br>"אָנֹכִי ה' אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם מִבֵּית עֲבָדִים" (שמות כ', ב').</div>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: שמות פרק כ', פסוק ב' · פרק ט"ו, פסוק ז'</div><b>(ב)</b> אָנֹכִי ה' אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם מִבֵּית עֲבָדִים <b>(בראשית ט"ו, ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ</div>
-            <div class="question-row"><span class="part-label">5</span><span class="q-text" id="bg-lbl-2">על פי מה שלמדתם, מה אפשר ללמוד מן הדמיון בין שני הפסוקים על ברית בין הבתרים?</span></div>
-            <textarea class="answer" data-id="bg2" aria-labelledby="bg-lbl-2" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ז'–ח'</div><b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div>
-            <div class="question-row"><span class="part-label">6</span><span class="q-text" id="bg-lbl-3">עיינו בפסוקים ז'-ח'. על פי פסוקים אלה, מה הבטיח ה' לאברהם, וכיצד הגיב אברהם על הבטחה זו?</span></div>
-            <textarea class="answer" data-id="bg3" aria-labelledby="bg-lbl-3" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-        <div class="exam-tag">📅 בגרות חורף תשפ"ו (שאלון 2381)</div>
-        <p class="q-cue">עיינו בפסוקים ז'-ח'.</p>
-        <div class="qb-meforesh" style="margin-bottom:.9rem;">
-          <span class="qb-src">רמב"ן (לפסוק ח')</span>
-          "'במה אדע כי אִירָשֶׁנָּה' - ביקש אברהם שידע ידיעה אמיתית שיירשנה [את ארץ־ישראל] ולא יגרום חטאו או חטא זרעו למונעה מהם או שמא יעשו הכנענים תשובה... והקדוש ברוך הוא כרת עימו ברית שיירשנה על כל פנים".
-        </div>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ח'</div><b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div>
-            <div class="question-row"><span class="part-label">7</span><span class="q-text" id="bg-lbl-9">על פי רמב"ן, מהו החשש של אברהם שבא לידי ביטוי בשאלה "במה אדע כי אירשנה"?</span></div>
-            <textarea class="answer" data-id="bg9" aria-labelledby="bg-lbl-9" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק י"ח</div><b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת</div>
-            <div class="question-row"><span class="part-label">8</span><span class="q-text" id="bg-lbl-10">על פי רמב"ן, מה ה' משיב על שאלתו של אברהם?</span></div>
-            <textarea class="answer" data-id="bg10" aria-labelledby="bg-lbl-10" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-        <div class="exam-tag">📅 בגרות חורף תשפ"ו (שאלון 2381)</div>
-        <div class="qb-meforesh" style="margin-bottom:.9rem;">
-          <span class="qb-src">רש"י (לפסוק ח')</span>
-          "'במה אדע כי אירשנה' - לא שאל לו אות, אלא אמר לפניו הודיעני באיזה זכות יתקיימו בה [בארץ־ישראל], אמר לו... בזכות הקורבנות".
-        </div>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ח'</div><b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div>
-            <div class="question-row"><span class="part-label">9</span><span class="q-text" id="bg-lbl-11">על פי רש"י, הסבירו את שאלת אברהם "במה אדע כי אירשנה".</span></div>
-            <textarea class="answer" data-id="bg11" aria-labelledby="bg-lbl-11" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ט'–י'</div><b>(ט)</b> וַיֹּאמֶר אֵלָיו קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ וְתֹר וְגוֹזָל <b>(י)</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ וְאֶת הַצִפֹּר לֹא בָתָר</div>
-            <div class="question-row"><span class="part-label">10</span><span class="q-text" id="bg-lbl-12">הסבירו כיצד הנאמר בפסוקים ט'-י' יכול לחזק את דברי רש"י: "בזכות הקורבנות".</span></div>
-            <textarea class="answer" data-id="bg12" aria-labelledby="bg-lbl-12" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-        <div class="exam-tag">📅 בגרות חורף תשפ"ה (שאלון 2381)</div>
-        <div class="qb-meforesh" style="margin-bottom:.9rem;">
-          <span class="qb-src">רש"י (לפסוק י')</span>
-          "'וַיְבַתֵּר אֹתָם' - חילק כל אחד לשני חלקים... לפי שהיה כורת עִמו ברית לשמור הבטחתו להוריש לבניו את הארץ... ודרך כורתי ברית לחלק בהמה ולעבור בין בתריה... אף כאן 'תנור עשן ולפיד אש אשר עבר בין הגזרים' שלוחו של שכינה שהוא אש".
-        </div>
-        <div class="bg-row">
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק י'</div><b>(י)</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ וְאֶת הַצִפֹּר לֹא בָתָר</div>
-            <div class="question-row"><span class="part-label">11</span><span class="q-text" id="bg-lbl-4">צטטו מן הכתוב פעולה של אברהם המסמלת את כריתת הברית מצידו.</span></div>
-            <textarea class="answer" data-id="bg4" aria-labelledby="bg-lbl-4" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק י"ז</div><b>(יז)</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה</div>
-            <div class="question-row"><span class="part-label">12</span><span class="q-text" id="bg-lbl-5">על פי רש"י, מה מסמל לפיד האש, ומדוע הוא עבר בין הגזרים?</span></div>
-            <textarea class="answer" data-id="bg5" aria-labelledby="bg-lbl-5" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        </div>
-        <div class="exam-tag">📅 בגרות חורף תשפ"ה (שאלון 2381)</div>
-        <p class="q-cue">עיינו בתהלים, מזמור ק"ה, פסוקים ח'-י"א.</p>
-        <div class="pasuk-block mini">"זָכַר לְעוֹלָם בְּרִיתוֹ דָּבָר צִוָּה לְאֶלֶף דּוֹר. אֲשֶׁר כָּרַת אֶת אַבְרָהָם וּשְׁבוּעָתוֹ לְיִשְׂחָק. וַיַּעֲמִידֶהָ לְיַעֲקֹב לְחֹק לְיִשְׂרָאֵל בְּרִית עוֹלָם. לֵאמֹר לְךָ אֶתֵּן אֶת אֶרֶץ כְּנָעַן חֶבֶל נַחֲלַתְכֶם" (תהלים ק"ה, ח'-י"א).</div>
-          <div class="question-block">
-            <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק י"ח</div><b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת</div>
-            <div class="question-row"><span class="part-label">13</span><span class="q-text" id="bg-lbl-6">יש פרשנים שסוברים כי פסוקים אלה רומזים לברית בין הבתרים. הביאו הוכחה <u>אחת</u> לפרשנות זו.</span></div>
-            <textarea class="answer" data-id="bg6" aria-labelledby="bg-lbl-6" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-          </div>
-        <div class="exam-tag">📅 קיץ תשע״ד (2014), שאלון 2112</div>
-        <div class="meforesh-block">א. "אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם (...) לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד" (פסוק א').</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק א'</div><b>(א)</b> אַחַר הַדְּבָרִים הָאֵלֶּה הָיָה דְבַר ה' אֶל אַבְרָם בַּמַּחֲזֶה לֵאמֹר אַל תִּירָא אַבְרָם אָנֹכִי מָגֵן לָךְ שְׂכָרְךָ הַרְבֵּה מְאֹד</div>
-          <div class="question-row"><span class="part-label">14</span><span class="q-text" id="bg-lbl-14">(1) מהו האירוע שלאחריו דיבר ה' אל אברהם, ומה גרם לאברהם לחשוש? ענה על פי פירוש שלמדת.</span></div>
-          <textarea class="answer" data-id="bg14" aria-labelledby="bg-lbl-14" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ט' · פרק ט"ו, פסוקים י"ז–י"ח</div><b>(ט)</b> וַיֹּאמֶר אֵלָיו קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ וְתֹר וְגוֹזָל <b>(יז)</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה <b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת</div>
-          <div class="question-row"><span class="part-label">15</span><span class="q-text" id="bg-lbl-15">(2) עיין בפסוקים ח'-י"ח.<br>מה היה המענה של ה' על דברי אברהם שבפסוק ח'?</span></div>
-          <textarea class="answer" data-id="bg15" aria-labelledby="bg-lbl-15" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 קיץ תשע״ד (2014), שאלון 2112</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ט'–י"א · פרק ט"ו, פסוק י"ז</div><b>(ט)</b> וַיֹּאמֶר אֵלָיו קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ וְתֹר וְגוֹזָל <b>(י)</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ וְאֶת הַצִפֹּר לֹא בָתָר <b>(יא)</b> וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים וַיַּשֵּׁב אֹתָם אַבְרָם <b>(יז)</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה</div>
-          <div class="question-row"><span class="part-label">16</span><span class="q-text" id="bg-lbl-16">ב. בחר שלושה מן הציטוטים שלפניך. הסבר מה הם מסמלים, על פי מדרש או פירוש שלמדת:<br>- "עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ" (פסוק ט')<br>- "וְאֶת הַצִּפֹּר לֹא בָתָר" (פסוק י').<br>- "וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים" (פסוק י"א).<br>- "וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ" (פסוק י"ז).</span></div>
-          <textarea class="answer" data-id="bg16" aria-labelledby="bg-lbl-16" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 קיץ תשע״ד (2014), שאלון 2112 · הופיעה גם: קיץ תשע״ח (2018), שאלון 2381</div>
-        <div class="meforesh-block">ג. עיין בפירוש רמב"ן שלפניך לבראשית, פרק א', פסוק א': "אם כן ראוי הוא, כאשר יוסיף הגוי לחטוא, שיאבד ממקומו ויבוא גוי אחר לרשת את ארצו, כי כן הוא משפט הא-להים בארץ מעולם".<br>לפי דברי רמב"ן בפירוש זה, עם שחוטא מאבד את הזכות לשבת בארצו ועם אחר יבוא לשבת בה במקומו.</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ט"ז</div><b>(טז)</b> וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה כִּי לֹא שָׁלֵם עֲוֺן הָאֱמֹרִי עַד הֵנָּה</div>
-          <div class="question-row"><span class="part-label">17</span><span class="q-text" id="bg-lbl-17">(1) הסבר כיצד עיקרון זה בא לידי ביטוי בדברי ה' לאברם בברית בין הבתרים, פרק ט"ו, פסוק ט"ז.</span></div>
-          <textarea class="answer" data-id="bg17" aria-labelledby="bg-lbl-17" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 חורף תשע״ד (2014), שאלון 2102</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ה'–ח'</div><b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה <b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div>
-          <div class="question-row"><span class="part-label">18</span><span class="q-text" id="bg-lbl-18">א. עיין בפסוקים ה'-ח'.<br>מה ההבדל בין תגובת אברהם על הבטחת הזרע ובין תגובתו על הבטחת הארץ?</span></div>
-          <textarea class="answer" data-id="bg18" aria-labelledby="bg-lbl-18" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 חורף תשע״ד (2014), שאלון 2102</div>
-        <div class="meforesh-block">ב. עיין בפסוקים י"ג-ט"ז.</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים י"ג–ט"ז</div><b>(יג)</b> וַיֹּאמֶר לְאַבְרָם יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם וַעֲבָדוּם וְעִנּוּ אֹתָם אַרְבַּע מֵאוֹת שָׁנָה <b>(יד)</b> וְגַם אֶת הַגּוֹי אֲשֶׁר יַעֲבֹדוּ דָּן אָנֹכִי וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל <b>(טו)</b> וְאַתָּה תָּבוֹא אֶל אֲבֹתֶיךָ בְּשָׁלוֹם תִּקָּבֵר בְּשֵׂיבָה טוֹבָה <b>(טז)</b> וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה כִּי לֹא שָׁלֵם עֲוֺן הָאֱמֹרִי עַד הֵנָּה</div>
-          <div class="question-row"><span class="part-label">19</span><span class="q-text" id="bg-lbl-19">(1) כתוב בלשונך שתי בשורות שליליות ושתי בשורות חיוביות שה' בישר לאברהם בברית בין הבתרים.</span></div>
-          <textarea class="answer" data-id="bg19" aria-labelledby="bg-lbl-19" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק י"ד</div><b>(יד)</b> וְגַם אֶת הַגּוֹי אֲשֶׁר יַעֲבֹדוּ דָּן אָנֹכִי וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל</div>
-          <div class="question-row"><span class="part-label">20</span><span class="q-text" id="bg-lbl-20">(2) עיין בפסוק י"ד.<br>רמב"ן: "אף על פי שאני גזרתי על זרעך להיות גֵרים 'בארץ לא להם ועבדום וענו אותם', אף על פי כן אשפוט 'את הגוי אשר יעבֹדו' על אשר יעשו להם (...) והטעם כמו שאמר הכתוב: '(...) אֲנִי קָצַפְתִּי מְעָט וְהֵמָּה עָזְרוּ לְרָעָה' (זכריה א', ט"ו)".<br>מהו הקושי בפסוק שרמב"ן מיישב בפירושו, וכיצד הוא מיישב אותו.</span></div>
-          <textarea class="answer" data-id="bg20" aria-labelledby="bg-lbl-20" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 קיץ תשע״ח (2018), שאלון 2381</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ד'–ה' · פרק ט"ו, פסוק ז'</div><b>(ד)</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר לֹא יִירָשְׁךָ זֶה כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ</div>
-          <div class="question-row"><span class="part-label">21</span><span class="q-text" id="bg-lbl-21">א. (1) בפסוקים ד'-ז' מפורטות כמה הבטחות שהבטיח ה' לאברם.<br>כתוב בלשונך מה הבטיח ה' לאברם בפסוק ד', מה הבטיח לו ה' בפסוק ה' ומה הבטיח לו ה' בפסוק ז'.</span></div>
-          <textarea class="answer" data-id="bg21" aria-labelledby="bg-lbl-21" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 קיץ תשע״ח (2018), שאלון 2381</div>
-        <div class="meforesh-block">א. (1) בפסוקים ד'-ז' מפורטות כמה הבטחות שהבטיח ה' לאברם.</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ה'</div><b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ</div>
-          <div class="question-row"><span class="part-label">22</span><span class="q-text" id="bg-lbl-22">(2) מה הייתה מטרת המעשה המתואר בפסוק ה'?</span></div>
-          <textarea class="answer" data-id="bg22" aria-labelledby="bg-lbl-22" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 קיץ תשע״ח (2018), שאלון 2381</div>
-        <div class="meforesh-block">ב. "והאמן בה' ויחשבה לו צדקה" (פסוק ו').</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ד'–ו'</div><b>(ד)</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר לֹא יִירָשְׁךָ זֶה כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה</div>
-          <div class="question-row"><span class="part-label">23</span><span class="q-text" id="bg-lbl-23">(1) על פי ההקשר בפסוקים ב'-ז', כתוב במה האמין אברם.</span></div>
-          <textarea class="answer" data-id="bg23" aria-labelledby="bg-lbl-23" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 חורף תשע״ז (2017), שאלון 2381</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים ד'–ה' · פרק ט"ו, פסוק ז'</div><b>(ד)</b> וְהִנֵּה דְבַר ה' אֵלָיו לֵאמֹר לֹא יִירָשְׁךָ זֶה כִּי אִם אֲשֶׁר יֵצֵא מִמֵּעֶיךָ הוּא יִירָשֶׁךָ <b>(ה)</b> וַיּוֹצֵא אֹתוֹ הַחוּצָה וַיֹּאמֶר הַבֶּט נָא הַשָּׁמַיְמָה וּסְפֹר הַכּוֹכָבִים אִם תּוּכַל לִסְפֹּר אֹתָם וַיֹּאמֶר לוֹ כֹּה יִהְיֶה זַרְעֶךָ <b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ</div>
-          <div class="question-row"><span class="part-label">24</span><span class="q-text" id="bg-lbl-24">א. (1) עיין בפרק ט"ו, פסוקים ב'-ח'.<br>בפסוקים אלה כתובות הבטחות של ה' לאברהם בשני תחומים. צטט הבטחה אחת מכל תחום, והסבר אותה.</span></div>
-          <textarea class="answer" data-id="bg24" aria-labelledby="bg-lbl-24" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 חורף תשע״ז (2017), שאלון 2381</div>
-        <div class="meforesh-block">א. (1) עיין בפרק ט"ו, פסוקים ב'-ח'.<br>בפסוקים אלה כתובות הבטחות של ה' לאברהם בשני תחומים.</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוק ו' · פרק ט"ו, פסוק ח'</div><b>(ו)</b> וְהֶאֱמִן בַּה' וַיַּחְשְׁבֶהָ לּוֹ צְדָקָה <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div>
-          <div class="question-row"><span class="part-label">25</span><span class="q-text" id="bg-lbl-25">(2) מה הייתה התגובה של אברהם על ההבטחה הראשונה? מה הייתה התגובה של אברהם על ההבטחה השנייה?</span></div>
-          <textarea class="answer" data-id="bg25" aria-labelledby="bg-lbl-25" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-        <div class="exam-tag">📅 חורף תשע״ח (2018), שאלון 2381</div>
-        <div class="meforesh-block">ג. הבטחת הארץ<br>"בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת: אֶת הַקֵּינִי וְאֶת הַקְּנִזִּי וְאֵת הַקַּדְמֹנִי: וְאֶת הַחִתִּי וְאֶת הַפְּרִזִּי וְאֶת הָרְפָאִים: וְאֶת הָאֱמֹרִי וְאֶת הַכְּנַעֲנִי וְאֶת הַגִּרְגָּשִׁי וְאֶת הַיְבוּסִי" (פרק ט"ו, פסוקים י"ח-כ"א).<br>רמב"ן (לפרק ט"ו, פסוק י"ח): "[...] ביאר לו תחומי הארץ, והזכיר לו כל העמים עשרה אומות, והוסיף לכרות לו ברית עליהן שלא יגרום החטא".</div>
-        <div class="question-block">
-          <div class="pasuk-block mini bg-verses"><div class="pasuk-gloss">📖 הפסוקים לשאלה: פרק ט"ו, פסוקים י"ח–כ"א</div><b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת <b>(יט)</b> אֶת הַקֵּינִי וְאֶת הַקְּנִזִּי וְאֵת הַקַּדְמֹנִי <b>(כ)</b> וְאֶת הַחִתִּי וְאֶת הַפְּרִזִּי וְאֶת הָרְפָאִים <b>(כא)</b> וְאֶת הָאֱמֹרִי וְאֶת הַכְּנַעֲנִי וְאֶת הַגִּרְגָּשִׁי וְאֶת הַיְבוּסִי</div>
-          <div class="question-row"><span class="part-label">26</span><span class="q-text" id="bg-lbl-26">על פי רמב"ן, כתוב בלשונך שלושה פרטים בעניין הבטחת הארץ המפורטים בפסוקים אלה.</span></div>
-          <textarea class="answer" data-id="bg26" aria-labelledby="bg-lbl-26" placeholder="כתבו כאן את התשובה שלכם..."></textarea>
-        </div>
-      </div>
-    </section>
-
-    <!-- סיכום (שלב ג׳): מה למדנו, ותרגול נוסף - מוצגים במסך הסיכום -->
-    <section class="card" data-stage="summary" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">✅ סיכום</span>
-        <h2 class="card-title">מה למדנו בפרק ט״ו</h2>
-      </div>
-      <div class="card-body">
-        <ul class="bm-learned">
-          <li><b>הבטחת הזרע:</b> ה׳ מראה לאברם את הכוכבים: "כֹּה יִהְיֶה זַרְעֶךָ". אברם מאמין בלי לבקש אות.</li>
-          <li><b>"במה אדע":</b> על הארץ אברם כן מבקש אות. לפי הרמב״ן, הוא חשש שחטא ימנע את ירושת הארץ.</li>
-          <li><b>הטקס:</b> אברם ביתר את הבהמות, אבל "וְאֶת הַצִּפֹּר לֹא בָתָר". לפי רש״י זה רמז שישראל "קיימין לעולם".</li>
-          <li><b>גזירת הגלות:</b> זרעו של אברם יהיה גר בארץ לא לו ויסבול שעבוד ועינוי. לפי רש״י, 400 השנים הן תקופת הגרות מלידת יצחק, ולא 400 שנות שעבוד במצרים, ואחר כך "יֵצְאוּ בִּרְכֻשׁ גָּדוֹל".</li>
-          <li><b>כריתת הברית:</b> "תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ" עוברים בין הבתרים, וה׳ מבטיח את הארץ "מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת".</li>
-        </ul>
-        <div class="key-points">
-          <h3>📋 נקודות מרכזיות שחייבים לדעת - הפרשנים</h3>
-          <p class="kp-tip">בבגרות, כשכתוב "הסבירו לפי פרשן": כתבו מה הוא שואל, מה הוא עונה - וצטטו את מילות המפתח שלו.</p>
-          <div class="table-wrap">
-          <table class="kp-table">
-            <thead><tr><th scope="col">הפרשן</th><th scope="col">מה הוא שואל</th><th scope="col">מה הוא עונה</th><th scope="col">מילות מפתח לציטוט</th></tr></thead>
-            <tbody>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י<span class="kp-ref">ט"ו, א'</span></td>
-              <td data-label="מה הוא שואל">"אַחַר הַדְּבָרִים הָאֵלֶּה" - ממה חשש אברם אחרי הניצחון על המלכים?</td>
-              <td data-label="מה הוא עונה">חשש שכבר קיבל שכר על כל צדקותיו. ה' מרגיע: "אנכי מגן לך" מן העונש, ושכרו עוד לפניו.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"שמא כבר קיבלתי שכר על כל צדקותי"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">אברבנאל<span class="kp-ref">ט"ו, ב'-ג'</span></td>
-              <td data-label="מה הוא שואל">למה כתוב "וַיֹּאמֶר אַבְרָם" פעמיים?</td>
-              <td data-label="מה הוא עונה">קודם אברם רמז, כי העניו מתבייש לשאול. ה' לא ענה, כדי שיתפלל במפורש - ואז שאל: "הֵן לִי לֹא נָתַתָּה זָרַע".</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"הקדוש ברוך הוא מתאוה לתפלתם של צדיקים"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י<span class="kp-ref">ט"ו, ה'</span></td>
-              <td data-label="מה הוא שואל">מה פירוש "וַיּוֹצֵא אֹתוֹ הַחוּצָה"?</td>
-              <td data-label="מה הוא עונה">פשט: הוציאו מן האוהל לראות כוכבים. דרש: צא מן החשבון של המזלות - שינוי השם ישנה את המזל; או: הגביהו מעל הכוכבים.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"צא מאצטגנינות שלך" / "אני קורא לכם שם אחר וישתנה המזל"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י<span class="kp-ref">ט"ו, ו'</span></td>
-              <td data-label="מה הוא שואל">מה מיוחד באמונת אברם ב"וְהֶאֱמִן בַּה'"?</td>
-              <td data-label="מה הוא עונה">אברם האמין בלי לבקש אות, וה' חשב לו זאת לזכות ולצדקה.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"לא שאל לו אות על זאת"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רמב"ן<span class="kp-ref">ט"ו, ח'</span></td>
-              <td data-label="מה הוא שואל">"בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה" - האם אברם מפקפק בה'?</td>
-              <td data-label="מה הוא עונה">לא. הוא מבקש ודאות שחטא לא ימנע את הירושה, או שהכנענים לא יחזרו בתשובה. לכן ה' כורת איתו ברית.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"ולא יגרום חטאו או חטא זרעו למונעה מהם" / "והקב"ה כרת עמו ברית שיירשנה על כל פנים"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י (פשט)<span class="kp-ref">ט"ו, י'</span></td>
-              <td data-label="מה הוא שואל">למה ביתר אברם את הבהמות?</td>
-              <td data-label="מה הוא עונה">"אין המקרא יוצא מידי פשוטו": כך נהגו כורתי ברית. "תנור עשן ולפיד אש" - שליח השכינה, ה' מתחייב בברית.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"ודרך כורתי ברית לחלק בהמה ולעבר בין בתריה"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י (דרש)<span class="kp-ref">ט"ו, י'-י"א</span></td>
-              <td data-label="מה הוא שואל">מה מסמלים הבהמות, הציפור והעיט?</td>
-              <td data-label="מה הוא עונה">הבהמות - האומות שיכלו; הציפור שלא בותרה - ישראל הקיימים לעולם; העיט - דוד, שבא לכלות את האומות.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"רמז שיהיו ישראל קיימין לעולם" / "רמז שיבא דוד בן ישי לכלותם"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">רש"י<span class="kp-ref">ט"ו, י"ב</span></td>
-              <td data-label="מה הוא שואל">מה מסמלת "אֵימָה חֲשֵׁכָה גְדֹלָה"?</td>
-              <td data-label="מה הוא עונה">רמז לצרות הגלויות של זרע אברהם.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"רמז לצרות וחושך של גלויות"</td>
-            </tr>
-            <tr>
-              <td class="kp-who" data-label="הפרשן">הרב חנן פורת<span class="kp-ref">מעט מן האור</span></td>
-              <td data-label="מה הוא שואל">למה הקשר של ישראל לארץ נבנה דווקא דרך גלות ונס?</td>
-              <td data-label="מה הוא עונה">קשר טבעי לארץ נעלם כשעם גולה. קשר שנוצר בצו ה' ובנס - נצחי, וגם אחרי גלות העם שב לארצו.</td>
-              <td class="kp-key" data-label="מילות מפתח לציטוט">"ירושת עולם, שלא תאבד"</td>
-            </tr>
-            </tbody>
-          </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="card" style="grid-column: 1 / -1;">
-      <div class="card-head">
-        <span class="card-tag">🔁 תרגול נוסף</span>
-        <h2 class="card-title">אחרי הלמידה - חזרה ותרגול</h2>
-      </div>
-      <div class="card-body">
-        <p class="bm-more-intro">סיימתם ללמוד? אפשר לחזור על החומר:</p>
-        <p class="bm-more-links">
-          <a class="chip-link" href="bereshit-15-questions.html"><span class="chip-icon" aria-hidden="true">📝</span>שאלות ותשובות לחזרה</a>
-          <a class="chip-link" href="bereshit-15-summary.html"><span class="chip-icon" aria-hidden="true">📚</span>סיכום הפרק</a>
-        </p>
-      </div>
-    </section>
-
-
-  </div>
-</main>
-
-<nav class="chapter-nav" aria-label="ניווט בין פרקי הספר">
-  <a href="bereshit-12.html">→ פרק י"ב</a>
-  <a href="index.html#tab-ya">↺ חזרה ליחידה</a>
-  <a href="bereshit-17.html">פרק י"ז ←</a>
-</nav>
-<div class="toolbar">
-  <button class="btn primary bm-send-btn" type="button" id="sendToTeacherBtn" data-assignment="בראשית פרק ט&quot;ו" aria-controls="bmSendPanel" aria-expanded="false">📤 שלחו למורה</button>
-  <button class="btn" id="printBtn">🖨️ הדפסה</button>
-  <button class="btn danger" id="clearBtn">נקו את כל התשובות</button>
+</div></div></div><div><div class="vt-q vt-qc"><label for="f-q8">✏️ לפי רש"י, מה מסמלות הבהמות שאברם ביתר, ומה מסמלת הציפור שלא ביתר? ומה, לפי זה, מסמלת בריחת העיט?</label><textarea class="answer ws-ta vt-ta" id="f-q8" data-id="q8" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr></tbody></table><div class="vt-mh vt-bh">🎓 שאלות בגרות על הנושא <small>שאלות מבחינות קודמות (שאלון 2381) על הפסוקים שלמדנו</small></div><ol class="ws-bqs vt-bqs"><li class="ws-bq-y">📅 בגרות חורף תשפ"ה (שאלון 2381)</li><li class="ws-bq-intro">"וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ" (פסוק ז').<br>"אָנֹכִי ה' אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם מִבֵּית עֲבָדִים" (שמות כ', ב').</li><li class="ws-bq"><div class="ws-bq-h">1.</div><div class="ws-bq-v"><small>📖 שמות פרק כ', פסוק ב' · פרק ט"ו, פסוק ז'</small> <b>(ב)</b> אָנֹכִי ה' אֱלֹהֶיךָ אֲשֶׁר הוֹצֵאתִיךָ מֵאֶרֶץ מִצְרַיִם מִבֵּית עֲבָדִים <b>(בראשית ט"ו, ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ</div><p>על פי מה שלמדתם, מה אפשר ללמוד מן הדמיון בין שני הפסוקים על ברית בין הבתרים?</p><textarea class="answer ws-ta" id="f-bg2" data-id="bg2" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 1"></textarea></li><li class="ws-bq"><div class="ws-bq-h">2.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים ז'–ח'</small> <b>(ז)</b> וַיֹּאמֶר אֵלָיו אֲנִי ה' אֲשֶׁר הוֹצֵאתִיךָ מֵאוּר כַּשְׂדִּים לָתֶת לְךָ אֶת הָאָרֶץ הַזֹּאת לְרִשְׁתָּהּ <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div><p>עיינו בפסוקים ז'-ח'. על פי פסוקים אלה, מה הבטיח ה' לאברהם, וכיצד הגיב אברהם על הבטחה זו?</p><textarea class="answer ws-ta" id="f-bg3" data-id="bg3" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 2"></textarea></li><li class="ws-bq"><div class="ws-bq-h">3.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק י'</small> <b>(י)</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ וְאֶת הַצִפֹּר לֹא בָתָר</div><p>צטטו מן הכתוב פעולה של אברהם המסמלת את כריתת הברית מצידו.</p><textarea class="answer ws-ta" id="f-bg4" data-id="bg4" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 3"></textarea></li><li class="ws-bq-y">📅 בגרות חורף תשפ"ו (שאלון 2381)</li><li class="ws-bq"><div class="ws-bq-h">4.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק ח'</small> <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div><p>על פי רמב"ן, מהו החשש של אברהם שבא לידי ביטוי בשאלה "במה אדע כי אירשנה"?</p><textarea class="answer ws-ta" id="f-bg9" data-id="bg9" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 4"></textarea></li><li class="ws-bq"><div class="ws-bq-h">5.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק י"ח</small> <b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת</div><p>על פי רמב"ן, מה ה' משיב על שאלתו של אברהם?</p><textarea class="answer ws-ta" id="f-bg10" data-id="bg10" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 5"></textarea></li><li class="ws-bq"><div class="ws-bq-h">6.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק ח'</small> <b>(ח)</b> וַיֹּאמַר אֲדֹנָי ה' בַּמָּה אֵדַע כִּי אִירָשֶׁנָּה</div><p>על פי רש"י, הסבירו את שאלת אברהם "במה אדע כי אירשנה".</p><textarea class="answer ws-ta" id="f-bg11" data-id="bg11" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 6"></textarea></li><li class="ws-bq"><div class="ws-bq-h">7.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים ט'–י'</small> <b>(ט)</b> וַיֹּאמֶר אֵלָיו קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ וְתֹר וְגוֹזָל <b>(י)</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ וְאֶת הַצִפֹּר לֹא בָתָר</div><p>הסבירו כיצד הנאמר בפסוקים ט'-י' יכול לחזק את דברי רש"י: "בזכות הקורבנות".</p><textarea class="answer ws-ta" id="f-bg12" data-id="bg12" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 7"></textarea></li><li class="ws-bq-y">📅 קיץ תשע״ד (2014), שאלון 2112</li><li class="ws-bq"><div class="ws-bq-h">8.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק ט' · פרק ט"ו, פסוקים י"ז–י"ח</small> <b>(ט)</b> וַיֹּאמֶר אֵלָיו קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ וְתֹר וְגוֹזָל <b>(יז)</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה <b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת</div><p>(2) עיין בפסוקים ח'-י"ח.<br>מה היה המענה של ה' על דברי אברהם שבפסוק ח'?</p><textarea class="answer ws-ta" id="f-bg15" data-id="bg15" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 8"></textarea></li><li class="ws-bq"><div class="ws-bq-h">9.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים ט'–י"א · פרק ט"ו, פסוק י"ז</small> <b>(ט)</b> וַיֹּאמֶר אֵלָיו קְחָה לִי עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ וְתֹר וְגוֹזָל <b>(י)</b> וַיִּקַּח לוֹ אֶת כָּל אֵלֶּה וַיְבַתֵּר אֹתָם בַּתָּוֶךְ וַיִּתֵּן אִישׁ בִּתְרוֹ לִקְרַאת רֵעֵהוּ וְאֶת הַצִפֹּר לֹא בָתָר <b>(יא)</b> וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים וַיַּשֵּׁב אֹתָם אַבְרָם <b>(יז)</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה</div><p>ב. בחר שלושה מן הציטוטים שלפניך. הסבר מה הם מסמלים, על פי מדרש או פירוש שלמדת:<br>- "עֶגְלָה מְשֻׁלֶּשֶׁת וְעֵז מְשֻׁלֶּשֶׁת וְאַיִל מְשֻׁלָּשׁ" (פסוק ט')<br>- "וְאֶת הַצִּפֹּר לֹא בָתָר" (פסוק י').<br>- "וַיֵּרֶד הָעַיִט עַל הַפְּגָרִים" (פסוק י"א).<br>- "וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ" (פסוק י"ז).</p><textarea class="answer ws-ta" id="f-bg16" data-id="bg16" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 9"></textarea></li></ol></section><section class="ws-topic ws-t3" id="t3"><div class="ws-th"><span class="ws-tn">נושא 3</span><h2>⛓️ גזירת הגלות והגאולה</h2><span class="ws-rng">פרק ט"ו, פסוקים י"ב-ט"ז</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>בתרדמה ובאימה גדולה ה' מגלה לאברם שזרעו יהיה גר בארץ זרה, ישועבד ויעונה, ולבסוף ייצא ברכוש גדול וישוב לארץ.</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">"גֵר יִהְיֶה זַרְעֲךָ"<span class="vt-bchip">🎓 נשאל בבגרות - שאלות 2, 3 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">יב</span><span class="vt-vt">וַיְהִי הַשֶּׁמֶשׁ לָבוֹא וְתַרְדֵּמָה נָפְלָה עַל אַבְרָם, וְהִנֵּה אֵימָה חֲשֵׁכָה גְדֹלָה נֹפֶלֶת עָלָיו.</span></td><td class="vt-g vt-gs" rowspan="3">עם שקיעת השמש נופלת על אברם <b>תרדמה</b>, ו<b>"אֵימָה חֲשֵׁכָה גְדֹלָה"</b> נופלת עליו. ה' מגלה לו את העתיד: זרעו יהיה <b>גר "בְּאֶרֶץ לֹא לָהֶם"</b>, ושם <b>ישעבדו ויענו אותם "אַרְבַּע מֵאוֹת שָׁנָה"</b>. אבל ה' <b>ידון את העם המשעבד</b>, ובסוף <b>"יֵצְאוּ בִּרְכֻשׁ גָּדוֹל"</b>.</td><td class="vt-a" rowspan="3"><div class="vt-q"><label for="f-p5">✏️ מה קורה לאברם כשהשמש עומדת לשקוע? (פסוק י"ב)</label><textarea class="answer ws-ta vt-ta" id="f-p5" data-id="p5" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יג</span><span class="vt-vt">וַיֹּאמֶר לְאַבְרָם: יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם, וַעֲבָדוּם וְעִנּוּ אֹתָם אַרְבַּע מֵאוֹת שָׁנָה.</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יד</span><span class="vt-vt">וְגַם אֶת הַגּוֹי אֲשֶׁר יַעֲבֹדוּ דָּן אָנֹכִי, וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל.</span></td></tr><tr class="vt-gt"><td colspan="3">"בְּשֵׂיבָה טוֹבָה" ו"דוֹר רְבִיעִי"<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 1 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">טו</span><span class="vt-vt">וְאַתָּה תָּבוֹא אֶל אֲבֹתֶיךָ בְּשָׁלוֹם, תִּקָּבֵר בְּשֵׂיבָה טוֹבָה.</span></td><td class="vt-g vt-gs" rowspan="2">לאברם עצמו ה' מבטיח שימות <b>"בְּשָׁלוֹם"</b> ויקבר <b>"בְּשֵׂיבָה טוֹבָה"</b>. צאצאיו ישובו לארץ <b>"דוֹר רְבִיעִי"</b>, ולא לפני כן – <b>"כִּי לֹא שָׁלֵם עֲוֹן הָאֱמֹרִי עַד הֵנָּה"</b>: עוד לא הגיע הזמן להעניש את יושבי הארץ.</td><td class="vt-a" rowspan="2"><div class="vt-q"><label for="f-p6">✏️ מה מבטיח ה' לאברם עצמו, ומדוע צאצאיו ישובו לארץ רק "דוֹר רְבִיעִי"? (פסוקים ט"ו-ט"ז)</label><textarea class="answer ws-ta vt-ta" id="f-p6" data-id="p6" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">טז</span><span class="vt-vt">וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה, כִּי לֹא שָׁלֵם עֲוֹן הָאֱמֹרִי עַד הֵנָּה.</span></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק י"ב) - "וְהִנֵּה אֵימָה"</div><div class="vt-side"><div><p class="vt-cue">תזכורת: "יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ... וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל" (פסוקים י"ג-י"ד)</p><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק י"ב) - "וְהִנֵּה אֵימָה"</b><blockquote>והנה אימה וגו' - רמז לצרות וחושך של גלויות.
+            <div class="qb-meforesh-foot"></blockquote></div></div></div><div><div class="vt-q vt-qc"><label for="f-q9">✏️ עיינו בפסוקים י"ג-י"ד.<br>ציינו שלושה דברים שה' מודיע לאברם על עתיד זרעו.</label><textarea class="answer ws-ta vt-ta" id="f-q9" data-id="q9" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 הרב חנן פורת, "מעט מן האור", גיליון "לך לך" תשס"ו</div><div class="vt-side"><div><p class="vt-cue">תזכורת: "וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה" (פסוק ט"ז)</p><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 הרב חנן פורת, "מעט מן האור", גיליון "לך לך" תשס"ו</b><blockquote>בדרך הטבע, הקשר בין עם לארץ נוצר מתוך היותה "תבנית נוף מולדתו": בה גדל, אל נופיה התרגל, כאן ביתו, וכאן חברתו ושפת אימו. אבל אחרי דורות רבים של גלות בארץ אחרת, הרי האדם מסתגל לאותה ארץ - ומה איפוא ישיב אותו אל ארץ אבותיו? ובאמת כך קרה במהלך ההיסטוריה לעמים רבים שגלו מארצם - מרצון או מאונס - ולאחר תקופה ממושכת נטמעו בארץ אחרת, ומצאו בה את מולדתם. נקודה עמוקה זו באה לידי ביטוי בשאלת אברהם "במה אידע כי אירשנה" - ירושת עולם, שלא תאבד, ועל כך באה תשובתו הפרדוכסלית של ה' יתברך: "ידוע תדע כי גר יהיה זרעך - בארץ לא להם". ריבון העולמים אומר כביכול לאברהם: זרעך לא יפרה וירבה בארץ כנען באופן טבעי כמו שאר העמים, כי אם כל הקשר שלו לארצו יתבסס רק על כך שגדל בה, עלול קשר זה להתבטל בשעה שיתנתק ממנה, כמו שקרה לעמים אחרים. לכן על העם הזה להתגבש - שלא כדרך הטבע - בארץ לא לו, תוך שיעבוד וסבל, ולצאת ממנה בדרך נס, כאשר אני - ורק אני - אוציא אותו מעבדות לחירות אל הארץ הטובה אשר בחרתי אני למענו. במעשה זה - שאין דוגמתו בכל תולדות העולם - אחתום בקרבו שתי הכרות יסוד שהן אחת: האחת: ידוע ידע שהקשר בינו לבין ארצו אינו מבוסס על לידתו בה, אלא על הצו האלוקי 'הרועם עליו', ועל כן דווקא "דור רביעי" - שאין לו כבר קשר אפילו לסבא שנולד בארץ - "ישובו הנה". והשניה: ידוע ידע שקשר זה חתום בחותם של נצח, וגם אם יגלה ממנה בעתיד עוד ישוב אליה, ותמיד יאמר לעצמו: "עברנו את פרעה, נעבור גם את זה"... נמצא איפוא שלגלות הראשונה - למצרים - אין סיבה - הנעוצה בחטאי העבר - אלא תכלית - שנועדה לבנות את העתיד. ולהשיב תשובה ניצחת לשאלתו של אברהם: "במה אידע כי אירשנה?"... ובכן יציאת מצרים היא הנקודה המחלצת את העם מ'שטן הייאוש' עד דור אחרון, ומבשרת לו כי עוד יזכה לשוב לארץ ישראל.
+            <div class="qb-meforesh-foot"></blockquote></div></div></div><div><div class="vt-q vt-qc"><label for="f-q10">✏️ על פי הרב חנן פורת, מדוע נוצר הקשר בין עם ישראל לארצו "שלא כדרך הטבע" - בגלות, בשעבוד וביציאה בדרך נס?</label><textarea class="answer ws-ta vt-ta" id="f-q10" data-id="q10" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr></tbody></table><div class="vt-mh vt-bh">🎓 שאלות בגרות על הנושא <small>שאלות מבחינות קודמות (שאלון 2381) על הפסוקים שלמדנו</small></div><ol class="ws-bqs vt-bqs"><li class="ws-bq-y">📅 קיץ תשע״ד (2014), שאלון 2112 · הופיעה גם: קיץ תשע״ח (2018), שאלון 2381</li><li class="ws-bq"><div class="ws-bq-h">1.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק ט"ז</small> <b>(טז)</b> וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה כִּי לֹא שָׁלֵם עֲוֺן הָאֱמֹרִי עַד הֵנָּה</div><p>(1) הסבר כיצד עיקרון זה בא לידי ביטוי בדברי ה' לאברם בברית בין הבתרים, פרק ט"ו, פסוק ט"ז.</p><textarea class="answer ws-ta" id="f-bg17" data-id="bg17" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 1"></textarea></li><li class="ws-bq-y">📅 חורף תשע״ד (2014), שאלון 2102</li><li class="ws-bq"><div class="ws-bq-h">2.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים י"ג–ט"ז</small> <b>(יג)</b> וַיֹּאמֶר לְאַבְרָם יָדֹעַ תֵּדַע כִּי גֵר יִהְיֶה זַרְעֲךָ בְּאֶרֶץ לֹא לָהֶם וַעֲבָדוּם וְעִנּוּ אֹתָם אַרְבַּע מֵאוֹת שָׁנָה <b>(יד)</b> וְגַם אֶת הַגּוֹי אֲשֶׁר יַעֲבֹדוּ דָּן אָנֹכִי וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל <b>(טו)</b> וְאַתָּה תָּבוֹא אֶל אֲבֹתֶיךָ בְּשָׁלוֹם תִּקָּבֵר בְּשֵׂיבָה טוֹבָה <b>(טז)</b> וְדוֹר רְבִיעִי יָשׁוּבוּ הֵנָּה כִּי לֹא שָׁלֵם עֲוֺן הָאֱמֹרִי עַד הֵנָּה</div><p>(1) כתוב בלשונך שתי בשורות שליליות ושתי בשורות חיוביות שה' בישר לאברהם בברית בין הבתרים.</p><textarea class="answer ws-ta" id="f-bg19" data-id="bg19" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 2"></textarea></li><li class="ws-bq"><div class="ws-bq-h">3.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק י"ד</small> <b>(יד)</b> וְגַם אֶת הַגּוֹי אֲשֶׁר יַעֲבֹדוּ דָּן אָנֹכִי וְאַחֲרֵי כֵן יֵצְאוּ בִּרְכֻשׁ גָּדוֹל</div><p>(2) עיין בפסוק י"ד.<br>רמב"ן: "אף על פי שאני גזרתי על זרעך להיות גֵרים 'בארץ לא להם ועבדום וענו אותם', אף על פי כן אשפוט 'את הגוי אשר יעבֹדו' על אשר יעשו להם (...) והטעם כמו שאמר הכתוב: '(...) אֲנִי קָצַפְתִּי מְעָט וְהֵמָּה עָזְרוּ לְרָעָה' (זכריה א', ט"ו)".<br>מהו הקושי בפסוק שרמב"ן מיישב בפירושו, וכיצד הוא מיישב אותו.</p><textarea class="answer ws-ta" id="f-bg20" data-id="bg20" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 3"></textarea></li></ol></section><section class="ws-topic ws-t4" id="t4"><div class="ws-th"><span class="ws-tn">נושא 4</span><h2>🔥 כריתת הברית – הבטחת הארץ</h2><span class="ws-rng">פרק ט"ו, פסוקים י"ז-כ"א</span></div><div class="vt-intro"><b>📖 בקצרה - מה קורה בפסוקים?</b>בחשכה עוברים בין הבתרים תנור עשן ולפיד אש. ה' כורת עם אברם ברית ומבטיח לזרעו את הארץ, מנהר מצרים עד נהר פרת.</div><table class="vt"><thead><tr><th class="vt-hv">📖 פסוק</th><th class="vt-hg">📝 סיכום הפסוקים</th><th class="vt-ha">✏️ שאלה ותשובה</th></tr></thead><tbody><tr class="vt-gt"><td colspan="3">"תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ"<span class="vt-bchip">🎓 נשאל בבגרות - שאלה 1 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">יז</span><span class="vt-vt">וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה, וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה.</span></td><td class="vt-g vt-gs" rowspan="1">השמש שוקעת והחושך יורד, <b>"וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה"</b>. אברם עצמו <b>אינו עובר</b> בין הבתרים – רק העשן והאש עוברים ביניהם.</td><td class="vt-a" rowspan="1"><div class="vt-q"><label for="f-q13">✏️ אברם עצמו לא עובר בין הבתרים - רק "תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ" עוברים.<br>הסבירו מדוע ברית בין הבתרים היא ברית חד-צדדית.</label><textarea class="answer ws-ta vt-ta" id="f-q13" data-id="q13" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class="vt-gt"><td colspan="3">הברית: הארץ וגבולותיה<span class="vt-bchip">🎓 נשאל בבגרות - שאלות 2, 3 בסוף הנושא</span></td></tr><tr class="vt-first"><td class="vt-v"><span class="vt-vn">יח</span><span class="vt-vt">בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר: לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת, מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת.</span></td><td class="vt-g vt-gs" rowspan="4"><b>"בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית"</b>: <b>"לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת"</b>. ה' קובע את גבולות הארץ – <b>"מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת"</b> – ומונה בשמם <b>עשרה עמים</b> שיושבים בה: מן הקיני ועד היבוסי.</td><td class="vt-a" rowspan="4"><div class="vt-q"><label for="f-q12">✏️ עיינו בפסוקים י"ט-כ"א.<br>(1) כמה עמים מוזכרים כיושבי הארץ המובטחת?<br>(2) מדוע מפרטת התורה את העמים בשמם?</label><textarea class="answer ws-ta vt-ta" id="f-q12" data-id="q12" rows="3" placeholder="התשובה שלי"></textarea></div><div class="vt-q"><label for="f-q15">✏️ השוו את הבטחת הארץ בברית בין הבתרים להבטחה הקודמת בפרק י"ב (פסוק ז'). מה מוסיפה הבטחת הארץ בפרק ט"ו? ציינו שלושה דברים.</label><textarea class="answer ws-ta vt-ta" id="f-q15" data-id="q15" rows="3" placeholder="התשובה שלי"></textarea></div></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">יט</span><span class="vt-vt">אֶת הַקֵּינִי וְאֶת הַקְּנִזִּי וְאֵת הַקַּדְמֹנִי.</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">כ</span><span class="vt-vt">וְאֶת הַחִתִּי וְאֶת הַפְּרִזִּי וְאֶת הָרְפָאִים.</span></td></tr><tr class=""><td class="vt-v"><span class="vt-vn">כא</span><span class="vt-vt">וְאֶת הָאֱמֹרִי וְאֶת הַכְּנַעֲנִי וְאֶת הַגִּרְגָּשִׁי וְאֶת הַיְבוּסִי.</span></td></tr></tbody></table><div class="vt-mh">📜 עכשיו - מה אומרים הפרשנים? <small>אחרי שהבנו את הפסוקים, קוראים כל פרשן ועונים על השאלה שלידו</small></div><table class="vt vt-mt"><tbody><tr class="vt-prow"><td colspan="3"><div class="vt-ph">📜 רש"י (פסוק י') - "וַיְבַתֵּר אֹתָם" (פירוש ראשון - פשט)</div><div class="vt-side"><div><div class="vt-cs vt-n1"><div class="vt-c"><b>📜 רש"י (פסוק י') - "וַיְבַתֵּר אֹתָם" (פירוש ראשון - פשט)</b><blockquote>ויבתר אותם - חלק כל אחד לשני חלקים. אין המקרא יוצא מידי פשוטו: לפי שהיה כורת עמו ברית לשמור הבטחתו להוריש לבניו את הארץ, כדכתיב: "ביום ההוא כרת ה' את אברם ברית" וגו' (פסוק י"ח). ודרך כורתי ברית לחלק בהמה ולעבר בין בתריה, כמו שנאמר להלן: "העוברים בין בתרי העגל" (ירמיהו ל"ד, י"ט); ואף כאן: "תנור עשן ולפיד אש אשר עבר בין הגזרים" (פסוק י"ז) - שלוחו של שכינה שהוא אש.
+            <div class="qb-meforesh-foot"></blockquote></div></div></div><div><div class="vt-q vt-qc"><label for="f-q11">✏️ (1) הסבירו את הכלל "אין המקרא יוצא מידי פשוטו".<br>(2) על פי פשוטו של מקרא, מה מסמלים "תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ" העוברים בין הבתרים?</label><textarea class="answer ws-ta vt-ta" id="f-q11" data-id="q11" rows="4" placeholder="התשובה שלי"></textarea></div></div></div></td></tr></tbody></table><div class="vt-mh vt-bh">🎓 שאלות בגרות על הנושא <small>שאלות מבחינות קודמות (שאלון 2381) על הפסוקים שלמדנו</small></div><ol class="ws-bqs vt-bqs"><li class="ws-bq-y">📅 בגרות חורף תשפ"ה (שאלון 2381)</li><li class="ws-bq"><div class="ws-bq-h">1.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק י"ז</small> <b>(יז)</b> וַיְהִי הַשֶּׁמֶשׁ בָּאָה וַעֲלָטָה הָיָה וְהִנֵּה תַנּוּר עָשָׁן וְלַפִּיד אֵשׁ אֲשֶׁר עָבַר בֵּין הַגְּזָרִים הָאֵלֶּה</div><p>על פי רש"י, מה מסמל לפיד האש, ומדוע הוא עבר בין הגזרים?</p><textarea class="answer ws-ta" id="f-bg5" data-id="bg5" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 1"></textarea></li><li class="ws-bq-intro">"זָכַר לְעוֹלָם בְּרִיתוֹ דָּבָר צִוָּה לְאֶלֶף דּוֹר. אֲשֶׁר כָּרַת אֶת אַבְרָהָם וּשְׁבוּעָתוֹ לְיִשְׂחָק. וַיַּעֲמִידֶהָ לְיַעֲקֹב לְחֹק לְיִשְׂרָאֵל בְּרִית עוֹלָם. לֵאמֹר לְךָ אֶתֵּן אֶת אֶרֶץ כְּנָעַן חֶבֶל נַחֲלַתְכֶם" (תהלים ק"ה, ח'-י"א).</li><li class="ws-bq"><div class="ws-bq-h">2.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוק י"ח</small> <b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת</div><p>יש פרשנים שסוברים כי פסוקים אלה רומזים לברית בין הבתרים. הביאו הוכחה <u>אחת</u> לפרשנות זו.</p><textarea class="answer ws-ta" id="f-bg6" data-id="bg6" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 2"></textarea></li><li class="ws-bq-y">📅 חורף תשע״ח (2018), שאלון 2381</li><li class="ws-bq"><div class="ws-bq-h">3.</div><div class="ws-bq-v"><small>📖 פרק ט"ו, פסוקים י"ח–כ"א</small> <b>(יח)</b> בַּיּוֹם הַהוּא כָּרַת ה' אֶת אַבְרָם בְּרִית לֵאמֹר לְזַרְעֲךָ נָתַתִּי אֶת הָאָרֶץ הַזֹּאת מִנְּהַר מִצְרַיִם עַד הַנָּהָר הַגָּדֹל נְהַר פְּרָת <b>(יט)</b> אֶת הַקֵּינִי וְאֶת הַקְּנִזִּי וְאֵת הַקַּדְמֹנִי <b>(כ)</b> וְאֶת הַחִתִּי וְאֶת הַפְּרִזִּי וְאֶת הָרְפָאִים <b>(כא)</b> וְאֶת הָאֱמֹרִי וְאֶת הַכְּנַעֲנִי וְאֶת הַגִּרְגָּשִׁי וְאֶת הַיְבוּסִי</div><p>על פי רמב"ן, כתוב בלשונך שלושה פרטים בעניין הבטחת הארץ המפורטים בפסוקים אלה.</p><textarea class="answer ws-ta" id="f-bg26" data-id="bg26" rows="3" placeholder="התשובה שלי" aria-label="תשובה לשאלת בגרות 3"></textarea></li></ol></section>
+<div class="ws-tools toolbar">
+ <button class="btn primary bm-send-btn" type="button" id="sendToTeacherBtn" data-assignment="בראשית פרק ט&quot;ו, ברית בין הבתרים" aria-controls="bmSendPanel" aria-expanded="false">📤 שלחו למורה</button>
+ <button class="btn" type="button" id="printBtn">🖨️ הדפסה</button>
+ <button class="btn danger" type="button" id="clearBtn">נקו את כל התשובות</button>
 </div>
 <div class="bm-send-panel" id="bmSendPanel" role="region" aria-label="שליחה למורה" hidden></div>
-<div class="bm-save-info" id="printHelp">
-  <p><span aria-hidden="true">💾</span> <b>מה נשמר?</b> כל מה שכותבים בדף נשמר לבד, בדפדפן במחשב הזה. אפשר לסגור את הדף ולחזור אחר כך.</p>
-  <p><span aria-hidden="true">📤</span> <b>מה נשלח?</b> "שלחו למורה" שולח למורה את השם, הכיתה והתשובות שכתבתם בדף הזה - ושום דבר אחר.</p>
-  <p><span aria-hidden="true">🖨️</span> <b>הדפסה</b> - רק אם רוצים את הדף גם על נייר.</p>
-  <p class="bm-send-last" id="bmSendLast" hidden></p>
-</div>
-
-<footer class="credit">ספר בראשית, פרק ט"ו · התשובות נשמרות אוטומטית בדפדפן שלכם</footer>
-
+<p class="bm-send-last" id="bmSendLast" hidden></p>
+<nav class="ws-chnav" aria-label="ניווט בין פרקים"><a href="bereshit-12.html">→ פרק י"ב</a><a href="index.html#tab-ya">↺ חזרה ליחידה</a><a href="bereshit-17.html">פרק י"ז ←</a></nav>
+</main>
 <script>
-const STORAGE_KEY = 'bereshit-ch15-answers';
-const NAME_KEY = 'bereshit-ch15-student';
-const textareas = Array.from(document.querySelectorAll('textarea.answer'));
-const progressFill = document.getElementById('progressFill');
-const progressTrack = document.getElementById('progressTrack');
-const progressLabel = document.getElementById('progressLabel');
-const saveNote = document.getElementById('saveNote');
-const nameInput = document.getElementById('studentName');
-const classInput = document.getElementById('studentClass');
-const printNameLine = document.getElementById('printNameLine');
-let saveTimer = null;
-let noteTimer = null;
-
-function updatePrintNameLine(){
-  const name = (nameInput.value || '').trim();
-  const cls = (classInput.value || '').trim();
-  if(!name && !cls){ printNameLine.textContent = 'שם: __________________    כיתה: ________'; return; }
-  printNameLine.textContent = 'שם: ' + (name || '____________') + '    כיתה: ' + (cls || '______');
-}
-
-function saveStudentInfo(){
-  try{
-    localStorage.setItem(NAME_KEY, JSON.stringify({ name: nameInput.value, cls: classInput.value }));
-  }catch(e){ /* אחסון חסום */ }
-  updatePrintNameLine();
-}
-
-function loadStudentInfo(){
-  try{
-    const raw = localStorage.getItem(NAME_KEY);
-    if(raw){
-      const data = JSON.parse(raw);
-      nameInput.value = data.name || '';
-      classInput.value = data.cls || '';
-    }
-  }catch(e){ /* אחסון חסום */ }
-  updatePrintNameLine();
-}
-
-function updateProgress(){
-  const filled = textareas.filter(t => t.value.trim().length > 0).length;
-  const pct = textareas.length ? Math.round(filled / textareas.length * 100) : 0;
-  progressFill.style.width = pct + '%';
-  if(progressTrack) progressTrack.setAttribute('aria-valuenow', String(pct));
-  progressLabel.textContent = filled + ' / ' + textareas.length + ' שאלות';
-}
-
-function markFilled(t){
-  if(t.value.trim().length > 0) t.classList.add('filled');
-  else t.classList.remove('filled');
-}
-
-function flashSaved(){
-  saveNote.classList.add('show');
-  clearTimeout(noteTimer);
-  noteTimer = setTimeout(() => saveNote.classList.remove('show'), 1200);
-}
-
-function saveAnswers(){
-  const data = {};
-  textareas.forEach(t => { data[t.dataset.id] = t.value; });
-  try{
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    flashSaved();
-  }catch(e){
-    console.error('שגיאת שמירה', e);
-  }
-}
-
-function loadAnswers(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if(raw){
-      const data = JSON.parse(raw);
-      textareas.forEach(t => {
-        if(data[t.dataset.id]){
-          t.value = data[t.dataset.id];
-          markFilled(t);
-        }
-      });
-    }
-  }catch(e){
-    // אין תשובות שמורות עדיין, או שהדפדפן חוסם אחסון מקומי
-  }
-  updateProgress();
-}
-
-textareas.forEach(t => {
-  t.addEventListener('input', () => {
-    markFilled(t);
-    updateProgress();
-    clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveAnswers, 500);
+(function(){
+  var KEY='bm-ws:bereshit-15';
+  var data={}; try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} }
+  /* העברת תשובות מהדף הקודם של הפרק - שום דבר לא הולך לאיבוד */
+  try{ var old=JSON.parse(localStorage.getItem('bereshit-ch15-answers')||'{}')||{}, ch=false;
+    Object.keys(old).forEach(function(k){ if(old[k] && data[k]==null){ data[k]=old[k]; ch=true; } }); if(ch) save();
+    var st=JSON.parse(localStorage.getItem('bereshit-ch15-student')||'null');
+    if(st){ var n=document.getElementById('studentName'), c=document.getElementById('studentClass');
+      if(n && !n.value && st.name) n.value=st.name; if(c && !c.value && st.cls) c.value=st.cls; } }catch(e){}
+  /* תשובות כתובות */
+  document.querySelectorAll('.answer[data-id]').forEach(function(f){
+    var id=f.getAttribute('data-id'); if(data[id]!=null) f.value=data[id];
+    f.addEventListener('input',function(){ data[id]=f.value; save(); });
   });
-});
-
-document.querySelectorAll('.hint-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const box = btn.nextElementSibling;
-    const showing = box.hidden;
-    box.hidden = !showing;
-    btn.textContent = showing ? '🙈 הסתר תשובה' : '🔎 הצג תשובה';
-  });
-});
-
-document.getElementById('clearBtn').addEventListener('click', () => {
-  if(!confirm('למחוק את כל התשובות שכתבתם? אי אפשר לשחזר לאחר מכן.')) return;
-  textareas.forEach(t => { t.value = ''; markFilled(t); });
-  updateProgress();
-  saveAnswers();
-});
-
-document.getElementById('printBtn').addEventListener('click', () => {
-  if(!nameInput.value.trim()){
-    nameInput.focus();
-    alert('לפני ההגשה, כתבו למעלה את שמכם כדי שאדע ממי הקובץ.');
-    return;
-  }
-  window.print();
-});
-
-[nameInput, classInput].forEach(inp => {
-  inp.addEventListener('input', saveStudentInfo);
-});
-
-let originalHeights = [];
-window.addEventListener('beforeprint', () => {
-  originalHeights = textareas.map(t => t.style.height);
-  textareas.forEach(t => { t.style.height = 'auto'; t.style.height = (t.scrollHeight + 4) + 'px'; });
-});
-window.addEventListener('afterprint', () => {
-  textareas.forEach((t, i) => { t.style.height = originalHeights[i] || ''; });
-});
-
-const UNIT_KEY = 'bereshit-ch15-units';
-const unitButtons = Array.from(document.querySelectorAll('.mp-tile-btn'));
-
-function saveUnits(){
-  const done = {};
-  unitButtons.forEach(btn => { done[btn.dataset.unitId] = btn.closest('.qb-meforesh').classList.contains('completed'); });
-  try{ localStorage.setItem(UNIT_KEY, JSON.stringify(done)); }catch(e){ /* אחסון חסום */ }
-}
-
-function loadUnits(){
-  try{
-    const raw = localStorage.getItem(UNIT_KEY);
-    const done = raw ? JSON.parse(raw) : {};
-    unitButtons.forEach(btn => {
-      if(done[btn.dataset.unitId]){
-        btn.closest('.qb-meforesh').classList.add('completed');
-        btn.textContent = '✓ אושר';
-      }
+  /* בדיקת שאלות ההבנה: מציג תשובה מוצעת מתחת לכל שורה */
+  document.querySelectorAll('[data-check]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var keys=b.closest('.ws-act').querySelectorAll('.ws-key'), show=keys.length && keys[0].hidden;
+      keys.forEach(function(k){ k.hidden=!show; });
+      b.textContent=show?'הסתרת התשובות':'בדיקה';
     });
-  }catch(e){ /* אין נתונים שמורים עדיין */ }
-}
-
-unitButtons.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const tile = btn.closest('.qb-meforesh');
-    const nowCompleted = !tile.classList.contains('completed');
-    tile.classList.toggle('completed', nowCompleted);
-    btn.textContent = nowCompleted ? '✓ אושר' : 'אישור';
-    saveUnits();
   });
-});
-
-loadStudentInfo();
-loadAnswers();
-loadUnits();
-</script>
-
-<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
-<script>
-(function(){
-  var btn = document.getElementById('toTopBtn');
-  if(!btn) return;
-  window.addEventListener('scroll', function(){
-    btn.classList.toggle('show', window.scrollY > 400);
-  }, { passive:true });
-  btn.addEventListener('click', function(){
-    window.scrollTo({ top:0, behavior: 'smooth' });
+  /* עשו או יעקב */
+  document.querySelectorAll('.ws-sort').forEach(function(ul,si){
+    var items=ul.querySelectorAll('.ws-sort-i'), score=ul.closest('.ws-act').querySelector('[data-score]');
+    function paint(){
+      var ok=0,done=0;
+      items.forEach(function(li,i){
+        var p=data['sort'+si+'_'+i]; li.classList.remove('ok','bad');
+        li.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-pick')===p); b.setAttribute('aria-pressed',b.getAttribute('data-pick')===p?'true':'false'); });
+        if(p){ done++; if(p===li.getAttribute('data-ans')){ok++;li.classList.add('ok');} else li.classList.add('bad'); }
+      });
+      score.textContent=done?('✓ '+ok+' מתוך '+items.length+' נכונים'):'';
+    }
+    items.forEach(function(li,i){
+      li.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ data['sort'+si+'_'+i]=b.getAttribute('data-pick'); save(); paint(); }); });
+    });
+    paint();
+  });
+  /* סידור אירועים */
+  document.querySelectorAll('.ws-seq').forEach(function(ol,qi){
+    var msg=ol.parentNode.querySelector('[data-seqmsg]');
+    var saved=data['seq'+qi];
+    if(Array.isArray(saved)) saved.forEach(function(p){ var li=ol.querySelector('[data-pos="'+p+'"]'); if(li) ol.appendChild(li); });
+    function num(){ ol.querySelectorAll('.ws-seq-i').forEach(function(li,i){ li.querySelector('.ws-seq-n').textContent=i+1; li.classList.remove('ok','bad'); }); msg.textContent=''; }
+    function store(){ data['seq'+qi]=Array.prototype.map.call(ol.children,function(li){return li.getAttribute('data-pos');}); save(); }
+    ol.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return; var li=b.closest('.ws-seq-i');
+      if(b.hasAttribute('data-up') && li.previousElementSibling) ol.insertBefore(li,li.previousElementSibling);
+      if(b.hasAttribute('data-down') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling,li);
+      num(); store(); b.focus();
+    });
+    ol.parentNode.querySelector('[data-seqcheck]').addEventListener('click',function(){
+      var ok=0, all=ol.children.length;
+      Array.prototype.forEach.call(ol.children,function(li,i){ var good=String(i)===li.getAttribute('data-pos'); li.classList.toggle('ok',good); li.classList.toggle('bad',!good); if(good) ok++; });
+      msg.textContent= ok===all ? '🎉 כל הכבוד! הכול מסודר נכון.' : ok+' מתוך '+all+' במקום הנכון. האדומים צריכים לזוז.';
+    });
+    num();
+  });
+  document.getElementById('printBtn').addEventListener('click',function(){ window.print(); });
+  /* חלוקה לעמודים: כל נושא בעמוד משלו, והעמוד האחרון - שאלות הבגרות. הכרטיסים למעלה הם הלשוניות */
+  (function(){
+    var pages=[].slice.call(document.querySelectorAll('main .ws-topic'));
+    if(pages.length<2) return;
+    var tabs=[].slice.call(document.querySelectorAll('.ws-map a')), KP=KEY+':page';
+    function idx(id){ for(var i=0;i<pages.length;i++) if(pages[i].id===id) return i; return -1; }
+    pages.forEach(function(p,i){
+      var nav=document.createElement('div'); nav.className='ws-pager';
+      nav.innerHTML=(i>0?'<button type="button" data-go="'+(i-1)+'">→ לעמוד הקודם</button>':'<span></span>')+
+        '<span class="ws-pg">עמוד '+(i+1)+' מתוך '+pages.length+'</span>'+
+        (i<pages.length-1?'<button type="button" class="next" data-go="'+(i+1)+'">לעמוד הבא ←</button>':'<span></span>');
+      p.appendChild(nav);
+    });
+    function show(i,scroll){
+      i=Math.max(0,Math.min(pages.length-1,i||0));
+      pages.forEach(function(p,k){ p.hidden=(k!==i); });
+      tabs.forEach(function(t,k){ t.classList.toggle('on',k===i); if(k===i) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
+      try{ localStorage.setItem(KP,String(i)); }catch(e){}
+      if(scroll){ var top=document.querySelector('.ws-map')||pages[i]; top.scrollIntoView({behavior:'smooth',block:'start'}); }
+    }
+    function go(i){ show(i,true); try{ history.replaceState(null,'','#'+pages[Math.max(0,Math.min(pages.length-1,i))].id); }catch(e){} }
+    tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+    document.addEventListener('click',function(e){ var b=e.target.closest && e.target.closest('[data-go]'); if(b) go(+b.getAttribute('data-go')); });
+    window.addEventListener('hashchange',function(){ var i=idx(location.hash.slice(1)); if(i>=0) show(i,false); });
+    var start=idx(location.hash.slice(1));
+    if(start<0){ try{ start=+(localStorage.getItem(KP)||0); }catch(e){ start=0; } }
+    show(start,false);
+  })();
+  document.getElementById('clearBtn').addEventListener('click',function(){
+    if(!confirm('למחוק את כל התשובות בדף?')) return;
+    data={}; save(); location.reload();
   });
 })();
 </script>
-<script>
-(function(){
-  var submitLink = document.getElementById('submitLink');
-  if(!submitLink) return;
-  var nameEl = document.getElementById('studentName');
-  var classEl = document.getElementById('studentClass');
-  function updateSubmitLink(){
-    var params = new URLSearchParams();
-    params.set('assignment', 'בראשית פרק ט"ו');
-    if(nameEl && nameEl.value.trim()) params.set('name', nameEl.value.trim());
-    if(classEl && classEl.value.trim()) params.set('cls', classEl.value.trim());
-    submitLink.href = 'submit.html?' + params.toString();
-  }
-  [nameEl, classEl].forEach(function(el){ if(el) el.addEventListener('input', updateSubmitLink); });
-  updateSubmitLink();
-})();
-</script>
+<script src="assets/progress-tracker.js"></script>
 <script src="assets/units-data.js"></script>
 <script src="assets/bm-api.js"></script>
 <script src="assets/direct-submit.js?v=3"></script>
 <script src="assets/send-to-teacher.js?v=6"></script>
-<script>
-(function(){
-  var btn = document.getElementById('directSubmitBtn');
-  if(!btn) return;
-  btn.addEventListener('click', function(){
-    if(!nameInput.value.trim()){
-      nameInput.focus();
-      alert('לפני ההגשה, כתבו למעלה את שמכם.');
-      return;
-    }
-    if(!confirm('לשלוח את התשובות שמילאתם ישירות למורה עכשיו? לא ניתן לבטל את השליחה.')) return;
-    var originalText = btn.textContent;
-    btn.disabled = true;
-    btn.textContent = 'שולח...';
-    window.BeitMidrashDirectSubmit.send({
-      studentName: nameInput.value.trim(),
-      studentClass: classInput.value.trim(),
-      assignment: 'בראשית פרק ט"ו',
-      fields: textareas
-    }).then(function(data){
-      if(data && data.ok){
-        alert('ההגשה נשלחה בהצלחה למורה!');
-      } else {
-        throw new Error((data && data.error) || 'שגיאה לא ידועה');
-      }
-    }).catch(function(err){
-      alert('משהו השתבש בשליחה: ' + err.message + '\nאפשר לנסות שוב, או להשתמש בכפתור "הגשת מטלה" הרגיל.');
-    }).finally(function(){
-      btn.disabled = false;
-      btn.textContent = originalText;
-    });
-  });
-})();
-</script>
-<script src="assets/guide/bereshit-15.js"></script>
-<script src="assets/match-table.js?v=3"></script>
-<script src="assets/steps.js?v=5"></script>
-<script src="assets/guide.js"></script>
 <script src="assets/lesson-mode.js?v=20"></script>
 <script src="assets/class-dock.js?v=15"></script>
+<script src="assets/answer-key.js?v=6"></script>
 <script src="assets/teacher-key-link.js?v=9"></script>
-</body>
+<script src="assets/vt-explain.js?v=5"></script></body>
 </html>
