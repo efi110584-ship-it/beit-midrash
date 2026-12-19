@@ -152,7 +152,8 @@ function doPost(e) {
       case 'setAnnouncement': return json_(setAnnouncement_(data.text));
       case 'examSave':        return json_(examSave_(data));
       case 'examDelete':      return json_(examDelete_(data.id));
-      case 'createLesson':    return json_(createLesson_(data.url, data.label, data.monitor === true, data.cls, data.exam, data.practice === true));
+      case 'createLesson':    return json_(createLesson_(data.url, data.label, data.monitor === true, data.cls, data.exam, data.practice === true, data.keep === true));
+      case 'keepLesson':      return json_(keepLesson_(data.code, data.keep !== false));
       case 'examCollect':     return json_(examCollect_(data.code, 20));
       case 'examReopen':      return json_(examReopen_(data.code, data.sid));
       case 'presenceList':    return json_(presenceList_(data.code));
@@ -1092,8 +1093,9 @@ function examDelete_(id) {
 // נשמרים במאפיין LESSONS: { "4821": { code, url, label, created, monitor, cls, nav }, ... }.
 // nav - הדף שהמורה שלח אליו את הכיתה (lessonNav_).
 // קוד שעברו עליו LESSON_HOURS שעות נמחק לבד.
-function lessonAlive_(l) { return !!(l && l.code && Date.now() - l.created < LESSON_HOURS * 3600 * 1000); }
-function lessonUntil_(l) { return l.created + LESSON_HOURS * 3600 * 1000; }
+// keep - ״קוד קבוע״: לא פג אחרי LESSON_HOURS, נשאר עד שהמורה מבטל אותו. התוקף שנמסר לדפדפן מתחדש כל פעם (30 יום קדימה).
+function lessonAlive_(l) { return !!(l && l.code && (l.keep || Date.now() - l.created < LESSON_HOURS * 3600 * 1000)); }
+function lessonUntil_(l) { return l.keep ? Date.now() + 30 * 24 * 3600 * 1000 : l.created + LESSON_HOURS * 3600 * 1000; }
 function lessons_() {
   var all = getJson_('LESSONS') || {};
   var old = getJson_('LESSON');   // קוד מהגרסה הקודמת, שבה היה רק קוד אחד
@@ -1112,7 +1114,7 @@ function lessonsList_() {
   return Object.keys(all).map(function (c) {
     var l = all[c];
     return { code: l.code, url: l.url, label: l.label, monitor: !!l.monitor, cls: l.cls || '', created: l.created, until: lessonUntil_(l),
-             exam: l.exam || null };
+             exam: l.exam || null, keep: !!l.keep };
   }).sort(function (a, b) { return b.created - a.created; });
 }
 
@@ -1121,7 +1123,7 @@ function isExamPage_(url) {
   var f = String(url || '').split('#')[0];
   return /(^|-)(exam|final-test)(-|\.)/.test(f) && !/-answers\.html$/.test(f);
 }
-function createLesson_(url, label, monitor, cls, exam, practice) {
+function createLesson_(url, label, monitor, cls, exam, practice, keep) {
   url = String(url || '').trim();
   if (!/^[\w.-]+\.html(#[\w-]+)?$/.test(url)) return { ok: false, error: 'כתובת עמוד לא תקינה' };
   cls = normClass_(cls);
@@ -1153,9 +1155,10 @@ function createLesson_(url, label, monitor, cls, exam, practice) {
     var lesson = { code: code, url: url, label: clean_(label).slice(0, 120), created: Date.now(),
                    monitor: !!monitor, cls: monitor ? cls : '' };
     if (ex) lesson.exam = ex;
+    else if (keep) lesson.keep = true;   // מבחן עם שעות לא יכול להיות קוד קבוע
     all[code] = lesson;
     saveLessons_(all);
-    return { ok: true, code: code, url: url, label: lesson.label, monitor: lesson.monitor, until: lessonUntil_(lesson), exam: ex };
+    return { ok: true, code: code, url: url, label: lesson.label, monitor: lesson.monitor, until: lessonUntil_(lesson), exam: ex, keep: !!lesson.keep };
   } finally {
     lock.releaseLock();
   }
@@ -1195,6 +1198,24 @@ function lessonNav_(code, url, label) {
     saveLessons_(all);
     navCache_(code, l.nav);
     return { ok: true, nav: l.nav };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ״קוד קבוע״: מסמנים (או מבטלים סימון) קוד פעיל כך שלא יפוג אחרי LESSON_HOURS שעות.
+// כשמבטלים את הסימון - הקוד ממשיך לפעול עד 12 שעות מעכשיו.
+function keepLesson_(code, keep) {
+  var lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    var all = lessons_(), l = all[String(code)];
+    if (!l) return { ok: false, error: 'הקוד כבר לא פעיל' };
+    if (keep && l.exam) return { ok: false, error: 'קוד של מבחן עם שעות לא יכול להיות קבוע' };
+    if (keep) l.keep = true;
+    else { delete l.keep; l.created = Date.now(); }
+    saveLessons_(all);
+    return { ok: true, code: l.code, keep: !!l.keep, until: lessonUntil_(l) };
   } finally {
     lock.releaseLock();
   }

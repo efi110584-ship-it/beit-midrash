@@ -699,6 +699,7 @@
             '<label for="ttLessonMonitor" class="tt-label">בקרת שיעור</label>' +
             '<select id="ttLessonMonitor" class="tt-select"><option value="">בלי בקרה</option><option value="יא">כיתה י״א</option><option value="יב">כיתה י״ב</option></select>' +
             '<label class="tt-label" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="ttLessonExam"> 📝 מבחן עם שעת פתיחה ושעת סגירה (היום)</label>' +
+            '<label class="tt-label" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" id="ttLessonKeep"> 📌 קוד קבוע - לא פג אחרי 12 שעות, נשאר עד שאבטל אותו</label>' +
             '<div id="ttLessonExamTimes" style="display:none;flex-wrap:wrap;gap:8px 16px;align-items:end">' +
               '<span><label for="ttExamFrom" class="tt-label">נפתח בשעה</label><input type="time" id="ttExamFrom" class="tt-select" style="width:auto"></span>' +
               '<span><label for="ttExamTo" class="tt-label">נסגר ונשלח לבד בשעה</label><input type="time" id="ttExamTo" class="tt-select" style="width:auto"></span>' +
@@ -1148,7 +1149,7 @@
       }
       out.innerHTML = '<p class="tt-msg">יוצרים קוד…</p>';
       apiPost({ action:"createLesson", password:teacherToken(), url:opt.value, label:opt.getAttribute("data-label"),
-                monitor:monitor, cls:monitorCls, exam:exam, practice:practice }).then(function(res){
+                monitor:monitor, cls:monitorCls, exam:exam, practice:practice, keep:(!exam && document.getElementById("ttLessonKeep").checked) }).then(function(res){
         if(handleAuthFailure(res)) return;
         if(practice && res && !res.ok && /תמיד עם בקרה/.test(res.error || "")){
           out.innerHTML = '<p class="tt-msg">כדי לפתוח מבחן כשיעור רגיל צריך קודם לעדכן את Code.gs ב-Apps Script (הגרסה החדשה) ולפרסם גרסה חדשה.</p>'; return;
@@ -1160,7 +1161,7 @@
         if(res && res.ok){
           out.innerHTML =
             '<span class="tt-code" aria-label="הקוד: ' + escapeAttr(res.code.split("").join(" ")) + '">' + escapeHtml(res.code) + '</span>' +
-            '<span class="tt-code-label">' + escapeHtml(res.label || opt.getAttribute("data-label")) + ' · בתוקף 12 שעות. אפשר כמה קודים במקביל - קוד חדש לא מבטל קודים אחרים.' +
+            '<span class="tt-code-label">' + escapeHtml(res.label || opt.getAttribute("data-label")) + ' · ' + (res.keep ? '📌 קוד קבוע - בתוקף עד שתבטלו אותו ברשימה למטה.' : (!exam && document.getElementById("ttLessonKeep").checked ? '⚠️ נוצר כקוד רגיל של 12 שעות - כדי שיהיה קבוע צריך לעדכן את Code.gs ב-Apps Script ולפרסם גרסה חדשה.' : 'בתוקף 12 שעות.')) + ' אפשר כמה קודים במקביל - קוד חדש לא מבטל קודים אחרים.' +
               (res.monitor ? '<br><b>בקרת שיעור פעילה (כיתה ' + (monitorCls === "יב" ? 'י"ב' : 'י"א') + ')</b> - הטבלה "שיעור חי" מופיעה למטה.' : '') +
               (res.exam ? '<br><b>📝 מבחן: נפתח בשעה ' + fmtClock(res.exam.s) + ', נסגר ונשלח לבד בשעה ' + fmtClock(res.exam.e) + '.</b> התלמידים נכנסים עם הקוד כבר עכשיו ומחכים מול ספירה לאחור.' : '') + '</span>' +
             '<a class="tt-btn tt-btn--primary tt-btn--link tt-lesson-go" href="' + escapeAttr(res.url || opt.value) + '">מעבר לשיעור ›</a>' +
@@ -1179,6 +1180,20 @@
     });
 
     /* ביטול קוד מתוך רשימת הקודים הפעילים - כל קוד בנפרד */
+    /* 📌 קוד קבוע: קוד פעיל שלא פג עד שמבטלים אותו */
+    document.getElementById("ttLessonList").addEventListener("click", function(e){
+      var k = e.target.closest("[data-keep-code]");
+      if(!k) return;
+      var kc = k.getAttribute("data-keep-code"), on = k.getAttribute("data-keep") === "1";
+      k.disabled = true;
+      apiPost({ action:"keepLesson", password:teacherToken(), code:kc, keep:on }).then(function(res){
+        if(handleAuthFailure(res)) return;
+        if(res && res.ok) out.innerHTML = '<p class="tt-msg">' + (on ? '📌 קוד ' + escapeHtml(kc) + ' קבוע עכשיו - הוא לא יפוג עד שתלחצו "ביטול".' : 'קוד ' + escapeHtml(kc) + ' כבר לא קבוע - הוא יפוג בעוד 12 שעות.') + '</p>';
+        else if(res && /action|פעולה/i.test(res.error || "")) out.innerHTML = '<p class="tt-msg">כדי להשתמש בקוד קבוע צריך קודם להדביק את Code.gs החדש ב-Apps Script ולפרסם גרסה חדשה.</p>';
+        else alert((res && res.error) || "השינוי לא הצליח.");
+        loadLessons();
+      }).catch(function(){ k.disabled = false; alert("אין חיבור לשרת כרגע. נסו שוב."); });
+    });
     document.getElementById("ttLessonList").addEventListener("click", function(e){
       var b = e.target.closest("[data-clear-code]");
       if(!b) return;
@@ -2033,8 +2048,9 @@
           return '<li class="tt-lesson-row">' +
             '<span class="tt-lesson-code" dir="ltr">' + escapeHtml(l.code) + '</span>' +
             '<span class="tt-lesson-info"><b>' + escapeHtml(l.label || l.url) + '</b>' +
-              '<small>עד ' + fmtClock(l.until) + (l.monitor ? ' · 👥 בקרת שיעור' : '') + (l.exam ? ' · 📝 מבחן ' + fmtClock(l.exam.s) + '–' + fmtClock(l.exam.e) : '') + '</small></span>' +
+              '<small>' + (l.keep ? '📌 קבוע - עד שתבטלו' : 'עד ' + fmtClock(l.until)) + (l.monitor ? ' · 👥 בקרת שיעור' : '') + (l.exam ? ' · 📝 מבחן ' + fmtClock(l.exam.s) + '–' + fmtClock(l.exam.e) : '') + '</small></span>' +
             '<a class="tt-btn tt-btn--small tt-btn--link" href="' + escapeAttr(l.url) + '">מעבר לשיעור ›</a>' +
+            (l.exam ? '' : '<button type="button" class="tt-btn tt-btn--small" data-keep-code="' + escapeAttr(l.code) + '" data-keep="' + (l.keep ? '0' : '1') + '" title="' + (l.keep ? 'הקוד יחזור לפוג 12 שעות מעכשיו' : 'הקוד לא יפוג עד שתבטלו אותו') + '">' + (l.keep ? 'להפסיק קבוע' : '📌 להשאיר קבוע') + '</button>') +
             '<button type="button" class="tt-btn tt-btn--small" data-clear-code="' + escapeAttr(l.code) + '">ביטול</button>' +
           '</li>';
         }).join("") + '</ul>';
