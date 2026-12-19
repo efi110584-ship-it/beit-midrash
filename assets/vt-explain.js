@@ -150,6 +150,9 @@
     store(KEY, on ? "1" : "0");
   }
 
+  /* כותרת פרשן בלי תווית המיומנות (.vt-skill) שבתוכה */
+  function phText(ph){ var c = ph.cloneNode(true); c.querySelectorAll(".vt-skill").forEach(function(x){ x.remove(); }); return c.textContent.trim(); }
+
   /* ---------- הפסוק לפני דברי הפרשן ----------
      בכותרת של פרשן כמו 'רש"י (פסוק ב')' או 'רש"י (פסוקים י'-י"א)' מוסיפים
      לפני הציטוט את הפסוק עצמו, כפי שהוא מופיע בטבלת הפסוקים בדף. */
@@ -213,8 +216,10 @@
       });
       var ph = tr.querySelector(".vt-ph");
       if(!any && ph && !tr.querySelector(".vt-src")){
-        var d = box(ph.textContent, ph);
-        if(d) ph.insertAdjacentElement("afterend", d);
+        var d = box(phText(ph), ph);
+        var side = tr.querySelector(".vt-side > div");
+        if(d && side) side.insertBefore(d, side.firstChild);
+        else if(d) ph.insertAdjacentElement("afterend", d);
       }
     });
     /* פרשן יחיד: הכותרת שלו זהה לכותרת שמעליו - לא מציגים פעמיים */
@@ -222,7 +227,7 @@
       var ph = tr.querySelector(".vt-ph"), cs = tr.querySelectorAll(".vt-c");
       if(ph && cs.length === 1){
         var b = cs[0].querySelector(":scope > b");
-        if(b && b.textContent.trim() === ph.textContent.trim()) b.hidden = true;
+        if(b && b.textContent.trim() === phText(ph)) b.hidden = true;
       }
     });
   }
