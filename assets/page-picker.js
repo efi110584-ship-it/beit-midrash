@@ -142,6 +142,20 @@
   }
   /* opts: מערך option. מחזיר [{label, opts}] לפי הסדר */
   function groupOptions(opts, prefix){
+    /* יחידה עם קטגוריות קבועות (assets/topic-cats.js) */
+    if(window.BM_TOPIC_CATS && window.BM_CAT_SPLIT){
+      for(var key in window.BM_TOPIC_CATS){
+        var known = {}; window.BM_TOPIC_CATS[key].forEach(function(c){ c[1].forEach(function(u){ known[u] = 1; }); });
+        var hit = opts.filter(function(o){ return known[String(o.value).split('#')[0]]; }).length;
+        if(hit >= Math.max(3, opts.length / 2)){
+          var byUrl = {}; opts.forEach(function(o){ byUrl[o.value] = o; });
+          var gs = window.BM_CAT_SPLIT(key, opts.map(function(o){ return { url:o.value, title:o.textContent }; })).map(function(g){
+            return { label:(prefix ? prefix + ' · ' : '') + g.label, opts:g.topics.map(function(t){ var o = byUrl[t.url]; if(o && t.title !== o.textContent && !o.getAttribute('data-label')) o.setAttribute('data-label', o.textContent); if(o) o.textContent = t.title; return o; }).filter(Boolean) };
+          });
+          return gs;
+        }
+      }
+    }
     var lessons = [], other = { work:[], sum:[], exam:[] };
     opts.forEach(function(o){ var k = kind(o.textContent); if(k === 'lesson') lessons.push(o); else other[k].push(o); });
     var count = {}; lessons.forEach(function(o){ var s = seriesOf(o.textContent); if(s) count[s] = (count[s] || 0) + 1; });
