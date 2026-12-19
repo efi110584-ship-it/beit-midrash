@@ -73,6 +73,18 @@
     function measure(){
       var f = document.querySelectorAll("textarea.answer"), ans = 0;
       for(var i = 0; i < f.length; i++){ if(String(f[i].value || "").trim().length >= 2) ans++; }
+      /* דפי בדיקה עצמית (שדות .fd: שורש, בניין, בחירה) - סופרים סעיף שנענה */
+      if(!f.length){
+        f = document.querySelectorAll(".fd[data-id]");
+        for(var j = 0; j < f.length; j++){
+          var done = false;
+          [].forEach.call(f[j].querySelectorAll("input,select"), function(el){
+            if(el.type === "radio" || el.type === "checkbox"){ if(el.checked) done = true; }
+            else if(String(el.value || "").trim()) done = true;
+          });
+          if(done) ans++;
+        }
+      }
       if(!f.length) return null;
       var S = window.BeitMidrashSteps, pct = Math.round(ans / f.length * 100);
       try{ if(S && S.requiredPercent) pct = S.requiredPercent(); }catch(e){}
