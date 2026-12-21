@@ -157,6 +157,7 @@ function doPost(e) {
       case 'examCollect':     return json_(examCollect_(data.code, 20));
       case 'examReopen':      return json_(examReopen_(data.code, data.sid));
       case 'presenceList':    return json_(presenceList_(data.code));
+      case 'attHere':         return json_(attHere_(data.code, data.name, data.undo === true));
       case 'kickStudent':     return json_(kickStudent_(data.code, data.sid, data.undo === true));
       case 'helpDone':        return json_(helpDone_(data.code, data.sid));
       case 'chatReply':       return json_(chatSend_(data.code, data.sid, data.text, true));
@@ -1382,6 +1383,8 @@ function presence_(d) {
     p.last = now;
     all[sid] = p;
     cache.put(key, JSON.stringify(all), 21600);
+    // נוכחות אוטומטית: תלמיד שנכנס עם תעודת זהות - נרשם (שם בלבד) באיזו שעה במערכת הוא היה בשיעור
+    if (idOk && !isT && state !== 'bye' && l.cls && p.name) attJoinMark_(l.cls, p.name, now);
     var leaves = p.leaves, helpAck = p.helpAck || '';
   } finally {
     lock.releaseLock();
@@ -1773,7 +1776,20 @@ function presenceList_(code) {
              auto: sids.filter(function (k) { return ix[k].sent === 'auto'; }).length };
     out.forEach(function (x) { var r = ix[x.sid]; x.examSent = r ? (r.sent || '') : ''; x.examReopen = r ? (r.reopen || 0) : 0; });
   }
+  // רשימת הכיתה: מי עוד לא נכנס, ומי סומן "נמצא בכיתה בלי מחשב" (attHere_)
+  var notIn = [], manual = [];
+  if (l.cls) {
+    var ro = attRoster_(l.cls);
+    try { manual = JSON.parse(CacheService.getScriptCache().get('man_' + l.code) || '[]'); } catch (e) { manual = []; }
+    if (ro.ok) {
+      var inKeys = {};
+      out.forEach(function (x) { if (!x.kicked && x.name) inKeys[nameKey_(x.name)] = 1; });
+      notIn = ro.names.filter(function (n) { return !inKeys[nameKey_(n)] && manual.indexOf(n) < 0; });
+      manual = manual.filter(function (n) { return !inKeys[nameKey_(n)]; });
+    }
+  }
   return { ok: true, lesson: { code: l.code, label: l.label, url: l.url, cls: l.cls, nav: l.nav || null, exam: exam },
+           notIn: notIn, manual: manual,
            lessons: mon.map(function (x) { return { code: x.code, label: x.label, cls: x.cls }; }), students: out, teachers: teachers, now: now };
 }
 
@@ -1911,7 +1927,78 @@ function attDate_(d) { d = String(d || ''); return /^\d{4}-\d{2}-\d{2}$/.test(d)
 function attDay_(date) {
   date = attDate_(date);
   if (!date) return { ok: false, error: 'תאריך לא תקין' };
-  return { ok: true, date: date, day: getJson_('ATT_' + date) || {} };
+  return { ok: true, date: date, day: getJson_('ATT_' + date) || {}, joins: getJson_('JOIN_' + date) || {} };
+}
+// ---------- נוכחות אוטומטית לפי הכניסות לשיעור באתר ----------
+// שעות הצלצולים (דקות מחצות): שעה 0 (תפילה) עד שעה 8. כניסה בהפסקה נחשבת לשעה שאחריה.
+// שעה 0 (תפילה) לא נרשמת - בה המורה לוקח נוכחות בעצמו.
+// JOIN_<yyyy-mm-dd> = { "<כיתה>": { "<שם מרשימת הכיתה>": { "<שעה>": דקה ראשונה שבה התלמיד היה בשיעור } } }
+// רק שמות (בלי תעודות זהות). "המערכת שלי" ממלאת מזה נוכח / איחור / חסר לשיעורים שהמורה לא שמר בעצמו.
+var ATT_BELL_ = [[495, 525], [525, 570], [590, 635], [635, 680], [700, 745], [745, 790], [805, 845], [845, 885], [885, 930]];
+function attBellHour_(mins) {
+  if (mins < 420) return -1;   // לפני 7:00
+  for (var h = 0; h < ATT_BELL_.length; h++) if (mins < ATT_BELL_[h][1]) return h === 0 ? -1 : h;
+  return -1;
+}
+// נקרא מתוך presence_ (כבר בתוך הנעילה). כתיבה אחת לכל תלמיד בכל שעה - השאר נעצר בזיכרון הזמני.
+// המורה מסמן בשיעור חי תלמיד שנמצא בכיתה בלי מחשב: נרשם כאילו נכנס (undo - מבטלים).
+// הרשימה של מי שסומן נשמרת לשיעור (man_<קוד>) כדי להציג אותה בחלון "שיעור חי".
+function attHere_(code, name, undo) {
+  var l = monitoredLesson_(code);
+  if (!l || !l.cls) return { ok: false, error: 'אין שיעור פתוח לכיתה' };
+  var cls = normClass_(l.cls), roster = attRoster_(cls);
+  name = clean_(name).slice(0, 60);
+  if (!roster.ok || roster.names.indexOf(name) < 0) return { ok: false, error: 'השם לא ברשימת הכיתה' };
+  var now = Date.now(), d = new Date(now);
+  var mins = Number(Utilities.formatDate(d, TZ, 'H')) * 60 + Number(Utilities.formatDate(d, TZ, 'm'));
+  var h = attBellHour_(mins);
+  if (h < 0) return { ok: false, error: 'עכשיו אין שעת שיעור (תפילה או אחרי סוף היום) - מסמנים בנוכחות ב"המערכת שלי".' };
+  var cache = CacheService.getScriptCache(), mk = 'man_' + l.code, man = [];
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false, error: 'השרת עסוק, נסו שוב' };
+  try {
+    try { man = JSON.parse(cache.get(mk) || '[]'); } catch (e) { man = []; }
+    if (undo) {
+      man = man.filter(function (n) { return n !== name; });
+      var date = Utilities.formatDate(d, TZ, 'yyyy-MM-dd'), props = PropertiesService.getScriptProperties();
+      var all = getJson_('JOIN_' + date) || {};
+      if (all[cls] && all[cls][name] && all[cls][name][h] !== undefined) {
+        delete all[cls][name][h];
+        props.setProperty('JOIN_' + date, JSON.stringify(all));
+      }
+      cache.remove('jn|' + date + '|' + cls + '|' + h + '|' + nameKey_(name));
+    } else {
+      if (man.indexOf(name) < 0) man.push(name);
+      attJoinMark_(cls, name, now);
+    }
+    cache.put(mk, JSON.stringify(man), 21600);
+  } finally { lock.releaseLock(); }
+  return { ok: true, manual: man };
+}
+function attJoinMark_(cls, name, now) {
+  cls = normClass_(cls);
+  if (MONITOR_CLASSES.indexOf(cls) < 0) return;
+  var d = new Date(now), date = Utilities.formatDate(d, TZ, 'yyyy-MM-dd');
+  var mins = Number(Utilities.formatDate(d, TZ, 'H')) * 60 + Number(Utilities.formatDate(d, TZ, 'm'));
+  var h = attBellHour_(mins);
+  if (h < 0) return;
+  var cache = CacheService.getScriptCache(), ck = 'jn|' + date + '|' + cls + '|' + h + '|' + nameKey_(name);
+  if (cache.get(ck)) return;
+  try {
+    var props = PropertiesService.getScriptProperties(), pk = 'JOIN_' + date;
+    var raw = props.getProperty(pk), all = {};
+    try { all = JSON.parse(raw || '{}') || {}; } catch (e) { all = {}; }
+    var c = all[cls] || (all[cls] = {}), me = c[name] || (c[name] = {});
+    if (me[h] === undefined) {
+      me[h] = mins;
+      props.setProperty(pk, JSON.stringify(all));
+    }
+    if (!raw) {   // יום חדש - מוחקים ימים ישנים
+      var old = Utilities.formatDate(new Date(now - ATT_KEEP_DAYS * 864e5), TZ, 'yyyy-MM-dd');
+      props.getKeys().forEach(function (k) { if (k.indexOf('JOIN_') === 0 && k.slice(5) < old) props.deleteProperty(k); });
+    }
+    cache.put(ck, '1', 21600);
+  } catch (e) {}
 }
 function attSave_(d) {
   var date = attDate_(d.date), hour = Number(d.hour), cls = normClass_(d.cls);

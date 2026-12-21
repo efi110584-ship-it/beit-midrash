@@ -724,6 +724,13 @@
           (s.pastes ? '<span class="bmd-av-b bmd-av-b2" aria-hidden="true" title="הדבקות">📋</span>' : '') +
         '</button>';
       }).join("") + '</div>' : '<p class="bmd-note">עדיין אף תלמיד לא נכנס עם הקוד ' + esc(res.lesson.code) + '.</p>') +
+      /* רשימת הכיתה: מי לא נכנס. תלמיד שנמצא בכיתה בלי מחשב - לוחצים על השם והוא נרשם בנוכחות כנוכח */
+      (((res.notIn || []).length || (res.manual || []).length) ? '<div class="bmd-notin">' +
+        ((res.notIn || []).length ? '<p class="bmd-label" style="margin:8px 0 4px">לא נכנסו לשיעור (' + res.notIn.length + ') · נמצא בכיתה בלי מחשב? לוחצים על השם</p>' +
+          '<div class="bmd-btns">' + res.notIn.map(function(n){ return '<button type="button" class="bmd-btn bmd-sm" data-here="' + esc(n) + '">' + esc(n) + '</button>'; }).join("") + '</div>' : '') +
+        ((res.manual || []).length ? '<p class="bmd-label" style="margin:8px 0 4px">סומנו נוכחים בלי מחשב (' + res.manual.length + ') · לחיצה מבטלת</p>' +
+          '<div class="bmd-btns">' + res.manual.map(function(n){ return '<button type="button" class="bmd-btn bmd-sm" data-here="' + esc(n) + '" data-here-undo="1" style="background:#DDF3EA;color:#0A6B4C">✓ ' + esc(n) + '</button>'; }).join("") + '</div>' : '') +
+      '</div>' : '') +
       /* הפרטים של התלמיד שנבחר */
       (sel ? '<div class="bmd-det" aria-live="polite">' +
         '<h3>' + esc(sel.name || "ללא שם") + ' <span style="font-weight:400;font-size:.88rem">' + esc(stText(sel)) + '</span>' +
@@ -972,6 +979,17 @@
           if(!res || !res.ok){ hb.disabled = false; toastMsg((res && res.error) || "הפעולה לא הצליחה."); return; }
           liveTick();
         }).catch(function(){ hb.disabled = false; toastMsg("אין חיבור לשרת כרגע."); });
+        return;
+      }
+      var hr = e.target.closest && e.target.closest("[data-here]");
+      if(hr){
+        e.stopPropagation();
+        hr.disabled = true;
+        post({ action:"attHere", code:liveShownCode || liveCodeNow(), name:hr.getAttribute("data-here"), undo:hr.hasAttribute("data-here-undo") }).then(function(res){
+          if(authMsg(res)) return;
+          if(!res || !res.ok){ hr.disabled = false; toastMsg((res && res.error) || "הפעולה לא הצליחה."); return; }
+          liveTick();
+        }).catch(function(){ hr.disabled = false; toastMsg("אין חיבור לשרת כרגע."); });
         return;
       }
       var kb = e.target.closest && e.target.closest("[data-kick]");

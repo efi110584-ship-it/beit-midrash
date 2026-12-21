@@ -223,6 +223,34 @@
   var EVN = { c:"מחמאה", b:"הערת התנהגות", n:"ללא מחשב נייד", h:"ללא שיעורי בית" };
   var CHECK = [["p", "פיזי"], ["o", "מקוון"], ["v", "קולי"], ["x", "לא התקיים"]];
   var CHECKN = { p:"פיזי", o:"מקוון", v:"קולי", x:"לא התקיים" };
+  /* ---------- נוכחות אוטומטית ----------
+     תלמיד שנכנס לשיעור באתר (קוד שיעור + תעודת זהות) נרשם בשרת: באיזו שעה במערכת ובאיזו דקה (joins, attDay).
+     שיעור שהמורה לא שמר בו נוכחות - ממולא לבד: נכנס עד LATE_MIN דקות מתחילת השעה = נוכח, אחר כך = איחור, לא נכנס = חיסור.
+     רק אם לפחות תלמיד אחד מהכיתה נכנס באותה שעה (כלומר נפתח שיעור באתר). שמירה של המורה גוברת תמיד.
+     שעה 0 (תפילה) - תמיד ידנית. תלמיד בלי מחשב: המורה מסמן אותו בחלון "שיעור חי" (attHere) ונרשם כאילו נכנס.
+     שעות הצלצולים (דקות מחצות) - כמו ATT_BELL_ ב-Code.gs. */
+  var BELL = [[495, 525], [525, 570], [590, 635], [635, 680], [700, 745], [745, 790], [805, 845], [845, 885], [885, 930]];
+  var LATE_MIN = 10;
+  function autoEntry(day, h, k, subject){
+    var j = day && day._j && day._j[k], names = st.rosters[k];
+    if(h === 0 || !j || !names || !names.length || !BELL[h]) return null;   /* תפילה - נוכחות ידנית */
+    var byName = {}, any = false;
+    Object.keys(j).forEach(function(n){ var v = j[n] && j[n][h]; if(typeof v === "number"){ byName[nk(n)] = v; any = true; } });
+    if(!any) return null;
+    var m = {};
+    names.forEach(function(n){
+      var t = byName[nk(n)];
+      if(t === undefined) m[n] = "a"; else if(t > BELL[h][0] + LATE_MIN) m[n] = "l";
+    });
+    return { s:subject, k:"p", m:m, e:{}, auto:true };
+  }
+  /* הנוכחות של שיעור: מה שהמורה שמר, ואם לא שמר - מה שמולא לבד מהכניסות לאתר */
+  function entryFor(day, h, k, subject){ return day[h + "|" + k] || autoEntry(day, h, k, subject); }
+  function withJoins(r){
+    var day = (r && r.day) || {};
+    try{ Object.defineProperty(day, "_j", { value:(r && r.joins) || {}, enumerable:false }); }catch(e){}
+    return day;
+  }
   var st = { date:"", day:{}, dayLoaded:"", rosters:{}, open:null, marks:{}, events:{}, kind:"p", dirty:false, busy:false, view:"me", edit:false, edH:null, cedit:false, ced:null, evOpen:{} };
   var root = null;
 
@@ -354,10 +382,10 @@
 
   /* מצב הנוכחות של שיעור בתאריך שנבחר */
   function savedFor(h, s){
-    var out = { done:0, need:clsList(s).length, a:0, l:0, x:0 };
+    var out = { done:0, need:clsList(s).length, a:0, l:0, x:0, auto:0 };
     clsList(s).forEach(function(c){
-      var e = st.day[h + "|" + c];
-      if(e){ out.done++; if(e.k === "x") out.x++; Object.keys(e.m || {}).forEach(function(n){ out[e.m[n]]++; }); }
+      var e = entryFor(st.day, h, c, s.subject);
+      if(e){ out.done++; if(e.auto) out.auto++; if(e.k === "x") out.x++; Object.keys(e.m || {}).forEach(function(n){ out[e.m[n]]++; }); }
     });
     return out;
   }
@@ -366,7 +394,7 @@
     var v = savedFor(h, s);
     if(v.x) return '<span class="sch-badge">לא התקיים</span>';
     if(v.done < v.need) return '<span class="sch-badge is-miss">' + (v.done ? 'נשמרה כיתה אחת' : 'לא נלקחה נוכחות') + '</span>';
-    return '<span class="sch-badge is-done">✓ ' + (v.a || v.l ? (v.a ? (v.a === 1 ? 'חיסור 1' : 'חיסורים ' + v.a) : '') + (v.a && v.l ? ' · ' : '') + (v.l ? (v.l === 1 ? 'איחור 1' : 'איחורים ' + v.l) : '') : 'כולם נוכחים') + '</span>';
+    return '<span class="sch-badge is-done">✓ ' + (v.auto ? 'אוטומטי · ' : '') + (v.a || v.l ? (v.a ? (v.a === 1 ? 'חיסור 1' : 'חיסורים ' + v.a) : '') + (v.a && v.l ? ' · ' : '') + (v.l ? (v.l === 1 ? 'איחור 1' : 'איחורים ' + v.l) : '') : 'כולם נוכחים') + '</span>';
   }
   function slotHtml(s, d, h, withBadge){
     var inner = '<span class="sch-h">שעה ' + h + '</span><strong>' + esc(s.subject) + '</strong>' +
@@ -463,7 +491,7 @@
     wk(date)[d].forEach(function(s, h){
       if(!s || s.kind !== "lesson") return;
       clsList(s).forEach(function(k){
-        var e = day[h + "|" + k], a = [], l = [], ev = [];
+        var e = entryFor(day, h, k, s.subject), a = [], l = [], ev = [];
         var abc = function(x, y){ return x.localeCompare(y, "he"); };
         if(e){
           Object.keys(e.m || {}).sort(abc).forEach(function(n){ (e.m[n] === "a" ? a : l).push(n); });
@@ -472,7 +500,7 @@
             if(who.length) ev.push(EVN[x[0]] + ": " + who.join(", "));
           });
         }
-        rows.push({ h:h, subject:s.subject, cls:k, done:!!e, kind:(e && e.k) || "p", a:a, l:l, ev:ev });
+        rows.push({ h:h, subject:s.subject, cls:k, done:!!e, auto:!!(e && e.auto), kind:(e && e.k) || "p", a:a, l:l, ev:ev });
       });
     });
     return rows;
@@ -532,7 +560,7 @@
     var ds = weekDates(), key = ds[0];
     if(st.weekKey === key && (st.weekBusy || st.week)) return;
     st.weekKey = key; st.weekBusy = true; st.week = null; render();
-    Promise.all(ds.map(function(d){ return post({ action:"attDay", date:d }).then(function(r){ return r.day || {}; }); })).then(function(days){
+    Promise.all(ds.map(function(d){ return post({ action:"attDay", date:d }).then(withJoins); }).concat([loadRoster("יא"), loadRoster("יב")])).then(function(days){
       if(st.weekKey !== key) return;
       var w = {}; ds.forEach(function(d, i){ w[d] = days[i]; }); st.week = w; st.weekBusy = false; render();
     }).catch(function(){ if(st.weekKey === key){ st.weekBusy = false; st.weekErr = true; render(); } });
@@ -616,7 +644,7 @@
         return '<label><input type="radio" name="schKind" value="' + x[0] + '"' + (st.kind === x[0] ? ' checked' : '') + '>' + x[1] + '</label>';
       }).join("") + '</div>';
       if(st.kind === "x") body = kind + '<p class="sch-msg">השיעור יסומן "לא התקיים" - בלי נוכחות.</p>';
-      else body = kind + '<div class="sch-count" aria-live="polite">' + countHtml() + '</div>' +
+      else body = kind + (o.auto ? '<p class="sch-note sch-auto">✓ מולא לבד לפי הכניסות לשיעור באתר (עד ' + LATE_MIN + ' דקות מתחילת השעה = נוכח, אחר כך = איחור, לא נכנס = חיסור). אין צורך לשמור - אפשר לתקן ולשמור אם משהו לא נכון.</p>' : '') + '<div class="sch-count" aria-live="polite">' + countHtml() + '</div>' +
         '<p class="sch-note sch-hint">נגיעה בשם מחליפה: נוכח ← חיסור ← איחור. ⋯ = מחמאה / הערה / בלי מחשב / בלי ש"ב.</p><div class="sch-tools"><button type="button" class="sch-btn" data-act="site">💻 חיסור לכל מי שלא נכנס לשיעור באתר</button><button type="button" class="sch-btn" data-act="all">כולם נוכחים, בלי אירועים</button></div>' +
         o.cls.map(function(k){
           var names = st.rosters[k] || [];
@@ -860,9 +888,9 @@
 
   function loadDay(){
     var date = st.date;
-    return post({ action:"attDay", date:date }).then(function(r){
+    return Promise.all([post({ action:"attDay", date:date }), loadRoster("יא"), loadRoster("יב")]).then(function(res){
       if(st.date !== date) return;
-      st.day = r.day || {}; st.dayLoaded = date; render();
+      st.day = withJoins(res[0]); st.dayLoaded = date; render();
     }).catch(function(){ if(st.date === date){ st.day = {}; st.dayLoaded = date; render(); } });
   }
   function setDate(d){
@@ -880,14 +908,15 @@
     if(!s || s.kind !== "lesson") return;
     if(st.open && st.open.h === h) return;
     if(st.dirty && !confirm("יש נוכחות שלא נשמרה. לעבור בכל זאת?")) return;
-    var cls = clsList(s), marks = {}, events = {}, kind = "p";
+    var cls = clsList(s), marks = {}, events = {}, kind = "p", auto = false;
     cls.forEach(function(k){
-      var e = st.day[h + "|" + k];
+      var e = entryFor(st.day, h, k, s.subject);
+      if(e && e.auto) auto = true;
       marks[k] = Object.assign({}, (e && e.m) || {});
       events[k] = {}; Object.keys((e && e.e) || {}).forEach(function(n){ events[k][n] = e.e[n].slice(); });
       if(e && e.k) kind = e.k;
     });
-    st.open = { h:h, cls:cls, site:null }; st.marks = marks; st.events = events; st.kind = kind; st.dirty = false; st.evOpen = {};
+    st.open = { h:h, cls:cls, site:null, auto:auto }; st.marks = marks; st.events = events; st.kind = kind; st.dirty = false; st.evOpen = {};
     render();
     Promise.all(cls.map(loadRoster)).then(function(){ if(st.open && st.open.h === h){ render(); var sh = document.getElementById("schSheet"); if(sh) sh.scrollIntoView({ block:"start", behavior:"smooth" }); } });
   }
