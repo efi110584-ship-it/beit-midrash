@@ -153,10 +153,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{ou
 var NIQ=/[֑-ׇ]/g, FIN={"ך":"כ","ם":"מ","ן":"נ","ף":"פ","ץ":"צ"};
 function letters(s){return (s||"").replace(NIQ,"").replace(/[^א-ת]/g,"").replace(/[ךםןףץ]/g,function(c){return FIN[c];});}
 function words(s){return (s||"").replace(NIQ,"").replace(/[^א-ת ]/g,"").replace(/[ךםןףץ]/g,function(c){return FIN[c];}).replace(/\s+/g," ").trim();}
+/* שורש עם לוכסן: פני/ה, קו/ים, י/ורד - כל אחת מהאפשרויות נבדקת */
+function SV(s){s=String(s||"").replace(/[\u0591-\u05C7]/g,"");var m=s.match(/([א-ת])\s*[\/\\]\s*([א-ת])/);if(!m||!/^(יו|וי|הי|יה)$/.test(m[1]+m[2]))return[s];var i=m.index,r=s.slice(m.index+m[0].length);if(/ה/.test(m[1]+m[2])&&/[א-ת]/.test(r))return[s];return SV(s.slice(0,i)+m[1]+r).concat(SV(s.slice(0,i)+m[2]+r));}
 function grade(fd){
  var d=JSON.parse(fd.getAttribute("data-f")), id=fd.getAttribute("data-id"), ok=false, empty=false;
  if(d.k==="R"||d.k==="T"){var v=document.getElementById(id).value, f=d.k==="R"?letters:words;
-   empty=!f(v); ok=d.acc.map(f).indexOf(f(v))>=0;}
+   empty=!f(v); var al=d.acc.map(f); ok=(d.k==="R"?SV(v):[v]).some(function(x){return al.indexOf(f(x))>=0;});}
  else if(d.k==="B"){var v2=document.getElementById(id).value; empty=!v2; ok=v2===d.acc[0];}
  else{var ins=fd.querySelectorAll("input"), sel=[];
    ins.forEach(function(x,i){x.parentNode.classList.remove("right","wrong"); if(x.checked)sel.push(i);});

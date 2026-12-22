@@ -4,6 +4,8 @@
   const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
   const revisions={'suffix-meanings':2,'weak-patterns':2,'meaning':2,'integrated':2}; const safeRead=key=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&(value.contentRevision||1)===(revisions[key.split(':').pop()]||1)?value:null;}catch{return null;}};
   const download=(name,content)=>{const url=URL.createObjectURL(new Blob(['\uFEFF'+content],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  /* שורש עם לוכסן: פני/ה, קו/ים, י/ורד - כל אחת מהאפשרויות נבדקת */
+  function SV(s){s=String(s||"").replace(/[\u0591-\u05C7]/g,"");var m=s.match(/([א-ת])\s*[\/\\]\s*([א-ת])/);if(!m||!/^(יו|וי|הי|יה)$/.test(m[1]+m[2]))return[s];var i=m.index,r=s.slice(m.index+m[0].length);if(/ה/.test(m[1]+m[2])&&/[א-ת]/.test(r))return[s];return SV(s.slice(0,i)+m[1]+r).concat(SV(s.slice(0,i)+m[2]+r));}
   const normalize=s=>String(s||'').normalize('NFC').replace(/[\u0591-\u05C7\s.\-־,׳״'"/]/g,'').replace(/ך/g,'כ').replace(/ם/g,'מ').replace(/ן/g,'נ').replace(/ף/g,'פ').replace(/ץ/g,'צ');
   const status=s=>s?.mastery?.score>=80?'עבר מבדק שליטה':s?.checked?.includes('guided')&&s?.checked?.includes('independent')?'השלים תרגול':s?.started?'נמצא בלמידה':'טרם התחיל';
   if(new URLSearchParams(location.search).get('view')==='legacy'&&$('#legacy-source')){
@@ -22,7 +24,7 @@
   let state={answers:{},checked:[],started:false,stage:0,mastery:null};
   if(saved&&saved.version===1&&(saved.contentRevision||1)===(lesson.contentRevision||1)){state={...state,...saved,answers:saved.answers&&typeof saved.answers==='object'?saved.answers:{},checked:Array.isArray(saved.checked)?saved.checked:[]};}
   const questionById=new Map();['guided','independent','mastery'].forEach(group=>lesson[group].forEach((q,i)=>questionById.set(group+'-'+i,q)));
-  const correct=el=>{const q=questionById.get(el.dataset.id);return q.options?q.answer.includes(el.value):q.answer.some(a=>normalize(a)===normalize(el.value));};
+  const correct=el=>{const q=questionById.get(el.dataset.id);return q.options?q.answer.includes(el.value):q.answer.some(a=>SV(el.value).some(x=>normalize(a)===normalize(x)));};
   function persist(){state.version=1;state.contentRevision=lesson.contentRevision||1;state.updatedAt=new Date().toISOString();let ok=true;try{localStorage.setItem(key(lesson.id),JSON.stringify(state));}catch{ok=false;}$('#lesson-status').textContent=status(state);$('#save-status').textContent=ok?'נשמר במכשיר':'השמירה אינה זמינה. הורידו סיכום לפני סגירת הדף.';}
   function clearMarks(group){all('[data-group="'+group+'"] [data-id]').forEach(el=>{el.removeAttribute('aria-invalid');const feedback=$('#feedback-'+el.dataset.id);feedback.textContent='';});const note=$('#result-'+group);if(note)note.textContent='';}
   function markOne(el){const q=questionById.get(el.dataset.id),feedback=$('#feedback-'+el.dataset.id);if(!el.value.trim()){el.removeAttribute('aria-invalid');feedback.removeAttribute('data-correct');feedback.textContent='כתבו או בחרו תשובה, ואז בדקו.';return false;}const ok=correct(el);el.setAttribute('aria-invalid',String(!ok));feedback.dataset.correct=String(ok);feedback.textContent=ok?'✓ נכון! '+q.why:'✗ עדיין לא נכון. נסו שוב. רמז: '+q.hint;return ok;}

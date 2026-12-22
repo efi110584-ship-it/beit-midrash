@@ -763,6 +763,26 @@ function ekFieldRight_(k, v) {
 }
 function ekNormFree_(s) { return String(s || '').replace(/[֑-ׇ]/g, '').replace(/["'׳״()\-.,\s]/g, '').trim(); }
 // לפי מפתח ותשובות: { correct, total } - בדיוק כמו BM_AUTOSCORE בדף
+// שורש בשאלות "ca": מספיקות האותיות (בלי נקודות/מקפים), ולוכסן נבדק כשתי אפשרויות (פני/ה, קו/ים, י/ורד).
+// בנחי ל"י/ה מתקבלים גם ה׳ וגם י׳ בסוף, ובאותיות ו/י (ע"ו/ע"י, פ"י/פ"ו) - שתיהן.
+function ekRootAlt_(a, b) {
+  if (a.length !== b.length) return false;
+  for (var i = 0; i < a.length; i++) {
+    if (a[i] === b[i]) continue;
+    var p = a[i] + b[i];
+    if ((p === 'וי' || p === 'יו') || ((p === 'הי' || p === 'יה') && i === a.length - 1)) continue;
+    return false;
+  }
+  return true;
+}
+function ekRootLoose_(raw, v) {
+  var want = ekLetters_(raw);
+  if (!want) return false;
+  return ekSlashVariants_(v).some(function (x) {
+    var L = ekLetters_(x);
+    return L === want || ekRootAlt_(L, want) || ekPairVariants_(L).some(function (y) { return y === want || ekRootAlt_(y, want); });
+  });
+}
 function examKeyScore_(key, values) {
   values = values || {};
   var correct = 0, total = 0;
@@ -776,7 +796,9 @@ function examKeyScore_(key, values) {
     var raw = key.ca[id], got = ekNormFree_(values[id]);
     if (!got) return;
     var al = /-gzara$/.test(id) && key.al && key.al[raw] ? key.al[raw].map(ekNormFree_) : null;
-    if (al ? al.indexOf(got) !== -1 : ekNormFree_(raw) === got) correct++;
+    var ok = al ? al.indexOf(got) !== -1 : ekNormFree_(raw) === got;
+    if (!ok && /-shoresh$/.test(id)) ok = ekRootLoose_(raw, values[id]);   // שורש: פני/ה, עלי, קו/ים, י/ורד
+    if (ok) correct++;
   });
   Object.keys(key.f || {}).forEach(function (id) {
     total++;
