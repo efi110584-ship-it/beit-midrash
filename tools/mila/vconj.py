@@ -15,8 +15,8 @@ TOFIN = {'כ':'ך','מ':'ם','נ':'ן','פ':'ף','צ':'ץ'}
 FIN = {v: k for k, v in TOFIN.items()}
 
 class T:   # אות אחת: האות, סימנים, תג (r1..r4 = אות שורש, p = תחילית/סיומת)
-    __slots__ = ('c', 'm', 'tag', 'nolene')
-    def __init__(s, c, tag): s.c, s.m, s.tag, s.nolene = c, [], tag, False
+    __slots__ = ('c', 'm', 'tag', 'nolene', 'virt')
+    def __init__(s, c, tag): s.c, s.m, s.tag, s.nolene, s.virt = c, [], tag, False, False
     def v(s):
         for x in s.m:
             if x in VOW: return x
@@ -60,7 +60,7 @@ def vowel_before(toks, i):
 
 def sheva_na(toks, i):
     if i == 0: return True
-    if toks[i].dg(): return True
+    if toks[i].dg() or getattr(toks[i], 'virt', False): return True
     pv = vowel_before(toks, i)
     if pv is None: return True
     if pv == SH: return True
@@ -84,7 +84,8 @@ def vocalize(tpl, root, ctx):
     for k, t in enumerate(toks):
         if t.dg() and t.c in 'אהחער' and t.tag != 'p':
             t.m.remove(DG)
-            if (t.c in 'אער' or b == 'nifal') and k > 0:
+            if t.c in 'החע' and b != 'nifal': t.virt = True      # הכפלה תשלומית: מִהֲרָה, הִצְטַעֲרָה
+            if (t.c in 'אר' or b == 'nifal') and k > 0:
                 p = toks[k-1]; pv = p.v()
                 p.setv({HI: TS, PA: QA, QU: HO}.get(pv, pv))
     # 2. תנועת התחילית לפני ר1 גרונית שאין לה תנועה מלאה
@@ -98,7 +99,7 @@ def vocalize(tpl, root, ctx):
     if b == 'hifil' and tn == 'past' and 'he' in ctx.get('flags', '') and toks[0].c == 'ה': toks[0].setv(SE)
     # 3. ר1 גרונית בשווא נח אחרי תחילית: ע/א -> חטף לפי תנועת התחילית (יַעֲמֹד, הֶעֱמִיד, הָעֳמַד)
     if i1 is not None and i1 > 0 and toks[i1].c in GUT and toks[i1].v() == SH and not sheva_na(toks, i1):
-        if toks[i1].c in 'עא' or ('H' in ctx.get('flags', '') and toks[i1].c == 'ח'):
+        if toks[i1].c in 'עאה' or ('H' in ctx.get('flags', '') and toks[i1].c == 'ח'):
             pv = toks[i1-1].v()
             toks[i1].setv({PA: HP, SE: HS, QQ: HQ, QA: HQ}.get(pv, HP))
     # 4. ל"א: א בסוף השורש בלי תנועה (נחה)
@@ -128,7 +129,7 @@ def vocalize(tpl, root, ctx):
         if t.v() in (HP, HS, HQ) and k + 1 < len(toks) and toks[k+1].v() == SH:
             t.setv({HP: PA, HS: SE, HQ: QQ}[t.v()])
             if k + 2 < len(toks): toks[k+2].nolene = True     # שווא מרחף: יַעַמְדוּ
-        if t.v() == HI and k + 1 < len(toks) and toks[k+1].v() == HP: t.setv(PA)
+        if t.v() == HI and k + 1 < len(toks) and toks[k+1].v() == HP and not toks[k+1].virt: t.setv(PA)
     # 7. גרונית בסוף (ח/ע): פתח במקום צירי (יִשָּׁמַע, הַשְׁמַע, יֵדַע) או פתח גנובה (שׁוֹמֵעַ, הִשְׁמִיעַ)
     last = toks[-1]
     if last.c in 'חע' and last.v() == '' and last.tag != 'p':
@@ -149,7 +150,7 @@ def vocalize(tpl, root, ctx):
         c = t.c
         if k == len(toks) - 1: c = TOFIN.get(c, c)
         ms = sorted(t.m, key=lambda x: (0 if x == DG else 1 if x in (SHIN, SIN) else 2))
-        if k == len(toks) - 1 and c == 'ך' and not [x for x in ms if x in VOW]: pass
+        if k == len(toks) - 1 and c == 'ך' and not [x for x in ms if x in VOW]: ms.append(SH)
         out.append(c + ''.join(ms))
     import unicodedata
     return unicodedata.normalize('NFC', ''.join(out).replace(QQ, QA))
