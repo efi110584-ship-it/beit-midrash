@@ -153,6 +153,7 @@
     }
     var shown = raw.replace(/[\u0591-\u05C7]/g, "").trim();
     if(!res.length){
+      logMiss(k);
       var sg = suggestions(k);
       out.innerHTML = '<div class="ml-msg"><b>המילה „' + esc(shown) + '" עוד לא במאגר.</b> המאגר עדיין קטן (גרסת ניסיון), ולכן לא כל מילה תימצא.' +
         (sg.length ? '<div class="ml-ex">אולי התכוונתם ל: ' + sg.map(function(x){ return '<button type="button" data-w="' + esc(fin(x)) + '">' + esc(fin(x)) + '</button>'; }).join("") + '</div>' : '') +
@@ -193,4 +194,57 @@
   });
   var h = decodeURIComponent(location.hash.slice(1) || "");
   if(h){ inp.value = h; analyse(h); }
+
+  /* מילים שלא נמצאו: נשלחת לשרת רק המילה עצמה (בלי שם ובלי פרטים), פעם אחת לכל מילה בלשונית,
+     כדי שהמורה יידע אילו מילים להוסיף למאגר. חיפושים של המורה לא נשלחים. */
+  function teacherToken(){ try{ return sessionStorage.getItem("bm-teacher-token") || ""; }catch(e){ return ""; } }
+  function logMiss(k){
+    if(teacherToken() || k.length < 2 || k.length > 15) return;
+    if(!window.BM_API_URL){ window.addEventListener("load", function(){ if(window.BM_API_URL) logMiss(k); }); return; }
+    try{
+      var sent = JSON.parse(sessionStorage.getItem("bm-mila-miss") || "[]");
+      if(sent.indexOf(k) !== -1) return;
+      sent.push(k); sessionStorage.setItem("bm-mila-miss", JSON.stringify(sent.slice(-50)));
+    }catch(e){}
+    try{
+      fetch(window.BM_API_URL, { method:"POST", keepalive:true, headers:{ "Content-Type":"text/plain;charset=utf-8" },
+        body:JSON.stringify({ action:"milaMiss", w:fin(k) }) }).catch(function(){});
+    }catch(e){}
+  }
+
+  /* למורה בלבד: רשימת המילים שתלמידים חיפשו ולא נמצאו */
+  (function(){
+    var tok = teacherToken(), dev = false;
+    try{ var o = JSON.parse(localStorage.getItem("bm-teacher-pass") || "null"); dev = !!(o && o.until > Date.now()); }catch(e){}
+    if(!tok && !dev) return;
+    var wrap = document.querySelector(".ml-wrap"); if(!wrap) return;
+    var box = document.createElement("section");
+    box.className = "ml-miss"; box.setAttribute("aria-labelledby", "mlMissH");
+    box.innerHTML = '<h2 id="mlMissH">🔒 מילים שתלמידים חיפשו ולא נמצאו</h2>' +
+      '<p class="ml-note" style="margin-top:0">רק אתה רואה את זה. נשמרת רק המילה ומספר החיפושים – בלי שמות.</p>' +
+      '<div id="mlMissBody"></div>';
+    wrap.appendChild(box);
+    var body = box.querySelector("#mlMissBody");
+    if(!tok){ body.innerHTML = '<p class="ml-note">כדי לראות את הרשימה, היכנסו לאזור המורה בדף הבית ואז פתחו את הדף הזה באותה לשונית.</p>'; return; }
+    function post(o){
+      o.password = tok;
+      return fetch(window.BM_API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(o) }).then(function(r){ return r.json(); });
+    }
+    function load(){
+      body.innerHTML = '<p class="ml-note">טוען…</p>';
+      post({ action:"milaMissList" }).then(function(res){
+        if(!res || !res.ok){ body.innerHTML = '<p class="ml-note">לא הצלחתי לטעון את הרשימה' + (res && res.error ? ': ' + esc(res.error) : '') + '.</p>'; return; }
+        var l = res.list || [];
+        if(!l.length){ body.innerHTML = '<p class="ml-note">עוד אין מילים ברשימה.</p>'; return; }
+        body.innerHTML = '<ul class="ml-miss-list">' + l.map(function(x){
+          return '<li><button type="button" data-w="' + esc(x.w) + '">' + esc(x.w) + '</button><span>' + x.n + (x.n === 1 ? ' חיפוש' : ' חיפושים') + '</span></li>';
+        }).join("") + '</ul><button type="button" class="ml-miss-clear" id="mlMissClear">ניקוי הרשימה</button>';
+        body.querySelector("#mlMissClear").addEventListener("click", function(){
+          if(!confirm("למחוק את כל המילים מהרשימה?")) return;
+          post({ action:"milaMissClear" }).then(load, load);
+        });
+      }, function(){ body.innerHTML = '<p class="ml-note">לא הצלחתי להתחבר לשרת.</p>'; });
+    }
+    if(window.BM_API_URL) load(); else window.addEventListener("load", load);
+  })();
 })();

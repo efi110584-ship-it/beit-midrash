@@ -127,6 +127,9 @@ function doPost(e) {
     // סקר בתוך דף לימוד: הצבעה אחת לכל תלמיד, בלי לראות תוצאות (בלי סיסמה)
     if (data.action === 'pagePollVote') return json_(pagePollVote_(data));
 
+    // מנתח המילים: מילה שתלמיד חיפש ולא נמצאה במאגר (בלי שם ובלי פרטים מזהים)
+    if (data.action === 'milaMiss') return json_(milaMiss_(data.w));
+
     // אזור אישי לתלמיד (my.html): ת"ז + סיסמה שהתלמיד בוחר (בלי סיסמת המורה)
     if (data.action === 'studentCheck') return json_(studentCheck_(data.id));
     if (data.action === 'studentLogin') return json_(studentLogin_(data));
@@ -173,6 +176,8 @@ function doPost(e) {
       case 'assignList':      return json_({ ok: true, list: assignAll_() });
       case 'assignStatus':    return json_(assignStatus_(data.id));
       case 'teacherSummary':  return json_(teacherSummary_());
+      case 'milaMissList':    return json_(milaMissList_());
+      case 'milaMissClear':   return json_(milaMissClear_(data.words));
       case 'lessonTeacher':   return json_(lessonTeacher_(data.code));
       case 'clearLesson':     return json_(clearLesson_(data.code));
       case 'lessonNav':       return json_(lessonNav_(data.code, data.url, data.label));
@@ -2979,6 +2984,55 @@ function checkPassword_(pw) {
 function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
+// ---------- מנתח המילים (ivrit-mila.html): מילים שחיפשו ולא נמצאו ----------
+// נשמרת רק המילה עצמה, כמה פעמים חיפשו אותה ומתי לאחרונה. בלי שם, בלי קוד שיעור ובלי פרטים מזהים.
+var MILA_MISS_MAX = 250;
+function milaMiss_(w) {
+  w = String(w || '').replace(/[\u0591-\u05C7]/g, '').replace(/[^\u05D0-\u05EA]/g, '');
+  if (w.length < 2 || w.length > 15) return { ok: true };
+  var cache = CacheService.getScriptCache();
+  var burst = Number(cache.get('milaBurst') || 0);
+  if (burst >= 120) return { ok: true };
+  cache.put('milaBurst', String(burst + 1), 60);
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(5000)) return { ok: true };
+  try {
+    var m = getJson_('MILA_MISS') || {};
+    var day = Math.floor(Date.now() / 86400000);
+    var e = m[w] || [0, day];
+    e[0] = Number(e[0] || 0) + 1; e[1] = day; m[w] = e;
+    var keys = Object.keys(m);
+    if (keys.length > MILA_MISS_MAX) {
+      keys.sort(function (a, b) { return (m[a][0] - m[b][0]) || (m[a][1] - m[b][1]); });
+      keys.slice(0, keys.length - MILA_MISS_MAX).forEach(function (k) { delete m[k]; });
+    }
+    PropertiesService.getScriptProperties().setProperty('MILA_MISS', JSON.stringify(m));
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+function milaMissList_() {
+  var m = getJson_('MILA_MISS') || {};
+  var list = Object.keys(m).map(function (w) { return { w: w, n: m[w][0], t: m[w][1] * 86400000 }; });
+  list.sort(function (a, b) { return (b.n - a.n) || (b.t - a.t); });
+  return { ok: true, list: list };
+}
+function milaMissClear_(words) {
+  var lock = LockService.getScriptLock();
+  if (!lock.tryLock(8000)) return { ok: false, error: 'השרת עמוס. נסו שוב.' };
+  try {
+    var props = PropertiesService.getScriptProperties();
+    if (!words || !words.length) { props.deleteProperty('MILA_MISS'); return { ok: true }; }
+    var m = getJson_('MILA_MISS') || {};
+    words.forEach(function (w) { delete m[String(w)]; });
+    props.setProperty('MILA_MISS', JSON.stringify(m));
+    return { ok: true };
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 function getJson_(key) {
   var v = PropertiesService.getScriptProperties().getProperty(key);
   try { return v ? JSON.parse(v) : null; } catch (e) { return null; }
