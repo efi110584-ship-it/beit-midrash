@@ -59,6 +59,38 @@ NIF_PRE = {'א':'א(י)','ת':'ת(י)','י':'י(י)','נ':'נ(י)'}
 
 def templates(b, g, flags=()):
     A = 'A' in flags   # עתיד בתבנית יִפְעַל (ילמד, ישמע)
+    if g == 'kf' and b in ('piel', 'pual', 'hitpael'): return templates(b, 'sh', flags)   # בירר, הסתבב
+    if g == 'kfp': return templates(b, 'aw', flags)   # פולל/התפולל של כפולים: דובב, התגונן
+    if g == 'kf' and 'S' in flags and b in ('kal', 'nifal'): return templates(b, 'sh', flags)   # כפולים שנוטים כשלמים: מָדַד
+    if g == 'pyc': return templates(b, 'pn' if b in ('hifil', 'hufal') else 'py', flags)   # פי"צ: הִצִּיג, הֻצַּג
+    if g == 'pylh':   # פ"י + ל"י: הוֹדָה, יוֹדֶה, לְהוֹדוֹת
+        T = templates(b, 'lh', flags)
+        rep = 'ו' if b == 'hifil' else ''
+        return {k: (v.replace('1', rep) if isinstance(v, str) else [x.replace('1', rep) for x in v]) if k != 'pre' else v for k, v in T.items()}
+    if g == 'pnlh':   # פ"נ + ל"י: הִטָּה, מֻטֶּה, לְהַטּוֹת
+        T = templates(b, 'lh', flags)
+        if b not in ('hifil', 'hufal'): return T
+        return {k: (v.replace('1', '') if isinstance(v, str) else [x.replace('1', '') for x in v]) if k != 'pre' else v for k, v in T.items()}
+    if g == 'kf':  # כפולים (ע"ע): 1 = פ׳ השורש, 2 = האות הכפולה
+        if b == 'kal':
+            return dict(past3='12', pastc='12(ו)', pastv='12',
+                        pres=['12','12ה','12ים','12ות'],
+                        futc='1ו2', futv='1ו2', futn='1ו2ינה',
+                        impc='1ו2', impv='1ו2', impn='1ו2ינה', inf='ל1ו2')
+        if b == 'nifal':
+            return dict(past3='נ12', pastc='נ12(ו)', pastv='נ12',
+                        pres=['נ12','נ12ה','נ12ים','נ12ות'],
+                        pre=NIF_PRE, futc='12', futv='12', futn='12ינה',
+                        impc='הי12', impv='הי12', impn='הי12ינה', inf='להי12')
+        if b == 'hifil':
+            return dict(past3='ה12', pastc='ה(י)12(ו)', pastv='ה12',
+                        pres=['מ12','מ(י)12ה','מ(י)12ים','מ(י)12ות'],
+                        futc='12', futv='12', futn='12נה',
+                        impc='ה12', impv='ה12', impn='ה12נה', inf='לה12')
+        if b == 'hufal':
+            return dict(past3='הו12', pastc='הו12', pastv='הו12',
+                        pres=['מו12','מו12ה','מו12ים','מו12ות'],
+                        futc='ו12', futv='ו12', futn='ו12נה')
     if g in ('sh','la'):   # שלמים; ל"א נוטה כמו שלמים בכתיב (העתיד בתבנית יִקְרָא)
         A = A or g == 'la'
         if b == 'kal':
@@ -243,5 +275,9 @@ def conjugate(root, b, g, flags=(), over=None):
         for k in ('futc','futv','futn','impc','impv','impn','inf'):
             if k in T and b == 'kal': T[k] = T[k].replace('123', '1'+('ו' if mid=='ו' else 'י')+'3')
         r = [r[0], mid, r[2]]
+    if g in ('lh', 'pnlh') and r[1] == 'ו':   # ו׳ עיצורית: הִשְׁוָה = השווה
+        T = {k: (v.replace('2', '2(ו)') if isinstance(v, str) else [x.replace('2', '2(ו)') for x in v]) if k != 'pre' else v for k, v in T.items()}
+    if g == 'm' and len(r) > 3 and r[2] == 'י':   # י׳ עיצורית: מעוניין, מאופיין
+        T = {k: (v.replace('3', '3(י)') if isinstance(v, str) else [x.replace('3', '3(י)') for x in v]) if k != 'pre' else v for k, v in T.items()}
     if 'pre' not in T: T['pre'] = {}
     return [(nofin(f), t, p) for f, t, p in build(T, r)]

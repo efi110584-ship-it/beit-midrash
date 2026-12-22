@@ -35,7 +35,7 @@ def variants(voc):
     s = {key(voc), key(to_full(voc))}
     return [x for x in s if x]
 
-SIN = {'שים': (0,), 'עשה': (1,), 'שנא': (0,), 'חפש': (2,)}
+SIN = {'שים': (0,), 'עשה': (1,), 'שנא': (0,), 'חפש': (2,), 'נשג': (1,)}
 VCHK = []
 # צורות חריגות (מנוקדות) שהתבניות לא מכסות
 VFIX = {
@@ -97,10 +97,14 @@ for e in R:
             for k in variants(noun):
                 put(k, [li, 'noun', ''])
                 if k.endswith('ה'): put(k[:-1] + 'ת', [li, 'noun', 'c'])   # סמיכות: סגירת, הבנת
+                if k.endswith('ה'): put(k[:-1] + 'ות', [li, 'noun', 'p'])   # רבים: בדיקות
+                elif not k.endswith('ות'): put(k + 'ימ', [li, 'noun', 'p'])  # רבים: ביטויים, שינויים
 nl = []
 for n in N:
     ni = len(nl); nl.append(n)
-    for k in variants(n['w']): put(k, ['n', ni])
+    for k in variants(n['w']) + [key(x) for x in n.get('alt', [])]:
+        put(k, ['n', ni])
+        if k.endswith('ה') and n['pos'] == 'שם עצם': put(k[:-1] + 'ות', ['n', ni])   # רבים: שגיאות
 
 import unicodedata
 NF = lambda x: unicodedata.normalize('NFC', x)

@@ -92,14 +92,14 @@ def vocalize(tpl, root, ctx):
     if i1 is not None and i1 > 0 and toks[i1].c in GUT and toks[i1].v() in (SH, ''):
         p = toks[i1-1]; pv = p.v()
         if p.tag == 'p':
-            if b == 'kal' and tn in ('fut', 'inf') and pv == HI: p.setv(PA)
+            if b == 'kal' and tn in ('fut', 'inf') and pv == HI: p.setv(SE if toks[i1].c == 'א' else PA)
             elif b == 'nifal' and tn in ('past', 'pres') and pv == HI: p.setv(PA if (g == 'lh' and toks[i1].c == 'ע') else SE)
             elif b == 'hifil' and tn == 'past' and pv == HI: p.setv(SE)
             elif b == 'hufal' and pv == QU and toks[i1].c in 'עא': p.setv(QQ)
     if b == 'hifil' and tn == 'past' and 'he' in ctx.get('flags', '') and toks[0].c == 'ה': toks[0].setv(SE)
     # 3. ר1 גרונית בשווא נח אחרי תחילית: ע/א -> חטף לפי תנועת התחילית (יַעֲמֹד, הֶעֱמִיד, הָעֳמַד)
     if i1 is not None and i1 > 0 and toks[i1].c in GUT and toks[i1].v() == SH and not sheva_na(toks, i1):
-        if toks[i1].c in 'עאה' or ('H' in ctx.get('flags', '') and toks[i1].c == 'ח'):
+        if toks[i1].c in 'עא' or (toks[i1].c == 'ה' and 'Z' not in ctx.get('flags', '')) or ('H' in ctx.get('flags', '') and toks[i1].c == 'ח'):
             pv = toks[i1-1].v()
             toks[i1].setv({PA: HP, SE: HS, QQ: HQ, QA: HQ}.get(pv, HP))
     # 4. ל"א: א בסוף השורש בלי תנועה (נחה)
@@ -123,7 +123,7 @@ def vocalize(tpl, root, ctx):
     # 5. גרונית בשווא נע -> חטף פתח
     for k, t in enumerate(toks):
         if t.c in GUT and t.v() == SH and k != len(toks) - 1 and sheva_na(toks, k):
-            t.setv(HS if (t.c == 'א' and k == 0) else HP)
+            t.setv(HS if (t.c == 'א' and k == 0 and ctx.get('t') == 'imp') else HP)
     # 6. חטף לפני שווא -> תנועה מלאה (יַעֲמֹד -> יַעַמְדוּ); חיריק לפני חטף פתח -> פתח
     for k, t in enumerate(toks):
         if t.v() in (HP, HS, HQ) and k + 1 < len(toks) and toks[k+1].v() == SH:
@@ -159,6 +159,52 @@ def vocalize(tpl, root, ctx):
 # pv = תנועת התחילית בעתיד: (רגילה, לאל"ף של "אני")
 def vtemplates(b, g, flags=''):
     A = 'A' in flags or g == 'la'
+    if g == 'kf' and b in ('piel', 'pual', 'hitpael'): return vtemplates(b, 'sh', flags)
+    if g == 'kfp': return vtemplates(b, 'aw', flags)
+    if g == 'kf' and 'S' in flags and b in ('kal', 'nifal'): return vtemplates(b, 'sh', flags)
+    if g == 'pyc': return vtemplates(b, 'pn' if b in ('hifil', 'hufal') else 'py', flags)
+    if g == 'pylh':
+        if b == 'hifil':
+            return dict(past3='הוֹ2ָה', pastc='הוֹ2ֵי', past3f='הוֹ2ְתָה', past3p='הוֹ2וּ',
+                pres=['מוֹ2ֶה', 'מוֹ2ָה', 'מוֹ2ִים', 'מוֹ2וֹת'],
+                pv=('', ''), futc='וֹ2ֶה', futv='וֹ2', futn='וֹ2ֶי',
+                impc='הוֹ2ֵה', impv='הוֹ2', impn='הוֹ2ֶי')
+        if b == 'hufal':
+            return dict(past3='הוּ2ָה', pastc='הוּ2ֵי', past3f='הוּ2ְתָה', past3p='הוּ2וּ',
+                pres=['מוּ2ֶה', 'מוּ2ָה', 'מוּ2ִים', 'מוּ2וֹת'],
+                pv=('', ''), futc='וּ2ֶה', futv='וּ2', futn='וּ2ֶי')
+        return vtemplates(b, 'lh', flags)
+    if g == 'pnlh':
+        if b == 'hifil':
+            return dict(past3='הִ2ָּה', pastc='הִ2ֵּי', past3f='הִ2ְּתָה', past3p='הִ2ּוּ',
+                pres=['מַ2ֶּה', 'מַ2ָּה', 'מַ2ִּים', 'מַ2ּוֹת'],
+                pv=(PA, PA), futc='2ֶּה', futv='2ּ', futn='2ֶּי',
+                impc='הַ2ֵּה', impv='הַ2ּ', impn='הַ2ֶּי')
+        if b == 'hufal':
+            return dict(past3='הֻ2ָּה', pastc='הֻ2ֵּי', past3f='הֻ2ְּתָה', past3p='הֻ2ּוּ',
+                pres=['מֻ2ֶּה', 'מֻ2ָּה', 'מֻ2ִּים', 'מֻ2ּוֹת'],
+                pv=(QU, QU), futc='2ֶּה', futv='2ּ', futn='2ֶּי')
+        return vtemplates(b, 'lh', flags)
+    if g == 'kf':
+        if b == 'kal':
+            return dict(past3='1ַ2', pastc='1ַ2ּוֹ', past3f='1ַ2ָּה', past3p='1ַ2ּוּ',
+                pres=['1ַ2', '1ַ2ָּה', '1ַ2ִּים', '1ַ2ּוֹת'],
+                pv=(QA, QA), futc='1ֹ2', futv='1ֹ2ּ', futn='1ֻ2ֶּי',
+                impc='1ֹ2', impv='1ֹ2ּ', impn='1ֻ2ֶּי')
+        if b == 'nifal':
+            return dict(past3='נָ1ַ2', pastc='נְ1ַ2ּוֹ', past3f='נָ1ַ2ָּה', past3p='נָ1ַ2ּוּ',
+                pres=['נָ1ָ2', 'נְ1ַ2ָּה', 'נְ1ַ2ִּים', 'נְ1ַ2ּוֹת'],
+                pv=(HI, SE), futc='1ַּ2', futv='1ַּ2ּ', futn='1ַּ2ֶּי',
+                impc='הִ1ַּ2', impv='הִ1ַּ2ּ', impn='הִ1ַּ2ֶּי')
+        if b == 'hifil':
+            return dict(past3='הֵ1ֵ2', pastc='הֵ1ַ2ְ', past3f='הֵ1ֵ2ָּה', past3p='הֵ1ֵ2ּוּ',
+                pres=['מֵ1ֵ2', 'מְ1ִ2ָּה', 'מְ1ִ2ִּים', 'מְ1ִ2ּוֹת'],
+                pv=(QA, QA), futc='1ֵ2', futv='1ֵ2ּ', futn='1ֵ2ְ',
+                impc='הָ1ֵ2', impv='הָ1ֵ2ּ', impn='הָ1ֵ2ְ')
+        if b == 'hufal':
+            return dict(past3='הוּ1ַ2', pastc='הוּ1ַ2ְ', past3f='הוּ1ַ2ָּה', past3p='הוּ1ַ2ּוּ',
+                pres=['מוּ1ָ2', 'מוּ1ַ2ָּה', 'מוּ1ַ2ִּים', 'מוּ1ַ2ּוֹת'],
+                pv=('', ''), futc='וּ1ַ2', futv='וּ1ַ2ּ', futn='וּ1ַ2ְ')
     if g == 'pn' and b == 'nifal':      # נִתַּן, נִצַּל: הנ׳ נבלעת בעבר ובהווה
         return dict(past3='נִ2ַּ3', pastc='נִ2ַּ3ְ', past3f='נִ2ְּ3ָה', past3p='נִ2ְּ3וּ',
             pres=['נִ2ָּ3', 'נִ2ֶּ3ֶת', 'נִ2ָּ3ִים', 'נִ2ָּ3וֹת'],
@@ -353,9 +399,9 @@ def vforms(root, b, g, flags='', sin=()):
                 st = tp(T.get('past2p', T['pastc']) if p in ('2mp', '2fp') else T['pastc'])
                 if p == '2fs':
                     s = 'תְּ' if (st.endswith(SH) and not (st.endswith('3' + SH) and rr[2] == 'א')) else 'ת'
-                last = str(len(rr))
+                last = '2' if g == 'kf' and b in ('kal', 'nifal', 'hifil', 'hufal') else str(len(rr))
                 if st.endswith(last + SH) and ((s.startswith('נ') and rr[-1] == 'נ') or (s.startswith('ת') and rr[-1] == 'ת')):
-                    V(st[:-1] + DG + s[1:].replace(DG, ''), 'past', p)   # זִמַּנּוּ, הֵמַתִּי: האות נבלעת בדגש
+                    V(st[:-1] + DG + (s[1:].replace(DG, '') if s[0] == 'ת' else s[1:]), 'past', p)   # זִמַּנּוּ, הֵמַתִּי: האות נבלעת בדגש
                 else:
                     V(st + s, 'past', p)
         if 'past3f' in T: V(T['past3f'], 'past', '3fs')
