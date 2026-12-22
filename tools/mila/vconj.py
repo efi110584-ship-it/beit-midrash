@@ -84,8 +84,8 @@ def vocalize(tpl, root, ctx):
     for k, t in enumerate(toks):
         if t.dg() and t.c in 'אהחער' and t.tag != 'p':
             t.m.remove(DG)
-            if t.c in 'החע' and b != 'nifal': t.virt = True      # הכפלה תשלומית: מִהֲרָה, הִצְטַעֲרָה
-            if (t.c in 'אר' or b == 'nifal') and k > 0:
+            if (t.c in 'הח' or (t.c == 'ע' and b != 'pual')) and b != 'nifal': t.virt = True      # הכפלה תשלומית: מִהֲרָה, הִצְטַעֲרָה
+            if (t.c in 'אר' or b == 'nifal' or (t.c == 'ע' and b == 'pual')) and k > 0:
                 p = toks[k-1]; pv = p.v()
                 p.setv({HI: TS, PA: QA, QU: HO}.get(pv, pv))
     # 2. תנועת התחילית לפני ר1 גרונית שאין לה תנועה מלאה
@@ -162,6 +162,11 @@ def vtemplates(b, g, flags=''):
     if g == 'kf' and b in ('piel', 'pual', 'hitpael'): return vtemplates(b, 'sh', flags)
     if g == 'kfp': return vtemplates(b, 'aw', flags)
     if g == 'kf' and 'S' in flags and b in ('kal', 'nifal'): return vtemplates(b, 'sh', flags)
+    if g == 'pyy':
+        return dict(past3='הֵי2ִי3', pastc='הֵי2ַ3ְ', past3f='הֵי2ִי3ָה', past3p='הֵי2ִי3וּ',
+            pres=['מֵי2ִי3', 'מֵי2ִי3ָה', 'מֵי2ִי3ִים', 'מֵי2ִי3וֹת'],
+            pv=(TS, TS), futc='י2ִי3', futv='י2ִי3', futn='י2ֵ3ְ',
+            impc='הֵי2ֵ3', impv='הֵי2ִי3', impn='הֵי2ֵ3ְ')
     if g == 'pyc': return vtemplates(b, 'pn' if b in ('hifil', 'hufal') else 'py', flags)
     if g == 'pylh':
         if b == 'hifil':

@@ -62,6 +62,9 @@ def templates(b, g, flags=()):
     if g == 'kf' and b in ('piel', 'pual', 'hitpael'): return templates(b, 'sh', flags)   # בירר, הסתבב
     if g == 'kfp': return templates(b, 'aw', flags)   # פולל/התפולל של כפולים: דובב, התגונן
     if g == 'kf' and 'S' in flags and b in ('kal', 'nifal'): return templates(b, 'sh', flags)   # כפולים שנוטים כשלמים: מָדַד
+    if g == 'pyy':   # הֵיטִיב, מֵיטִיב: הי׳ נשארת בהפעיל
+        T = templates(b, 'py', flags)
+        return {k: v.replace('ו2', 'י2') if isinstance(v, str) else [x.replace('ו2', 'י2') for x in v] if isinstance(v, list) else v for k, v in T.items()}
     if g == 'pyc': return templates(b, 'pn' if b in ('hifil', 'hufal') else 'py', flags)   # פי"צ: הִצִּיג, הֻצַּג
     if g == 'pylh':   # פ"י + ל"י: הוֹדָה, יוֹדֶה, לְהוֹדוֹת
         T = templates(b, 'lh', flags)
@@ -276,6 +279,8 @@ def conjugate(root, b, g, flags=(), over=None):
             if k in T and b == 'kal': T[k] = T[k].replace('123', '1'+('ו' if mid=='ו' else 'י')+'3')
         r = [r[0], mid, r[2]]
     if g in ('lh', 'pnlh') and r[1] == 'ו':   # ו׳ עיצורית: הִשְׁוָה = השווה
+        T = {k: (v.replace('2', '2(ו)') if isinstance(v, str) else [x.replace('2', '2(ו)') for x in v]) if k != 'pre' else v for k, v in T.items()}
+    if g == 'sh' and b in ('piel', 'pual', 'hitpael') and r[1] == 'ו':   # כיוון, מתכוון
         T = {k: (v.replace('2', '2(ו)') if isinstance(v, str) else [x.replace('2', '2(ו)') for x in v]) if k != 'pre' else v for k, v in T.items()}
     if g == 'm' and len(r) > 3 and r[2] == 'י':   # י׳ עיצורית: מעוניין, מאופיין
         T = {k: (v.replace('3', '3(י)') if isinstance(v, str) else [x.replace('3', '3(י)') for x in v]) if k != 'pre' else v for k, v in T.items()}
