@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>מנתח מילים</title>
+<base target="_blank">
+<!-- החלונית של מנתח המילים בתוך דפי העבודה (assets/mila-link.js). בלי נוכחות, בלי תפריטים ובלי כלי מורה. -->
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;family=Frank+Ruhl+Libre:wght@500;700;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ivrit-mila.css?v=1">
+<style>
+*{box-sizing:border-box}
+.ml-ex,#mlHelp{display:none}
+.ml-search{padding:12px 14px;margin-bottom:12px}
+#mlOut .ml-ex{display:flex}
+.ml-row{flex-wrap:nowrap}
+.ml-row input{flex-basis:0}
+body{margin:0;padding:12px;background:#e8eef8;color:#1f2d3d;font-family:"Rubik",Arial,sans-serif;line-height:1.6}
+</style>
+</head>
+<body>
+<main>
+<div class="ml-wrap">
+<form class="ml-search" id="mlForm" role="search">
+  <label for="mlIn">כתבו מילה (עם ניקוד או בלי)</label>
+  <div class="ml-row">
+    <input id="mlIn" type="search" autocomplete="off" spellcheck="false" placeholder="למשל: הוֹרַדְנוּ" aria-describedby="mlHelp">
+    <button type="submit">ניתוח</button>
+  </div>
+  <div class="ml-ex" aria-label="דוגמאות"><span>דוגמאות:</span>
+    <button type="button" data-w="הורדנו">הורדנו</button><button type="button" data-w="יפלו">יפלו</button><button type="button" data-w="נבנתה">נבנתה</button><button type="button" data-w="מסעדה">מסעדה</button><button type="button" data-w="עיתונאי">עיתונאי</button><button type="button" data-w="ספר">ספר</button><button type="button" data-w="התיישבות">התיישבות</button>
+  </div>
+  <p class="ml-note" id="mlHelp">גרסת ניסיון: במאגר יש כרגע <span id="mlCount"></span>. המנוע לא מנחש. כשיש כמה אפשרויות הוא מציג את כולן, ומה שמכריע הוא המשפט.</p>
+</form>
+<div id="mlOut" aria-live="polite"></div>
+</div>
+</main>
+<script>window.BM_MILA_MINI = true;</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/ivrit-mila-data.js?v=6"></script>
+<script src="assets/ivrit-mila.js?v=8"></script>
+</body>
+</html>

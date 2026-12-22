@@ -195,12 +195,17 @@
   });
   var h = decodeURIComponent(location.hash.slice(1) || "");
   if(h){ inp.value = h; analyse(h); }
+  window.addEventListener("hashchange", function(){   /* החלונית בדף העבודה שולחת מילה שסומנה */
+    var w = ""; try{ w = decodeURIComponent(location.hash.slice(1) || ""); }catch(e){}
+    if(w && w !== inp.value){ inp.value = w; analyse(w); }
+  });
 
   /* מילים שלא נמצאו: נשלחת לשרת רק המילה עצמה (בלי שם ובלי פרטים), פעם אחת לכל מילה בלשונית,
      כדי שהמורה יידע אילו מילים להוסיף למאגר. חיפושים של המורה לא נשלחים. */
   function teacherToken(){ try{ return sessionStorage.getItem("bm-teacher-token") || ""; }catch(e){ return ""; } }
+  function teacherDevice(){ try{ var o = JSON.parse(localStorage.getItem("bm-teacher-pass") || "null"); return !!(o && o.until > Date.now()); }catch(e){ return false; } }
   function logMiss(k){
-    if(teacherToken() || k.length < 2 || k.length > 15) return;
+    if(teacherToken() || teacherDevice() || k.length < 2 || k.length > 15) return;
     if(!window.BM_API_URL){ window.addEventListener("load", function(){ if(window.BM_API_URL) logMiss(k); }); return; }
     try{
       var sent = JSON.parse(sessionStorage.getItem("bm-mila-miss") || "[]");
@@ -215,9 +220,8 @@
 
   /* למורה בלבד: רשימת המילים שתלמידים חיפשו ולא נמצאו */
   (function(){
-    var tok = teacherToken(), dev = false;
-    try{ var o = JSON.parse(localStorage.getItem("bm-teacher-pass") || "null"); dev = !!(o && o.until > Date.now()); }catch(e){}
-    if(!tok && !dev) return;
+    var tok = teacherToken();
+    if(window.BM_MILA_MINI || (!tok && !teacherDevice())) return;
     var wrap = document.querySelector(".ml-wrap"); if(!wrap) return;
     var box = document.createElement("section");
     box.className = "ml-miss"; box.setAttribute("aria-labelledby", "mlMissH");
@@ -226,7 +230,22 @@
       '<div id="mlMissBody"></div>';
     wrap.appendChild(box);
     var body = box.querySelector("#mlMissBody");
-    if(!tok){ body.innerHTML = '<p class="ml-note">כדי לראות את הרשימה, היכנסו לאזור המורה בדף הבית ואז פתחו את הדף הזה באותה לשונית.</p>'; return; }
+    /* כניסה מתוך הדף: אותה סיסמה של האזור האישי. נבדקת בשרת ונשמרת רק בלשונית הזו, כמו בדף הבית */
+    function askPass(msg){
+      body.innerHTML = '<form class="ml-miss-login"><label for="mlMissPw">הסיסמה שלך (של האזור האישי):</label>' +
+        '<input id="mlMissPw" type="password" autocomplete="current-password"><button type="submit">הצגת הרשימה</button>' +
+        '<p class="ml-note" role="status">' + esc(msg || "") + '</p></form>';
+      var f = body.querySelector("form"), i = f.querySelector("input"), m = f.querySelector("p");
+      f.addEventListener("submit", function(e){
+        e.preventDefault();
+        var pw = i.value.trim(); if(!pw){ m.textContent = "הקלידו סיסמה."; i.focus(); return; }
+        tok = pw; m.textContent = "בודקים…";
+        post({ action:"login" }).then(function(res){
+          if(res && res.ok){ try{ sessionStorage.setItem("bm-teacher-token", pw); sessionStorage.setItem("teacherAreaUnlocked", "1"); }catch(x){} load(); }
+          else{ tok = ""; m.textContent = (res && res.error) || "הסיסמה שגויה. נסו שוב."; i.select(); }
+        }, function(){ tok = ""; m.textContent = "אין חיבור לשרת כרגע. נסו שוב."; });
+      });
+    }
     function post(o){
       o.password = tok;
       return fetch(window.BM_API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(o) }).then(function(r){ return r.json(); });
@@ -234,6 +253,7 @@
     function load(){
       body.innerHTML = '<p class="ml-note">טוען…</p>';
       post({ action:"milaMissList" }).then(function(res){
+        if(res && res.auth === false){ askPass(res.error); return; }
         if(!res || !res.ok){ body.innerHTML = '<p class="ml-note">לא הצלחתי לטעון את הרשימה' + (res && res.error ? ': ' + esc(res.error) : '') + '.</p>'; return; }
         var l = res.list || [];
         if(!l.length){ body.innerHTML = '<p class="ml-note">עוד אין מילים ברשימה.</p>'; return; }
@@ -246,6 +266,6 @@
         });
       }, function(){ body.innerHTML = '<p class="ml-note">לא הצלחתי להתחבר לשרת.</p>'; });
     }
-    if(window.BM_API_URL) load(); else window.addEventListener("load", load);
+    if(!tok) askPass(); else if(window.BM_API_URL) load(); else window.addEventListener("load", load);
   })();
 })();
