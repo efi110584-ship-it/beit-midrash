@@ -23,6 +23,17 @@
     "ms":"יחיד (אני / אתה / הוא)", "fs":"יחידה (אני / את / היא)", "mp":"רבים", "fp":"רבות"
   };
   var IMPP = { ms:"אתה", fs:"את", mp:"אתם", fp:"אתן" };
+  /* דוגמה לכל צורה - בשיטת "הוא אתמול / עכשיו / מחר" */
+  var PRON = { "1s":"אני","2ms":"אתה","2fs":"את","3ms":"הוא","3fs":"היא","1p":"אנחנו","2mp":"אתם","2fp":"אתן","3p":"הם","3mp":"הם","ms":"הוא","fs":"היא","mp":"הם","fp":"הן" };
+  function example(t, p, v){
+    if(t === "past") return "אתמול " + PRON[p] + " " + v + ".";
+    if(t === "pres") return "עכשיו " + PRON[p] + " " + v + ".";
+    if(t === "fut") return "מחר " + PRON[p] + " " + v + ".";
+    if(t === "imp") return v + "! (פונים אל " + IMPP[p] + ")";
+    if(t === "inf") return "צריך " + v + ".";
+    if(t === "pail") return PRON[p] + " " + v + ".";
+    return "";
+  }
   var FUT2FP = "אתן / הן (גוף שני או שלישי, רבות)";
   function persLabel(t, p){
     if(t === "imp") return "פונים אל: " + IMPP[p];
@@ -71,13 +82,17 @@
     var L = D.lex[li], root = L[0], g = L[1], b = L[2];
     var fl = forms.filter(function(f){ return f[0] !== "noun"; });
     if(!fl.length) return nounActCard(li, n, of, shown, pre);
-    var tp = fl.map(function(f){ return "<li>" + TENSE[f[0]] + (f[0] === "inf" || f[0] === "pail" ? (f[0] === "pail" ? " · " + PERS[f[1]] : "") : " · " + persLabel(f[0], f[1])) + "</li>"; }).join("");
+    var dd = {}; fl = fl.filter(function(f){ var k = f[0] + f[1]; if(dd[k]) return false; dd[k] = 1; return true; });
+    var tp = fl.map(function(f){
+      var lab = TENSE[f[0]] + (f[0] === "inf" ? "" : " · " + (f[0] === "pail" ? PERS[f[1]] : persLabel(f[0], f[1])));
+      return '<li class="ml-f"><span class="ml-fl">' + lab + '</span>' + (f[2] ? '<span class="ml-fv">' + esc(f[2]) + '</span><span class="ml-fx">' + esc(example(f[0], f[1], f[2])) + '</span>' : '') + '</li>';
+    }).join("");
     return '<article class="ml-card"><div class="ml-card-h"><h2>' + esc(shown) + '</h2><span class="ml-pos">פועל</span>' + (of > 1 ? '<span class="ml-n">ניתוח ' + n + ' מתוך ' + of + '</span>' : '') + '</div>' +
       (pre ? '<p class="ml-msg" style="margin:12px 18px 0">בלי ' + esc(pre) + ' בהתחלה. אחרי שמורידים אותה, נשאר: <b>' + esc(fin(shown.slice(pre.length))) + '</b>.</p>' : '') +
       '<dl class="ml-grid">' +
         '<dt>שורש</dt><dd><b>' + dots(root) + '</b></dd>' +
         '<dt>בניין</dt><dd><b>' + BIN[b] + '</b></dd>' +
-        '<dt>זמן וגוף</dt><dd><ul class="ml-forms" style="padding:0">' + tp + '</ul></dd>' +
+        '<dt>זמן וגוף</dt><dd><ul class="ml-forms ml-forms--v">' + tp + '</ul></dd>' +
         '<dt>צורת היסוד</dt><dd>' + esc(L[3]) + ' <span class="ml-gz">(עבר, הוא)</span></dd>' +
         (L[4] ? '<dt>שם הפועל</dt><dd>' + esc(L[4]) + '</dd>' : '<dt>שם הפועל</dt><dd>— <span class="ml-gz">(לבניין סביל אין שם פועל)</span></dd>') +
         (L[5] ? '<dt>שם הפעולה</dt><dd>' + esc(L[5]) + '</dd>' : '') +
@@ -151,7 +166,7 @@
     res.forEach(function(x){
       var gk = x[0] === "n" ? "n" + x[1] : "v" + x[0];
       if(!seen[gk]){ seen[gk] = { t: x[0] === "n" ? "n" : "v", id: x[0] === "n" ? x[1] : x[0], forms: [] }; groups.push(seen[gk]); }
-      if(x[0] !== "n") seen[gk].forms.push([x[1], x[2]]);
+      if(x[0] !== "n") seen[gk].forms.push([x[1], x[2], x[3] || ""]);
     });
     var of = groups.length, html = "";
     if(of > 1) html += '<p class="ml-msg is-many">למילה „' + esc(shown) + '" יש <b>' + of + ' ניתוחים אפשריים</b>. בלי ניקוד אי אפשר לדעת איזה מהם נכון – קוראים את המשפט ובודקים איזה ניתוח מתאים לו.</p>';

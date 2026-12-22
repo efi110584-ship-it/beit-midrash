@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 import json, re, sys
 from conj import conjugate, nofin, fin, expand
+from vconj import vforms
 from roots import R
 from nouns import N
 
@@ -34,6 +35,23 @@ def variants(voc):
     s = {key(voc), key(to_full(voc))}
     return [x for x in s if x]
 
+SIN = {'שים': (0,), 'עשה': (1,)}
+VCHK = []
+# צורות חריגות (מנוקדות) שהתבניות לא מכסות
+VFIX = {
+ ('נתן','kal'): {('past','1s'):'נָתַתִּי',('past','2ms'):'נָתַתָּ',('past','2fs'):'נָתַתְּ',('past','1p'):'נָתַנּוּ',('past','2mp'):'נְתַתֶּם',('past','2fp'):'נְתַתֶּן',
+   ('fut','1s'):'אֶתֵּן',('fut','2ms'):'תִּתֵּן',('fut','3ms'):'יִתֵּן',('fut','3fs'):'תִּתֵּן',('fut','1p'):'נִתֵּן',('fut','2fp'):'תִּתֵּנָּה',
+   ('imp','ms'):'תֵּן',('imp','fs'):'תְּנִי',('imp','mp'):'תְּנוּ',('imp','fp'):'תֵּנָּה'},
+ ('מות','kal'): {('past','3ms'):'מֵת',('past','1s'):'מַתִּי',('past','2ms'):'מַתָּ',('past','2fs'):'מַתְּ',('past','1p'):'מַתְנוּ',('past','2mp'):'מַתֶּם',('past','2fp'):'מַתֶּן',('past','3fs'):'מֵתָה',('past','3p'):'מֵתוּ',
+   ('pres','ms'):'מֵת',('pres','fs'):'מֵתָה',('pres','mp'):'מֵתִים',('pres','fp'):'מֵתוֹת'},
+ ('בוא','kal'): {('fut','2fp'):'תָּבֹאנָה',('imp','fp'):'בֹּאנָה'},
+ ('נגע','kal'): {('imp','ms'):'גַּע',('imp','fs'):'גְּעִי',('imp','mp'):'גְּעוּ'},
+ ('נסע','kal'): {('imp','ms'):'סַע',('imp','fs'):'סְעִי',('imp','mp'):'סְעוּ'},
+ ('ילד','kal'): {('past','3ms'):'יָלַד'},
+ ('ראה','hifil'): {('past','3ms'):'הֶרְאָה',('past','1s'):'הֶרְאֵיתִי',('past','2ms'):'הֶרְאֵיתָ',('past','2fs'):'הֶרְאֵית',('past','1p'):'הֶרְאֵינוּ',('past','2mp'):'הֶרְאֵיתֶם',('past','2fp'):'הֶרְאֵיתֶן',('past','3fs'):'הֶרְאֲתָה',('past','3p'):'הֶרְאוּ'},
+ ('חזר','kal'): {('fut','1s'):'אֶחֱזֹר',('fut','2ms'):'תַּחֲזֹר',('fut','2fs'):'תַּחַזְרִי',('fut','3ms'):'יַחֲזֹר',('fut','3fs'):'תַּחֲזֹר',('fut','1p'):'נַחֲזֹר',('fut','2mp'):'תַּחַזְרוּ',('fut','3mp'):'יַחַזְרוּ',('fut','2fp'):'תַּחֲזֹרְנָה',
+   ('imp','ms'):'חֲזֹר',('imp','fs'):'חִזְרִי',('imp','mp'):'חִזְרוּ'},
+}
 B_ORDER = ['kal','nifal','piel','pual','hifil','hufal','hitpael']
 lex = []          # ערכי שורש+בניין: [שורש, גזרה, בניין, עבר, שם פועל, שם פעולה, פירוש]
 idx = {}
@@ -66,8 +84,13 @@ for e in R:
         if set_past is not None:
             forms = [f for f in forms if f[1] != 'past'] + [(nofin(x.split(':')[0]), 'past', x.split(':')[1]) for x in set_past]
         if inf2: forms.append((nofin(inf2), 'inf', ''))
+        sin = SIN.get(e['root'], ())
+        vf = vforms(nofin(e['root']), b, g, e['flags'], sin)
+        vf.update(VFIX.get((e['root'], b), {}))
+        if inf: vf[('inf', '')] = inf
+        VCHK.append((e['root'], b, past, vf.get(('past', '3ms'))))
         for f, t, p in forms:
-            put(nofin(f), [li, t, p])
+            put(nofin(f), [li, t, p, vf.get((t, p), '')])
         if noun:
             for k in variants(noun):
                 put(k, [li, 'noun', ''])
@@ -77,6 +100,10 @@ for n in N:
     ni = len(nl); nl.append(n)
     for k in variants(n['w']): put(k, ['n', ni])
 
+import unicodedata
+NF = lambda x: unicodedata.normalize('NFC', x)
+bad = [x for x in VCHK if x[3] and NF(x[3]) != NF(x[2])]
+for x in bad: print('PAST3 MISMATCH', x)
 data = {'lex': lex, 'nouns': nl, 'idx': idx}
 js = '/* נוצר אוטומטית מ-tools/mila (שורשים, בניינים ומילים). לא לערוך ידנית. */\nwindow.BM_MILA=' + json.dumps(data, ensure_ascii=False, separators=(',',':')) + ';\n'
 open(sys.argv[1] if len(sys.argv) > 1 else 'assets/ivrit-mila-data.js', 'w', encoding='utf-8').write(js)

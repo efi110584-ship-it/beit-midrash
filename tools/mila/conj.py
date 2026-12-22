@@ -161,8 +161,8 @@ def templates(b, g, flags=()):
         if b == 'kal':
             return dict(past3='13', pastc='13', pastv='13',
                         pres=['13','13ה','13ים','13ות'],
-                        futc='123', futv='123', futn='123ינה',
-                        impc='123', impv='123', impn='123ינה', inf='ל123')
+                        futc='123', futv='123', futn='123נה',
+                        impc='123', impv='123', impn='123נה', inf='ל123')
         if b == 'nifal':
             return dict(past3='נ1ו3', pastc='נ1ו3', pastv='נ1ו3',
                         pres=['נ1ו3','נ1ו3ה','נ1ו3ים','נ1ו3ות'],
