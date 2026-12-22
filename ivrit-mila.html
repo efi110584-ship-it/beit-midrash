@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="theme hub-2">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מנתח מילים לבגרות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&amp;family=Frank+Ruhl+Libre:wght@500;700;900&amp;family=Heebo:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="ivrit-hub.html">עברית</a>
+  <span class="sep">›</span>
+  <span class="current">מנתח מילים</span>
+</nav>
+
+<header>
+  <div class="eyebrow">עברית · מערכת הצורות · שאלון 11281</div>
+  <h1>מנתח מילים לבגרות</h1>
+  <p class="sub">כותבים מילה, ומקבלים שורש, בניין, זמן וגוף, גזרה, משקל ופירוש</p>
+
+  <svg class="wave" viewbox="0 0 1200 34" preserveaspectratio="none">
+    <path d="M0 20 Q 50 4, 100 20 T 200 20 T 300 20 T 400 20 T 500 20 T 600 20 T 700 20 T 800 20 T 900 20 T 1000 20 T 1100 20 T 1200 20" fill="none" stroke="#A9752E" stroke-width="2" opacity="0.55"></path>
+    <path d="M0 27 Q 50 11, 100 27 T 200 27 T 300 27 T 400 27 T 500 27 T 600 27 T 700 27 T 800 27 T 900 27 T 1000 27 T 1100 27 T 1200 27" fill="none" stroke="#3F6E66" stroke-width="2" opacity="0.45"></path>
+  </svg>
+</header>
+
+<main id="main-content">
+<style>
+.ml-wrap{max-width:860px;margin:0 auto}
+.ml-search{background:#fff;border:1px solid #e3dccf;border-radius:14px;padding:18px 20px;margin:0 0 18px}
+.ml-search label{display:block;font-weight:700;margin:0 0 8px;font-size:1.05rem}
+.ml-row{display:flex;gap:8px;flex-wrap:wrap}
+.ml-row input{flex:1 1 220px;min-width:0;font:inherit;font-size:1.35rem;padding:10px 14px;border:2px solid #c9bda6;border-radius:10px;background:#fffdf8}
+.ml-row input:focus-visible{outline:3px solid #3F6E66;outline-offset:1px;border-color:#3F6E66}
+.ml-row button{font:inherit;font-weight:700;padding:10px 22px;border-radius:10px;border:0;background:#3F6E66;color:#fff;cursor:pointer}
+.ml-row button:focus-visible{outline:3px solid #A9752E;outline-offset:2px}
+.ml-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:12px 0 0;font-size:.92rem;color:#5f6b7a}
+.ml-ex button{font:inherit;font-size:.95rem;padding:3px 12px;border-radius:999px;border:1px solid #d9cfbd;background:#fbf8f2;cursor:pointer;color:#1f2d3d}
+.ml-ex button:hover,.ml-ex button:focus-visible{background:#edf4ef;border-color:#3F6E66}
+.ml-note{margin:10px 0 0;font-size:.88rem;color:#5f6b7a;line-height:1.6}
+.ml-msg{background:#fff4e8;border:1px solid #f0d2b0;border-radius:10px;padding:10px 14px;margin:0 0 12px;line-height:1.7}
+.ml-msg.is-many{background:#edf4ef;border-color:#c8d9cc}
+.ml-card{background:#fff;border:1px solid #e3dccf;border-radius:14px;margin:0 0 14px;overflow:hidden}
+.ml-card-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:12px 18px;background:#fbf8f2;border-bottom:1px solid #eee5d6}
+.ml-card-h h2{margin:0;font-size:1.5rem;font-family:"Frank Ruhl Libre","David",serif}
+.ml-pos{font-size:.82rem;font-weight:700;color:#3F6E66;background:#edf4ef;border-radius:6px;padding:2px 8px}
+.ml-n{font-size:.82rem;color:#7a5520;margin-inline-start:auto}
+.ml-grid{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;padding:14px 18px;margin:0}
+.ml-grid dt{font-weight:700;color:#4a5568}
+.ml-grid dd{margin:0}
+.ml-grid dd b{font-size:1.08rem}
+.ml-forms{margin:0;padding:0 18px 12px;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.ml-forms li{background:#f3efe6;border-radius:8px;padding:3px 10px;font-size:.92rem}
+.ml-how{margin:0 18px 14px;padding:10px 14px;background:#f7f4ff;border:1px solid #e1dbf3;border-radius:10px;line-height:1.7;font-size:.95rem}
+.ml-how b{color:#4B3A8C}
+.ml-gz{font-size:.85rem;color:#5f6b7a}
+.ml-steps{margin:6px 0 0;padding-inline-start:20px;line-height:1.8}
+@media (max-width:520px){.ml-grid{grid-template-columns:1fr;gap:2px 0}.ml-grid dd{margin-bottom:8px}.ml-card-h h2{font-size:1.3rem}}
+</style>
+<div class="ml-wrap">
+<form class="ml-search" id="mlForm" role="search">
+  <label for="mlIn">כתבו מילה (עם ניקוד או בלי)</label>
+  <div class="ml-row">
+    <input id="mlIn" type="search" autocomplete="off" spellcheck="false" placeholder="למשל: הוֹרַדְנוּ" aria-describedby="mlHelp">
+    <button type="submit">ניתוח</button>
+  </div>
+  <div class="ml-ex" aria-label="דוגמאות"><span>דוגמאות:</span>
+    <button type="button" data-w="הורדנו">הורדנו</button><button type="button" data-w="יפלו">יפלו</button><button type="button" data-w="נבנתה">נבנתה</button><button type="button" data-w="מסעדה">מסעדה</button><button type="button" data-w="עיתונאי">עיתונאי</button><button type="button" data-w="ספר">ספר</button><button type="button" data-w="התיישבות">התיישבות</button>
+  </div>
+  <p class="ml-note" id="mlHelp">גרסת ניסיון: במאגר יש כרגע <span id="mlCount"></span>. המנוע לא מנחש. כשיש כמה אפשרויות הוא מציג את כולן, ומה שמכריע הוא המשפט.</p>
+</form>
+<div id="mlOut" aria-live="polite"></div>
+</div>
+<script src="assets/ivrit-mila-data.js?v=1"></script>
+<script src="assets/ivrit-mila.js?v=1"></script>
+</main>
+
+<nav class="chapter-nav" aria-label="ניווט">
+  <span></span>
+  <a href="index.html#tab-ya">↺ חזרה לכיתה י"א</a>
+  <span></span>
+</nav>
+
+<footer class="credit">מנתח מילים לבגרות</footer>
+
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>
