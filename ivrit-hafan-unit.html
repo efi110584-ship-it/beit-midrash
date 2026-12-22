@@ -381,7 +381,7 @@
   <span></span>
 </nav>
 <div class="toolbar">
-  <button class="btn primary bm-send-btn" type="button" id="sendToTeacherBtn" data-assignment='עברית - גזרת חפ"נ וחפי"צ' aria-controls="bmSendPanel" aria-expanded="false">📤 שלחו למורה</button>
+  <button class="btn primary bm-send-btn" type="button" id="sendToTeacherBtn" data-assignment='עברית - גזרת חפ"נ' aria-controls="bmSendPanel" aria-expanded="false">📤 שלחו למורה</button>
   <button class="btn" id="printBtn">🖨️ הדפסה</button>
   <button class="btn danger" id="clearBtn">נקו את כל התשובות</button>
 </div>
@@ -762,7 +762,7 @@ updateCheckReadiness();
   var classEl = document.getElementById('studentClass');
   function updateSubmitLink(){
     var params = new URLSearchParams();
-    params.set('assignment', 'עברית - גזרת חפ"נ וחפי"צ');
+    params.set('assignment', 'עברית - גזרת חפ"נ');
     if(nameEl && nameEl.value.trim()) params.set('name', nameEl.value.trim());
     if(classEl && classEl.value.trim()) params.set('cls', classEl.value.trim());
     submitLink.href = 'submit.html?' + params.toString();
@@ -793,7 +793,7 @@ updateCheckReadiness();
     window.BeitMidrashDirectSubmit.send({
       studentName: nameInput.value.trim(),
       studentClass: classInput.value.trim(),
-      assignment: 'עברית - גזרת חפ"נ וחפי"צ',
+      assignment: 'עברית - גזרת חפ"נ',
       fields: textareas
     }).then(function(data){
       if(data && data.ok){
