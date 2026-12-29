@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר מלכים ב' — שאלות ותשובות לחזרה (פרקים כ&quot;ד-כ&quot;ה)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר מלכים ב'</a>
+  <span class="sep">›</span>
+  <a href="melachim-b-24-25.html">פרקים כ&quot;ד-כ&quot;ה</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 ספר מלכים ב' פרקים כ&quot;ד-כ&quot;ה — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="melachim-b-24-25.html">→ חזרה לדף העבודה - פרקים כ&quot;ד-כ&quot;ה</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר מלכים ב' · פרקים כ&quot;ד-כ&quot;ה · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "t1",
+    "name": "יהויכין - כניעה וגלות החרש והמסגר",
+    "icon": "🔨",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "בבל מגלה את השרים, גיבורי החיל, וה\"חרש והמסגר\", ומשאירה רק את \"דלת עם הארץ\". מה ההיגיון האסטרטגי בבחירה סלקטיבית זו?",
+        "בבל מנטרלת כל יכולת עתידית למרוד - הגליית ההנהגה, הכוח הצבאי, ויכולת ייצור נשק משאירה אוכלוסייה חסרת ארגון וזיון עצמי, בעוד \"דלת העם\" ממשיכה לעבד את הקרקע ולשלם מס."
+      ],
+      [
+        "גלות יהויכין מותירה את הגולים באי-ודאות: האם הקיום בבבל זמני, או שזהו שלב ראשון בגלות ארוכה? מדוע נשארה השאלה פתוחה?",
+        "בפועל נותרה ממלכת יהודה קיימת עם מקדש עומד, מה שמותיר פתח לתקווה לשיבה קרובה. רק בדיעבד, אחרי חורבן המקדש בימי צדקיהו, מתברר שזו הייתה רק תחנה ראשונה."
+      ]
+    ]
+  },
+  {
+    "key": "t2",
+    "name": "צדקיהו - מינויו ומרדו: סיבתיות כפולה",
+    "icon": "👑",
+    "color": "#3F6E66",
+    "qa": [
+      [
+        "הרד\"ק: ה' שם בלב צדקיהו שימרוד, כדי שימצא מלך בבל טענה להחריב את יהודה. כיצד מתקיימות יחד הרמה האלוקית והאנושית באותו אירוע?",
+        "מודל \"סיבתיות כפולה\": מבחינת צדקיהו זו החלטה מדינית אנושית לגמרי; מבחינת ההשגחה, בחירתו החופשית משתלבת בתכנית שכבר נועדה להביא לחורבן - אין כפייה, אך הבחירה משרתת תוכנית עליונה."
+      ]
+    ]
+  },
+  {
+    "key": "t3",
+    "name": "המצור והחורבן",
+    "icon": "🔥",
+    "color": "#7A4A73",
+    "qa": [
+      [
+        "חז\"ל קבעו את תענית ט' באב, אף שהכניסה למקדש הייתה כבר בז' באב. מדוע נקבע יום האבל דווקא ביום השרפה בפועל?",
+        "ט' באב מסמל את השלמת החורבן הבלתי הפיכה - שריפת המקדש עד תום. הכניסה בז' באב הותירה עדיין תקווה שהמבנה יינצל; רק ביום השרפה התממש האסון במלואו."
+      ],
+      [
+        "צדקיהו מגיע לבבל אך מעוור לפני כן, כך שראה את בניו נהרגים אך לא ראה את בבל - מגשים לכאורה שתי נבואות סותרות. מה מלמד יישוב הסתירה?",
+        "נבואות שנראות סותרות עשויות להתקיים במקביל בדיוק רב שאיש לא צפה. עיוורון צדקיהו הוא הפתרון היחיד שמאפשר גם שיבוא לבבל (ירמיהו: \"וּבָבֶל תָּבוֹא\") וגם שלא יראה אותה (יחזקאל: \"וְאוֹתָהּ לֹא יִרְאֶה\") - דיוק מוחלט של דבר הנבואה."
+      ]
+    ]
+  },
+  {
+    "key": "t4",
+    "name": "גלות שארית הפליטה ופתח התקווה",
+    "icon": "🌱",
+    "color": "#B0762B",
+    "qa": [
+      [
+        "רצח גדליה, שנעשה לכאורה \"למען ישראל\", מוביל לגלות שארית הפליטה עצמה. מה הטרגיות במעשה שהפך לתוצאה הפוכה ממטרתו?",
+        "ישמעאל בן נתניה ראה עצמו כמסלק שיתוף פעולה עם בבל, אך מעשהו מוציא מכלל אפשרות את ההזדמנות היחידה לקיום יהודי מינימלי בארץ - קנאות לא מחושבת הביאה לתוצאה ההפוכה."
+      ],
+      [
+        "ספר מלכים מסתיים במעמד כבוד ליהויכין הגולה, ולא בתיאור החורבן עצמו. מדוע בחר המחבר בסיום זה?",
+        "משמר את \"גחלת בית דוד\" - למרות החורבן, שושלת המלוכה לא נכחדה. פרט זה משמש כ\"פתח תקווה\" עדין המרמז שהסיפור אינו מסתיים בשפל, ושקיים בסיס לעתיד גאולה."
+      ]
+    ]
+  },
+  {
+    "key": "t5",
+    "name": "שאלות בגרות מהחוברת",
+    "icon": "📋",
+    "color": "#1E2761",
+    "qa": [
+      [
+        "עיינו בפרק כ\"ד. כתבו 3 דברים שעשו הבבלים בירושלים לאחר כניעת יהויכין.",
+        "לקחו את כל אוצרות בית ה' ובית המלך; קיצצו את כלי הזהב שעשה שלמה; הגלו לבבל את יהויכין ואת כל האליטה (שרים, גיבורי חיל, החרש והמסגר), והשאירו רק את דלת העם."
+      ],
+      [
+        "אילו שני מלכים הומלכו על ידי מלך גוי ושונה שמם?",
+        "אליקים - פרעה נכה מלך מצרים המליך אותו ושינה את שמו ליהויקים. מתניה - נבוכדנאצר מלך בבל המליך אותו ושינה את שמו לצדקיהו."
+      ],
+      [
+        "מה מלמד שינוי שמות המלכים בידי מלכים זרים על מעמד יהודה?",
+        "שהמלכים הזרים שולטים בה: יהודה איבדה את עצמאותה והפכה לממלכת חסות."
+      ],
+      [
+        "מה היה הגורם המדיני לתחילת המצור על ירושלים (פרק כ\"ה)?",
+        "מרד צדקיהו בנבוכדנאצר מלך בבל."
+      ],
+      [
+        "מהי הסיבה הרוחנית לחורבן ירושלים?",
+        "חטאי יהודה, ובייחוד חטאות מנשה - עבודה זרה ושפיכות דמים - ״ולא אבה ה׳ לסלח״."
+      ],
+      [
+        "מי נשארו בארץ לאחר החורבן?",
+        "דלת העם - הכורמים והיוגבים."
+      ],
+      [
+        "מי הופקד על הנשארים בארץ לאחר החורבן?",
+        "גדליה בן אחיקם, שמינה מלך בבל."
+      ],
+      [
+        "מי רצח את גדליה בן אחיקם?",
+        "ישמעאל בן נתניה."
+      ],
+      [
+        "כיצד הגיב העם לרצח גדליה?",
+        "העם פחד מנקמת בבל וברח למצרים."
+      ],
+      [
+        "מהם ארבעת הצומות זכר לחורבן, ולאיזה שלב בתהליך החורבן כל אחד מתייחס (בסדר כרונולוגי)?",
+        "עשרה בטבת - תחילת המצור. י\"ז בתמוז - פריצת החומות. ט' באב - שריפת המקדש. צום גדליה - רצח גדליה וגלות שארית הפליטה."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

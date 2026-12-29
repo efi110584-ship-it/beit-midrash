@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>נבואות ירמיהו — שאלות ותשובות לחזרה (פרק כ&quot;ח)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">נבואות ירמיהו</a>
+  <span class="sep">›</span>
+  <a href="yirmiyahu-28.html">פרק כ&quot;ח</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 נבואות ירמיהו פרק כ&quot;ח — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="yirmiyahu-28.html">→ חזרה לדף העבודה - פרק כ&quot;ח</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">נבואות ירמיהו · פרק כ&quot;ח · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "t1",
+    "name": "נבואת חנניה בן עזור",
+    "icon": "🗣️",
+    "color": "#8B4A34",
+    "qa": [
+      [
+        "המילה המנחה בפרק כ\"ח היא \"הנביא\". כמה פעמים מכונה חנניה בן עזור \"הנביא\"?",
+        "6 פעמים."
+      ],
+      [
+        "כמה פעמים מכונה ירמיהו \"הנביא\" בפרק כ\"ח?",
+        "6 פעמים."
+      ],
+      [
+        "כמה פעמים נוספות מופיע השורש נב\"א בפרק כ\"ח, שלא בקשר לחנניה ולירמיהו?",
+        "עוד 6 פעמים - בפסוקים ח'-ט'."
+      ],
+      [
+        "מה אפשר ללמוד מכך ששני הנביאים מכונים \"הנביא\" אותו מספר פעמים, והשורש נב\"א חוזר פעמים רבות?",
+        "הכתוב יוצר עמימות בכוונה: בתחילה הקורא והעם נדרשים לבחון בעצמם מי נביא האמת."
+      ],
+      [
+        "חנניה מנסה לדבר כמו נביא אמיתי. מה מראה על כך הביטוי \"כֹּה אָמַר ה' צְבָאוֹת אֱלֹהֵי יִשְׂרָאֵל\"?",
+        "הוא פותח בנוסחה נבואית מוסמכת."
+      ],
+      [
+        "חנניה מנסה לדבר כמו נביא אמיתי. מה מראה על כך הביטוי \"שָׁבַרְתִּי אֶת עֹל מֶלֶךְ בָּבֶל\"?",
+        "הוא משתמש בסמל העול שהביא ירמיהו, וטוען בשם ה' שעול בבל נשבר."
+      ],
+      [
+        "חנניה מנסה לדבר כמו נביא אמיתי. מה מראה על כך הביטוי \"כָּכָה אֶשְׁבֹּר... בְּעוֹד שְׁנָתַיִם יָמִים\"?",
+        "הוא נותן זמן מדויק - שנתיים - ועושה מעשה סמלי של שבירת המוטה."
+      ],
+      [
+        "חנניה מנסה לדבר כמו נביא אמיתי. מה מראה על כך הביטוי \"אֲנִי מֵשִׁיב\"?",
+        "הוא מבטיח בשם ה' להשיב את כלי המקדש, את יהויכין ואת כל הגולים, ומסיים ב\"נְאֻם ה'\"."
+      ]
+    ]
+  },
+  {
+    "key": "t2",
+    "name": "תגובת ירמיהו: נביא אמת ונביא שקר",
+    "icon": "⚖️",
+    "color": "#3E5A8C",
+    "qa": [
+      [
+        "מהי התגובה של ירמיהו (פסוק ו')?",
+        "ירמיהו עונה \"אָמֵן כֵּן יַעֲשֶׂה ה'\", ומביע משאלה שנבואת הנחמה תתקיים."
+      ],
+      [
+        "כיצד מסביר המלבי\"ם את תגובת ירמיהו?",
+        "לפי המלבי\"ם דבריו נאמרו בלשון כפולה, וירמיהו עצמו כיוון ללעוג: הכלים והגולה אכן ישובו - אבל אחרי שבעים שנה, לא בעוד שנתיים. הוא אינו מקבל את נבואת חנניה."
+      ],
+      [
+        "מדוע העם לא ידע בוודאות אם חנניה הוא נביא שקר? כתבו שתי סיבות.",
+        "אפשר לכתוב שתיים מאלה: 1. חנניה מתנבא בסגנון של נביא אמת. 2. חנניה לא שלל את נבואת ירמיהו, אלא \"בנה\" עליה. 3. המסקנה המעשית דומה לדברי ירמיהו: שניהם טוענים לא למרוד בבבל, וההבדל רק במספר שנות השעבוד - שנתיים או שבעים. 4. ירמיהו מעלה את האפשרות שחנניה קיבל נבואה מעודכנת יותר ממנו."
+      ],
+      [
+        "עיינו בספר דברים י\"ח, כ\"א-כ\"ב: מה אומרת התורה על אבחנה בין נביא אמת לנביא שקר?",
+        "אם נביא דיבר בשם ה' והדבר לא התקיים - ה' לא אמר אותו, והנביא דיבר בזדון."
+      ],
+      [
+        "איך אומר ירמיהו בפרק כ\"ח (פסוק ט') איך מבחינים בנביא אמת?",
+        "\"הַנָּבִיא אֲשֶׁר יִנָּבֵא לְשָׁלוֹם בְּבֹא דְּבַר הַנָּבִיא יִוָּדַע הַנָּבִיא אֲשֶׁר שְׁלָחוֹ ה' בֶּאֱמֶת\"."
+      ],
+      [
+        "לפי ירמיהו בפרק כ\"ח, במה נבחן נביא אמת?",
+        "נביא המנבא טובה נבחן בהתגשמותה, כי נבואה טובה אינה חוזרת."
+      ],
+      [
+        "מדוע על נבואתו של ירמיהו (נבואת פורענות) אי אפשר לומר שהוא נביא שקר, גם אם לא תתגשם?",
+        "נבואת פורענות עשויה להתבטל בעקבות תשובה, ולכן אם לא תתגשם אין זה מוכיח שהנביא נביא שקר."
+      ],
+      [
+        "איך רומז ירמיהו בפרק כ\"ח שנבואת פורענות אינה נבחנת בהתקיימותה?",
+        "ירמיהו מדגיש שרק נבואת שלום נבחנת בהתקיימותה (פסוק ט')."
+      ]
+    ]
+  },
+  {
+    "key": "t3",
+    "name": "שבירת המוטה והכרעת העימות",
+    "icon": "⛓️",
+    "color": "#3F6E66",
+    "qa": [
+      [
+        "דברי ירמיהו הם תגובה ישירה לנבואת חנניה. השוו בין דברי חנניה לבין דברי ירמיהו.",
+        "מול \"מוֹטֹת עֵץ שָׁבָרְתָּ\" נאמר \"וְעָשִׂיתָ תַחְתֵּיהֶן מֹטוֹת בַּרְזֶל\"; במקום שבירת עול בבל - \"עֹל בַּרְזֶל נָתַתִּי\", הכבדה; ובמקום \"בְּעוֹד שְׁנָתַיִם\" - \"הַשָּׁנָה אַתָּה מֵת\"."
+      ],
+      [
+        "מדוע היה דבר ה' לירמיהו אחרי שבירת המוטה חשוב מאוד?",
+        "דבר ה' הכריע בבירור שחנניה שקרן."
+      ],
+      [
+        "מה עושה ירמיהו בעקבות הנבואה שקיבל אחרי שבירת המוטה?",
+        "ירמיהו חוזר אל חנניה, מודיע לו שה' לא שלח אותו, ומנבא את מותו."
+      ],
+      [
+        "הכתוב מציין שנבואת האמת של ירמיהו התגשמה כפי שהבטיח. כתבו את התגשמות נבואתו.",
+        "\"וַיָּמָת חֲנַנְיָה הַנָּבִיא בַּשָּׁנָה הַהִיא בַּחֹדֶשׁ הַשְּׁבִיעִי\"."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

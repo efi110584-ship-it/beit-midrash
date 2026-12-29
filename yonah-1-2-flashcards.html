@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="flashcards">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר יונה — כרטיסיות לחזרה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר יונה</a>
+  <span class="sep">›</span>
+  <a href="yonah-1-2.html">פרקים א׳-ב׳</a>
+  <span class="sep">›</span>
+  <span class="current">כרטיסיות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>🗂️ ספר יונה (פרקים א׳-ב׳) — כרטיסיות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="yonah-1-2.html">→ חזרה לדף העבודה - פרקים א׳-ב׳</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר יונה · פרקים א׳-ב׳ · כרטיסיות לחזרה</footer>
+
+<script>
+const TOPICS = [
+{ key:"s1", name:"הרקע והשליחות", icon:"📯", color:"#3F6E66",
+  qa:[
+    ["מי היה יונה, ומאיפה הוא בא?",
+     "יונה בן אמיתי, נביא מהעיר גת החפר, שפעל בתקופת המלך ירבעם בן יואש."],
+    ["לאן ה' שולח את יונה, ולמה?",
+     "לנינווה, עיר גדולה של גויים, כי \"עלתה רעתם\" - המעשים הרעים שלה הגיעו לשיא."],
+    ["מה עושה יונה במקום למלא את השליחות?",
+     "הוא בורח בכיוון ההפוך - יורד ליפו ועולה על ספינה לתרשיש."],
+    ["האם באמת אפשר לברוח מה'?",
+     "לא. יונה חשב (לפי רד\"ק) שמחוץ לארץ ישראל לא תשרה עליו נבואה - ולכן ניסה לברוח לשם."],
+  ]
+},
+{ key:"s2", name:"למה יונה ברח? - כמה הסברים", icon:"💭", color:"#1E2761",
+  qa:[
+    ["מה ההסבר של רד\"ק לבריחת יונה?",
+     "הוא חשש שאנשי נינווה יחזרו בתשובה מהר, וזה יגרום שעם ישראל ייראה גרוע בהשוואה אליהם."],
+    ["מה ההסבר של אברבנאל לבריחת יונה?",
+     "הוא חשש שאם יציל את אשור (נינווה) עכשיו, היא תתחזק ובעתיד תחריב את ממלכת ישראל."],
+    ["איך מסביר רבי נתן את מעשה יונה?",
+     "לזכותו: הוא היה מוכן למסור את נפשו למען עם ישראל, כמו האבות והנביאים."],
+    ["איך מסבירים חכמים את מעשה יונה?",
+     "בביקורת: הוא דאג לכבוד עם ישראל (\"הבן\") יותר משדאג לכבוד ה' (\"האב\")."],
+  ]
+},
+{ key:"s3", name:"בסערה - יונה מול המלחים", icon:"⛵", color:"#8B4A34",
+  qa:[
+    ["מה קורה בספינה כשיונה בורח?",
+     "מתחוללת סערה גדולה בים, שמאיימת לטבוע את הספינה."],
+    ["איך המלחים מגלים שיונה אשם בסערה?",
+     "הם מפילים גורל, והגורל נופל על יונה."],
+    ["מה עושים המלחים לפני שהם משליכים את יונה לים?",
+     "מנסים כל דרך אחרת: זורקים את המטען, מנסים לחתור בחזרה ליבשה, ורק בסוף מטילים אותו בהדרגה."],
+    ["מה קורה לים אחרי שיונה מושלך אליו?",
+     "הים נרגע מיד - והמלחים יראים מה' יראה גדולה, זובחים זבח ונודרים נדרים."],
+  ]
+},
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

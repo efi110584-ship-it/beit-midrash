@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>נבואות ירמיהו — שאלות ותשובות לחזרה (פרק ל&quot;א (פס' א'-י&quot;ט))</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">נבואות ירמיהו</a>
+  <span class="sep">›</span>
+  <a href="yirmiyahu-31.html">פרק ל&quot;א (פס' א'-י&quot;ט)</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 נבואות ירמיהו פרק ל&quot;א (פס' א'-י&quot;ט) — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="yirmiyahu-31.html">→ חזרה לדף העבודה - פרק ל&quot;א (פס' א'-י&quot;ט)</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">נבואות ירמיהו · פרק ל&quot;א (פס' א'-י&quot;ט) · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "t1",
+    "name": "הקדמה ואהבת ה' לישראל",
+    "icon": "💛",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "מצאו בפרק ל\"א ביטוי לשמחה.",
+        "\"וְיָצָאת בִּמְחוֹל מְשַׂחֲקִים\", \"רָנּוּ לְיַעֲקֹב שִׂמְחָה\"."
+      ],
+      [
+        "מצאו בפרק ל\"א ביטוי לכאב ולצער.",
+        "\"בִּבְכִי יָבֹאוּ\", \"רָחֵל מְבַכָּה עַל בָּנֶיהָ\"."
+      ],
+      [
+        "מצאו בפרק ל\"א ביטוי לאהבה ולרחמים.",
+        "\"וְאַהֲבַת עוֹלָם אֲהַבְתִּיךְ\", \"רַחֵם אֲרַחֲמֶנּוּ\"."
+      ],
+      [
+        "יש בנבואה רמזים לכך שהיא נאמרה לממלכת ישראל, שגלתה כ-140 שנה לפני גלות יהודה. מצאו שלושה רמזים כאלה.",
+        "\"בְּתוּלַת יִשְׂרָאֵל\", \"בְּהָרֵי שֹׁמְרוֹן\", \"בְּהַר אֶפְרָיִם\", \"וְאֶפְרַיִם בְּכֹרִי הוּא\", \"רָחֵל\" - אם יוסף ואפרים."
+      ],
+      [
+        "מדוע חשוב לנביא לומר לממלכת יהודה נבואת גאולה על ממלכת ישראל?",
+        "כדי שיהודה, ערב החורבן, לא תיפול לייאוש: אם ה' גואל גם את ישראל שגלו מזמן - החורבן אינו סוף הברית והאהבה, ואחריו תבוא גאולה."
+      ],
+      [
+        "בדו-שיח על אהבת ה' לעמו: מה אומר הקב\"ה (\"מָצָא חֵן בַּמִּדְבָּר\")?",
+        "אהבתי אתכם כבר ביציאת מצרים."
+      ],
+      [
+        "בדו-שיח על אהבת ה' לעמו: מה עונה כנסת ישראל (\"מֵרָחוֹק ה' נִרְאָה לִי\")?",
+        "זה היה מזמן, ועכשיו ה' מסתיר פניו בגלות."
+      ],
+      [
+        "בדו-שיח על אהבת ה' לעמו: מה משיב הקב\"ה (\"וְאַהֲבַת עוֹלָם אֲהַבְתִּיךְ\")?",
+        "אהבתי אינה לפי שעה אלא לעולם, ולכן אבנה אותך מחדש."
+      ],
+      [
+        "אילו ביטויים של אהבת ה' לישראל נזכרים גם בהמשך הפרק? (פסוקים ח', ט', י\"ט)",
+        "פסוק ח': \"כִּי הָיִיתִי לְיִשְׂרָאֵל לְאָב וְאֶפְרַיִם בְּכֹרִי הוּא\". פסוק ט': \"וּשְׁמָרוֹ כְּרֹעֶה עֶדְרוֹ\". פסוק י\"ט: \"הֲבֵן יַקִּיר לִי אֶפְרַיִם... רַחֵם אֲרַחֲמֶנּוּ\"."
+      ],
+      [
+        "\"נָטְעוּ נֹטְעִים וְחִלֵּלוּ\" (פסוק ד'). מה משמעות ההבטחה שיחללו כרמיהם?",
+        "מי שנטע יגיע לשנה הרביעית ויאכל מן הפרי - סימן לשקט ולישיבה יציבה בארץ לאורך שנים."
+      ],
+      [
+        "איך מתקשר \"נָטְעוּ נֹטְעִים וְחִלֵּלוּ\" לדיני מלחמה שלמדנו?",
+        "בדיני מלחמה מחזירים מן הצבא את \"מִי הָאִישׁ אֲשֶׁר נָטַע כֶּרֶם וְלֹא חִלְּלוֹ\" (דברים כ', ו')."
+      ]
+    ]
+  },
+  {
+    "key": "t2",
+    "name": "קיבוץ גלויות ומהפך רגשי",
+    "icon": "🎶",
+    "color": "#3E5A8C",
+    "qa": [
+      [
+        "הביאו ציטוט מפסוקים ו'-ח' שבו מבטיח הקב\"ה את קיבוץ הגלויות.",
+        "\"הִנְנִי מֵבִיא אוֹתָם מֵאֶרֶץ צָפוֹן וְקִבַּצְתִּים מִיַּרְכְּתֵי אָרֶץ\"."
+      ],
+      [
+        "הביאו ציטוט מפסוקים ט'-י\"ג שבו מבטיח הקב\"ה מהפך רגשי.",
+        "\"וְהָפַכְתִּי אֶבְלָם לְשָׂשׂוֹן וְנִחַמְתִּים וְשִׂמַּחְתִּים מִיגוֹנָם\"."
+      ],
+      [
+        "הביאו ציטוט: על רקע מה יתרחש המהפך הרגשי? (פסוקים י'-י\"א)",
+        "\"כִּי פָדָה ה' אֶת יַעֲקֹב וּגְאָלוֹ מִיַּד חָזָק מִמֶּנּוּ\", ושפע \"דָּגָן... תִּירֹשׁ... יִצְהָר\"."
+      ],
+      [
+        "הביאו ציטוט: במקום רגשות הצער והאבל יבואו רגשות שמחה (פסוק י\"ב).",
+        "\"אָז תִּשְׂמַח בְּתוּלָה בְּמָחוֹל\"."
+      ],
+      [
+        "הביאו ציטוט: גאולת ישראל היא חלק מתיקון כל העולם (פסוקים ו', ט').",
+        "\"וְצַהֲלוּ בְּרֹאשׁ הַגּוֹיִם\", \"שִׁמְעוּ דְבַר ה' גּוֹיִם\"."
+      ]
+    ]
+  },
+  {
+    "key": "t3",
+    "name": "בכי ותקווה",
+    "icon": "😭",
+    "color": "#3F6E66",
+    "qa": [
+      [
+        "מי בוכה בפסוק י\"ד? יש המפרשים שכל הפסוק מוסב על קול בכייה של רחל אמנו, ויש המפרשים את הקול כבכיים של היוצאים לגלות, שעברו דרך העיר רמה בדרכם לבבל. סכמו את שני הפירושים.",
+        "א. רחל אמנו בוכה על בניה שגלו. ב. הגולים בוכים כשהם עוברים ברמה בדרכם לבבל - \"מִן הָרָמָה... הַמֻּגְלִים בָּבֶלָה\" (ירמיהו מ', א')."
+      ],
+      [
+        "לפי שד\"ל, מהי הפעולה שעשתה רחל, שבזכותה ישובו הבנים לארץ?",
+        "הבכי והנהי של רחל על בניה - הבכי עצמו הוא הפעולה שיש עליה שכר."
+      ],
+      [
+        "לפי רש\"י, מהי הפעולה שעשתה רחל, שבזכותה ישובו הבנים לארץ?",
+        "רחל מסרה את סימניה ללאה אחותה ושתקה מתוך רחמים. בזכות זה היא מלמדת סנגוריה על ישראל: אם היא ויתרה - ה', שרחמיו מרובים, ימחל לבניו."
+      ]
+    ]
+  },
+  {
+    "key": "t4",
+    "name": "קבלת תשובת אפרים",
+    "icon": "🤲",
+    "color": "#B0762B",
+    "qa": [
+      [
+        "בדו-שיח בין ה' לאפרים: צטטו את המילים שמראות שה' שומע על סבלו של אפרים.",
+        "\"שָׁמוֹעַ שָׁמַעְתִּי אֶפְרַיִם מִתְנוֹדֵד\"."
+      ],
+      [
+        "בדו-שיח בין ה' לאפרים: צטטו את המילים שבהן אפרים מביע צער וחרטה על חטאיו.",
+        "\"כִּי אַחֲרֵי שׁוּבִי נִחַמְתִּי... בֹּשְׁתִּי וְגַם נִכְלַמְתִּי\"."
+      ],
+      [
+        "בדו-שיח בין ה' לאפרים: צטטו את תגובתו הנרגשת של הקב\"ה.",
+        "\"עַל כֵּן הָמוּ מֵעַי לוֹ רַחֵם אֲרַחֲמֶנּוּ\"."
+      ],
+      [
+        "לפי ר' יוסף קרא, מדוע ענה ה' לאפרים למרות מעשיו הרעים בעבר?",
+        "לא בזכות העבר - אפרים חטא והחטיא את ישראל יותר מכל השבטים - אלא בזכות התשובה: \"על אשר הוא מתנחם ושב מפשעו\"."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר מלכים ב' — שאלות ותשובות לחזרה (פרק כ&quot;א)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר מלכים ב'</a>
+  <span class="sep">›</span>
+  <a href="melachim-b-21.html">פרק כ&quot;א</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 ספר מלכים ב' פרק כ&quot;א — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="melachim-b-21.html">→ חזרה לדף העבודה - פרק כ&quot;א</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר מלכים ב' · פרק כ&quot;א · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "t1",
+    "name": "התרחקות מנשה מדרך ה'",
+    "icon": "🗿",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "תיאור חטאי מנשה מתקדם בהדרגה ממרחק (במות) אל מרכז הקדושה (ההיכל). מדוע בחר הכתוב להציג את החטא כתהליך מדורג?",
+        "ההדרגתיות ממחישה כיצד חטא ש\"התחיל בשוליים\" הלך והחריף עד שחדר ללב הקודש. עבודה זרה אינה נעצרת מעצמה, אלא נוטה להתפשט ולהעמיק אם לא עוצרים אותה."
+      ],
+      [
+        "רלב\"ג משווה בין מנשה לאיזבל שהרגה את נביאי ה'. האם קיים קשר בין עבודה זרה לשפיכות דמים, או שני חטאים נפרדים?",
+        "קשר עמוק: מי שמאמץ עבודה זרה חייב לחסל את הקול הנבואי המזכיר לו את האמת. מי שוויתר על קדושת ה' מוכן גם לוותר על קדושת חיי האדם - ולכן שני החטאים מופיעים תמיד יחד."
+      ]
+    ]
+  },
+  {
+    "key": "t2",
+    "name": "חתימת גורל ממלכת יהודה וירושלים",
+    "icon": "⚖️",
+    "color": "#3F6E66",
+    "qa": [
+      [
+        "הנבואה משתמשת בדימויי \"קו\" (בנייה) ו\"מחיית צלחת\" (אכילה) לתיאור חורבן. מה היתרון בדימויים פשוטים ומוכרים?",
+        "דימויים מעולם היום-יום הופכים את הנבואה למובנת וממשית. \"קו המשקולת\" מבטיח דיוק מוחלט בין גורל ירושלים לשומרון; \"מחיית הצלחת\" מבטאת ריקון סופי, לא הרס חלקי."
+      ],
+      [
+        "הנבואה משווה במפורש בין גורל יהודה לגורל שומרון שכבר חרבה. מה משמעות ההשוואה?",
+        "תושבי יהודה התנחמו בכך שממלכתם שונה מישראל החוטאת. ההשוואה מנפצת אשליה זו: גם ירושלים אינה חסינה מדין אם היא הולכת באותה דרך."
+      ]
+    ]
+  },
+  {
+    "key": "t3",
+    "name": "מקורות נוספים וסיכום",
+    "icon": "📜",
+    "color": "#7A4A73",
+    "qa": [
+      [
+        "פסוקים מאוחרים יותר עדיין מזכירים את \"חַטֹּאת מְנַשֶּׁה\" כגורם לחורבן, אף שלפי דברי הימים מנשה שב בתשובה. מדוע נותר עונש החורבן בעינו?",
+        "תשובתו האישית יכולה לכפר על חטאו הפרטי, אך אינה מבטלת את ההשפעה המצטברת של 55 שנות עבודה זרה על העם - דור שלם התחנך על ערכים מעוותים, ונזק זה ממשיך לפעול."
+      ],
+      [
+        "אמון בנו של מנשה מולך רק שנתיים ונרצח במרד. מה ההבדל בין תיאורו הקצר לתיאור הארוך של מנשה?",
+        "תיאור מנשה ארוך כי הוא החוטא המכריע והמייסד. תיאור אמון קצר כי הוא רק ממשיך דרך קיימת - וסופו האלים מרמז שגם במערכת המושחתת כבר מתערערת היציבות."
+      ]
+    ]
+  },
+  {
+    "key": "t4",
+    "name": "שאלות בגרות מהחוברת",
+    "icon": "📋",
+    "color": "#1E2761",
+    "qa": [
+      [
+        "מהו חטאו העיקרי של מנשה (פרק כ\"א)?",
+        "עבודה זרה: בנה במות ומזבחות לבעל ולצבא השמים, העביר את בנו באש והכניס פסל אשרה למקדש."
+      ],
+      [
+        "ציינו שני דברים המראים את חומרת חטאו של מנשה.",
+        "העבודה הזרה חדרה עד חצרות המקדש וההיכל, ומנשה החטיא את העם יותר מן הגויים שה׳ השמיד מפני ישראל."
+      ],
+      [
+        "מהו החטא הנוסף של מנשה שמוזכר בפסוק ט\"ז?",
+        "שפיכות דמים: ״וגם דם נקי שפך מנשה הרבה מאד״."
+      ],
+      [
+        "\"ונטיתי על ירושלם את קו שומרון ואת משקלת בית אחאב\" (פס' י\"ג) - מהי משמעות ההשוואה?",
+        "ה' ימדוד את ירושלים באותה מידה מדויקת שבה נמדדה שומרון וחרבה - גזר הדין על ירושלים ודאי וזהה."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

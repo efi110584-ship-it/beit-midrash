@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר מלכים ב' — שאלות ותשובות לחזרה (פרקים כ&quot;ב-כ&quot;ג)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר מלכים ב'</a>
+  <span class="sep">›</span>
+  <a href="melachim-b-22-23.html">פרקים כ&quot;ב-כ&quot;ג</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 ספר מלכים ב' פרקים כ&quot;ב-כ&quot;ג — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="melachim-b-22-23.html">→ חזרה לדף העבודה - פרקים כ&quot;ב-כ&quot;ג</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר מלכים ב' · פרקים כ&quot;ב-כ&quot;ג · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "t1",
+    "name": "חיזוק בדק הבית ומציאת ספר התורה",
+    "icon": "📖",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "הכסף לתיקון המקדש נמסר לעושי המלאכה \"בֶאֱמוּנָה\" ללא בדיקת חשבונות. מה מלמד זה על מצב הרוח הציבורי בתחילת מלכות יאשיהו?",
+        "האמון הציבורי מלמד שכבר בשלב מוקדם הצליח יאשיהו לשקם תקינות ואמון ציבורי, חרף דור ארוך של שחיתות. סימן ראשון לכך שהעם מזהה בו מנהיג אמין השונה מקודמיו."
+      ],
+      [
+        "לפי המלבי\"ם, ספר התורה נגנז בימי מנשה וגלול לפסוק המרמז על גלות. מה משמעות התגלותו דווקא בימי יאשיהו הצדיק?",
+        "גילוי הספר בזמן זה כמעט סמלי: התורה שהוסתרה מפני חילול נחשפת שוב לעיני מלך הראוי לקבלה ברצינות. הבחירה בפסוק המבשר גלות מדגישה שהתגלותו נועדה לתת ליאשיהו את הדחיפות לפעול."
+      ]
+    ]
+  },
+  {
+    "key": "t2",
+    "name": "ההליכה לחולדה הנביאה",
+    "icon": "🔮",
+    "color": "#3F6E66",
+    "qa": [
+      [
+        "חולדה מאשרת את חתימת גורל ירושלים אך דוחה את מימושו לאחר ימי יאשיהו, בזכות ענוותנותו. מה מלמד זה על היחס בין צדיק יחיד לגורל לאומי?",
+        "גזרה לאומית חמורה, גם כשנחתמה עקרונית, יכולה להידחות בזכות מעשי מנהיג צדיק - אך הדחייה זמנית ואינה מבטלת את הגזרה. יאשיהו זוכה שלא לחזות בחורבן, אך גורל העם אינו משתנה."
+      ]
+    ]
+  },
+  {
+    "key": "t3",
+    "name": "מעשי יאשיהו לתיקון המצב הדתי",
+    "icon": "🕎",
+    "color": "#7A4A73",
+    "qa": [
+      [
+        "לפי רש\"י, פסח יאשיהו כלל היקף משתתפים חסר תקדים, כולל אולי צאצאי עשרת השבטים. מדוע חשוב להדגיש דווקא את האחדות הלאומית?",
+        "מלמד שהתיקון הדתי לא הצטמצם לפולחן בלבד, אלא ביקש לרפא גם את הפיצול הלאומי מאז התפלגות הממלכה. אחדות בעבודת ה' ואחדות לאומית הן שתי פנים של אותה תשובה."
+      ],
+      [
+        "יאשיהו משמיד עבודה זרה גם בשטחי ממלכת ישראל לשעבר, מעבר לגבולות יהודה. מה מלמד זה על תפיסת תפקידו?",
+        "רואה עצמו אחראי על כלל עם ישראל, לא רק על יהודה הפורמלית. מנצל היחלשות אשור כדי לממש חזון של אחדות דתית-לאומית שחצתה את הגבולות שנוצרו מפילוג הממלכה."
+      ]
+    ]
+  },
+  {
+    "key": "t4",
+    "name": "סופו של יאשיהו",
+    "icon": "⚔️",
+    "color": "#B0762B",
+    "qa": [
+      [
+        "יאשיהו מתואר כמלך המושלם ביותר, ובכל זאת מת טרם זמנו בקרב מגידו. כיצד ניתן להבין את הפער בין צדקתו למותו, לאור נבואת חולדה?",
+        "חולדה הבטיחה רק שלא יראה את חורבן ירושלים - לא הבטיחה חיים ארוכים. מותו בקרב מגשים בדיוק את ההבטחה: נאסף בטרם עת אך בטרם הרעה הגדולה - אין כאן סתירה לצדקתו."
+      ],
+      [
+        "מותו הפתאומי של יאשיהו מסמן את סוף עצמאות יהודה ותחילת שעבודה למצרים ואז לבבל. כיצד משמש מותו כנקודת מפנה היסטורית?",
+        "יאשיהו היה המנהיג האחרון ששילב עצמאות מדינית עם תיקון דתי. מותו חושף שהיציבות הייתה תלויה בו אישית - ללא המשך שלטונו נגררת הממלכה במהירות לתלות במעצמות עד חורבנה."
+      ]
+    ]
+  },
+  {
+    "key": "t5",
+    "name": "שאלות בגרות מהחוברת",
+    "icon": "📋",
+    "color": "#1E2761",
+    "qa": [
+      [
+        "מהי הפעולה שציווה עליה יאשיהו בפרק כ\"ב, פסוקים ג'-ז'?",
+        "לחזק ולתקן את בדק בית המקדש: לאסוף את הכסף מהעם ולמסור אותו לעושי המלאכה."
+      ],
+      [
+        "מה התגלה בעקבות תיקון בדק הבית בימי יאשיהו?",
+        "ספר התורה, שנמצא בבית ה׳."
+      ],
+      [
+        "מה ניבאה חולדה הנביאה על עתיד ירושלים?",
+        "הגזרה תתקיים: הרעה והחורבן יבואו על ירושלים."
+      ],
+      [
+        "מה ניבאה חולדה הנביאה על עתיד יאשיהו?",
+        "יאשיהו ייאסף אל קברו בשלום, ולא יראה את הרעה."
+      ],
+      [
+        "מה הנימוק של חולדה לכך שיאשיהו לא יראה את החורבן?",
+        "לבו היה רך והוא נכנע לפני ה׳: קרע את בגדיו ובכה כששמע את דברי התורה (״יען רך לבבך ותכנע מפני ה׳״)."
+      ],
+      [
+        "מה הייתה מטרת השליחות שהטיל יאשיהו על שפן הסופר (פרק כ\"ב, ג'-ז')?",
+        "לקבל את הכסף שנאסף במקדש ולהעביר אותו לעושי המלאכה, לתיקון בדק הבית."
+      ],
+      [
+        "מדוע קרע יאשיהו את בגדיו (פרק כ\"ב, י\"א-י\"ג)?",
+        "כשהבין מספר התורה שהעם לא קיים את דברי התורה, ושקללות הברית עלולות להתגשם."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

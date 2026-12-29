@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר ישעיהו — שאלות ותשובות לחזרה (פרק ה׳)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר ישעיהו</a>
+  <span class="sep">›</span>
+  <a href="yeshayahu-5.html">פרק ה׳</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 ספר ישעיהו פרק ה׳ — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="yeshayahu-5.html">→ חזרה לדף העבודה - פרק ה׳</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר ישעיהו · פרק ה׳ · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "s1",
+    "name": "משל הכרם - משל על דרך המשפט",
+    "icon": "🍇",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "מהו ״משל על דרך המשפט״?",
+        "משל שעוסק בהפרת חוק ובדרישה למשפט: המאזין מתבקש לשפוט, וחושב שמדובר באחרים - עד שמתגלה שהוא עצמו הנאשם."
+      ],
+      [
+        "מתי מבינים המאזינים ששירת הכרם היא משל ולא סיפור שקרה?",
+        "בפסוק ו׳: ״ועל העבים אצוה מהמטיר עליו מטר״ - רק ה׳ יכול לצוות על העננים, ולכן בעל הכרם הוא ה׳."
+      ],
+      [
+        "מדוע הצגת התוכחה כמשפט מעצימה אותה?",
+        "משפט נגמר בגזר דין, ואין בו אפשרות לתיקון - בניגוד לתוכחה רגילה, שבה הנביא מצפה שהעם יחזור בתשובה."
+      ],
+      [
+        "האם הנביא באמת מצפה שהעם ישפוט בין ה' לכרמו?",
+        "לא. זו בקשה רטורית, ולכן העם גם אינו עונה."
+      ],
+      [
+        "אילו פעולות עשה בעל הכרם בכרמו (פסוקים א'-ב')?",
+        "נטע אותו ״בקרן בן שמן״, ״ויעזקהו ויסקלהו״, נטע ״שרק״ (גפן משובחת), בנה מגדל וחצב יקב."
+      ],
+      [
+        "מה מלמדות הפעולות שעשה בעל הכרם בכרמו?",
+        "שהשקיע הרבה בהגנה ובטיפוח, ולכן הייתה לו ציפייה מוצדקת להצלחה."
+      ],
+      [
+        "מה הייתה התוצאה של עבודת בעל הכרם?",
+        "״ויעש באשים״ - פירות גרועים."
+      ]
+    ]
+  },
+  {
+    "key": "s2",
+    "name": "עונש הכרם",
+    "icon": "⚖️",
+    "color": "#8B4A34",
+    "qa": [
+      [
+        "מה יעשה בעל הכרם לכרמו (פסוקים ה'-ו')?",
+        "יסיר את ההגנות (״הסר משוכתו... פרץ גדרו״), לא יטפל בו (״לא יזמר ולא יעדר״), ו״על העבים אצוה מהמטיר עליו מטר״."
+      ],
+      [
+        "כיצד בא לידי ביטוי העיקרון ״מידה כנגד מידה״ בעונש הכרם?",
+        "כל מה שבעל הכרם השקיע - הגדר, הסיקול, הטיפוח - נלקח בחזרה."
+      ]
+    ]
+  },
+  {
+    "key": "s3",
+    "name": "הנמשל - אכזבת ה' מעמו",
+    "icon": "💔",
+    "color": "#7A4A73",
+    "qa": [
+      [
+        "מיהו הכרם בנמשל?",
+        "עם ישראל: ״כי כרם ה׳ צבאות בית ישראל ואיש יהודה״."
+      ],
+      [
+        "מיהו הידיד בעל הכרם בנמשל?",
+        "הקב״ה. פעולות הטיפוח הן הפעולות שה׳ עשה למען עמו."
+      ],
+      [
+        "השוו בין פרק א', פסוק ב', לפרק ה', פסוק ד'. מה משותף לשני הפסוקים?",
+        "בשניהם ה' השקיע וציפה שמעשה ידיו יצליח - \"בָּנִים גִּדַּלְתִּי וְרוֹמַמְתִּי\", \"מַה לַּעֲשׂוֹת עוֹד לְכַרְמִי\" - אך תוחלתו נכזבה: \"וְהֵם פָּשְׁעוּ בִי\", \"וַיַּעַשׂ בְּאֻשִׁים\". זה מעצים את כפיות הטובה של ישראל כלפי ה'."
+      ],
+      [
+        "מה מיוחד בזוגות המילים ״משפט / משפח״ ו״צדקה / צעקה״?",
+        "בכל זוג הוחלפה אות אחת בלבד - והמשמעות התהפכה מהציפייה לטוב אל הבחירה ברע."
+      ],
+      [
+        "מה מבטאת המילה ״והנה״ שחוזרת פעמיים בפסוק ז'?",
+        "הפתעה מהבחירה הרעה, וממחישה את גודל האכזבה."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>נבואות יחזקאל — שאלות ותשובות לחזרה (פרקים ל&quot;ו-ל&quot;ז)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">נבואות יחזקאל</a>
+  <span class="sep">›</span>
+  <a href="yechezkel-36-37.html">פרקים ל&quot;ו-ל&quot;ז</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 נבואות יחזקאל פרקים ל&quot;ו-ל&quot;ז — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="yechezkel-36-37.html">→ חזרה לדף העבודה - פרקים ל&quot;ו-ל&quot;ז</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">נבואות יחזקאל · פרקים ל&quot;ו-ל&quot;ז · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "t1",
+    "name": "נבואת הגאולה על הרי ישראל",
+    "icon": "🏞️",
+    "color": "#4F7A3A",
+    "qa": [
+      [
+        "את מה מסמלים הרי ישראל בנבואת יחזקאל?",
+        "את ארץ ישראל השוממה, ואת מקומה בתחיית העם."
+      ],
+      [
+        "כיצד מתוארים הרי ישראל בדברי האויב (ל\"ו, ב')?",
+        "״במות עולם״."
+      ],
+      [
+        "צטטו את מילות הלעג של הגויים על הרי ישראל.",
+        "״האח, ובמות עולם למורשה היתה לנו״."
+      ],
+      [
+        "לפי רש\"י, אילו שני תקדימים היסטוריים יצרו לארץ שם של ״אכלת אדם״?",
+        "האמוריים, וגם היהודים - תושבי הארץ כלו בה."
+      ],
+      [
+        "מדוע הושמדו יושבי הארץ בתקדימים שמביא רש\"י?",
+        "בגלל חטאיהם."
+      ],
+      [
+        "מה המסר של יחזקאל על ״ארץ אכלת אדם״?",
+        "הארץ אינה ״אוכלת אדם״ מעצמה: החטא גורם לעונש, ובעת התיקון היא לא תשכל עוד את בניה."
+      ],
+      [
+        "לפי הרב יגאל אריאל, מהו חטא הגויים בנבואה על הרי ישראל?",
+        "הם לעגו, בזזו וניסו לרשת את הארץ ״בשמחת כל לבב בשאט נפש״."
+      ],
+      [
+        "לפי הרב יגאל אריאל, מהו עונשם של הגויים, ומדוע הוא מידה כנגד מידה?",
+        "״המה כלמתם ישאו״: הם גרמו לישראל לשאת כלימה - ולכן הם עצמם יישאו כלימה."
+      ],
+      [
+        "אילו הבטחות על הרי ישראל יש בפסוקים ח'-י\"ב?",
+        "ההרים יתנו ענף ופרי; הערים ייושבו והחורבות ייבנו; ירבו אדם ובהמה; הארץ תיעבד ולא תשכל עוד את בניה."
+      ],
+      [
+        "בין הבטחת יחזקאל לימינו: מהו הסימן של הגאולה?",
+        "הסימן לגאולה הוא שארץ ישראל נותנת את פירותיה בעין יפה."
+      ],
+      [
+        "מדוע דווקא זה מסמל את הגאולה?",
+        "פריחת הארץ מוכיחה שבניה קרבו לשוב, ושהקשר החי בין העם לארצו מתחדש."
+      ]
+    ]
+  },
+  {
+    "key": "t2",
+    "name": "חזון העצמות היבשות",
+    "icon": "💀",
+    "color": "#5B5A7A",
+    "qa": [
+      [
+        "בתחילת הנבואה הנביא סוקר את העצמות שבבקעה. מהם שני המצבים (המקומות) שבהם הנביא עושה זאת?",
+        "הנביא מובא לתוך הבקעה (\"וַיְנִיחֵנִי בְּתוֹךְ הַבִּקְעָה\"), ומסובב סביב העצמות (\"וְהֶעֱבִירַנִי עֲלֵיהֶם סָבִיב סָבִיב\") - כדי להמחיש את גודל האסון, עומקו וחוסר האפשרות האנושית לתקן."
+      ],
+      [
+        "צטטו את המילים המתארות את גודל האסון בחזון העצמות היבשות.",
+        "״רבות מאד״ - העצמות הרבות מציינות את היקף החורבן."
+      ],
+      [
+        "צטטו את המילים המתארות את עומק האסון בחזון העצמות היבשות.",
+        "״יבשות מאד״ - עבר זמן רב, ואין בהן שום סימן חיים."
+      ],
+      [
+        "מהי תשובת יחזקאל לשאלה ״התחיינה העצמות האלה?״",
+        "״אדני ה׳ אתה ידעת״."
+      ],
+      [
+        "מה פירוש תשובת יחזקאל ״אדני ה׳ אתה ידעת״?",
+        "מבחינה אנושית אין תקווה, אבל יכולת ה׳ בלתי מוגבלת, והוא לבדו יודע אם יחיו."
+      ],
+      [
+        "מה משמעות שני שמות ה' שבתשובת יחזקאל (״אדני ה׳״)?",
+        "לפי מידת הדין (אלהים) - אין לעצמות תקווה. במידת הרחמים (שם הוי״ה) - הכול אפשרי, וההכרעה בידי ה׳."
+      ],
+      [
+        "חלקו את שלוש הדעות לשתי קבוצות, ונמקו את החלוקה.",
+        "קבוצה א': רבי יהודה - משל בלבד. קבוצה ב': רבי אליעזר ורבי אליעזר בנו של רבי יוסי הגלילי - תחייה ממשית; הם חלוקים אם המתים שבו ומתו, או עלו לארץ והקימו משפחות."
+      ]
+    ]
+  },
+  {
+    "key": "t3",
+    "name": "פשר החזון: ייאוש הגולים והרוח",
+    "icon": "🌬️",
+    "color": "#3E5A8C",
+    "qa": [
+      [
+        "על פי מזמור זה (תהלים קל\"ז), מה אתם למדים על האווירה ששררה בקרב הגולים בבבל?",
+        "בקרב גולי בבל שררו אבל, געגוע לציון, השפלה, וחוסר יכולת לשיר את שיר ה' על אדמת נכר."
+      ],
+      [
+        "לאן הובילה אותם תחושה זו, על פי הפסוק (יחזקאל כ', ל\"ב)?",
+        "הייאוש הוביל למחשבה להיטמע בגויים ולעבוד עץ ואבן (\"נִהְיֶה כַגּוֹיִם... לְשָׁרֵת עֵץ וָאָבֶן\"), כדי להפסיק להיות עם נבדל."
+      ],
+      [
+        "מצאו בפרק פסוק המבטא את הייאוש המוחלט של העם.",
+        "\"יָבְשׁוּ עַצְמוֹתֵינוּ וְאָבְדָה תִקְוָתֵנוּ, נִגְזַרְנוּ לָנוּ\" (פסוק י\"א)."
+      ],
+      [
+        "צטטו מהמנון המדינה ביטוי שנאמר על דרך הניגוד לייאוש שהנביא מציין.",
+        "בהמנון נאמר בדרך הניגוד: \"עוֹד לֹא אָבְדָה תִּקְוָתֵנוּ\"."
+      ],
+      [
+        "לפי רד\"ק, מהי ״רוח חיים״ שתבוא בזמן הגאולה?",
+        "החזרת הקיום הלאומי והגשמי: קיבוץ הגלויות, תקומת העם והחיים בארצו."
+      ],
+      [
+        "לפי רד\"ק, מהי ״רוח שכל״ שתבוא בזמן הגאולה?",
+        "דעת, בינה והכרה בה׳, שיביאו לכך שהעם לא יחטא עוד."
+      ],
+      [
+        "באיזה שלב, לדעתכם, נמצאים אנו היום לפי שני שלבי הרוח של רד\"ק?",
+        "תשובה אפשרית: זכינו במידה רבה ל״רוח החיים״ - מדינה, קיבוץ גלויות ובניין הארץ. השלמת ״רוח השכל״ עדיין בתהליך."
+      ]
+    ]
+  },
+  {
+    "key": "t4",
+    "name": "החזון בדורנו",
+    "icon": "🕯️",
+    "color": "#8B4A34",
+    "qa": [
+      [
+        "לפי הרב יגאל אריאל, באיזה מובן היה עם ישראל ״מת״ בזמן הגלות?",
+        "כגוף לאומי: בלי ארץ ובלי ריבונות. אחרי השואה בקעת העצמות נעשתה מוחשית בחורבן קהילות אירופה."
+      ],
+      [
+        "לפי הרב יגאל אריאל, מה משמעות תחיית העצמות בימינו?",
+        "חזרת העם לארצו, איחודו והקמת חייו הלאומיים - הקמת המדינה וקיבוץ הגלויות."
+      ],
+      [
+        "למה מתכוון הרב יגאל אריאל באומרו ״עינינו ראו את התגשמות החזון״?",
+        "להתנערות מאפר השואה, לקיבוץ הגלויות ולהקמת מדינת ישראל."
+      ],
+      [
+        "לפי הרב יגאל אריאל, מה עוד חסר כדי שחזון העצמות ימומש במלואו?",
+        "המשך החזון: ״ונתתי רוחי בכם״ - שלמות רוחנית, ידיעת ה׳ ותיקון מוסרי."
+      ],
+      [
+        "בשער \"יד ושם\" בירושלים חקוק הפסוק \"וְנָתַתִּי רוּחִי בָכֶם וִחְיִיתֶם וְהִנַּחְתִּי אֶתְכֶם עַל אַדְמַתְכֶם\" (ל\"ז, י\"ד). מה המסר שרצו להעביר לנו?",
+        "הפסוק בשער \"יד ושם\" מבטא שהעם, שנראה כעצמות יבשות, קם מחדש; הזיכרון אינו רק של מוות, אלא גם של תקומה ותקווה."
+      ]
+    ]
+  },
+  {
+    "key": "t5",
+    "name": "נבואת האחדות",
+    "icon": "🤝",
+    "color": "#B0762B",
+    "qa": [
+      [
+        "מהו המעשה הסמלי בנבואת האחדות (ל\"ז, ט\"ז-כ')?",
+        "יחזקאל לוקח שני עצים, כותב על אחד ״ליהודה״ ועל השני ״ליוסף עץ אפרים״, ומקרב אותם לעץ אחד."
+      ],
+      [
+        "מה מטרת המעשה הסמלי של שני העצים?",
+        "לסמל את איחוד שתי הממלכות - יהודה ואפרים - לעם אחד."
+      ],
+      [
+        "פשר המעשה הסמלי (פסוקים כ\"א-כ\"ג): הסבירו איך יהיו השינויים בעקבות חזרת עם ישראל לארצו: מהפך פוליטי, מהפך לאומי, מהפך דתי.",
+        "מהפך פוליטי: מלך אחד מבית דוד (\"וּמֶלֶךְ אֶחָד יִהְיֶה לְכֻלָּם\"). מהפך לאומי: עם אחד בארץ אחת, ולא שתי ממלכות. מהפך דתי: טהרה מעבודה זרה ושמירת חוקי ה' (\"וְלֹא יִטַמְּאוּ עוֹד בְּגִלּוּלֵיהֶם\")."
+      ],
+      [
+        "הקשר למהפך הדתי: מה הקשר בין שני הדברים (פילוג הממלכה ועבודה זרה), על פי ר' יוסף קרא?",
+        "לפי ר' יוסף קרא, הפילוג המדיני גרם לחטא העגלים: ירבעם חשש שהעם יעלה לירושלים. כאשר הפילוג יתבטל - גם הגורם לעבודה הזרה ייעלם."
+      ],
+      [
+        "התיאור של האיחוד בפסוקים כ\"ד-כ\"ח כולל ארבעה מרכיבים. מהם?",
+        "א. הנהגה: \"וְעַבְדִּי דָוִד מֶלֶךְ עֲלֵיהֶם\" - דוד יהיה מלך ונשיא. ב. אחדות וארץ: עם אחד, וישיבה בארץ האבות. ג. ברית ומקדש: \"בְּרִית שָׁלוֹם\" ומקדש ה' בתוכם. ד. דת: הליכה במשפטי ה', טהרה ודבקות בו."
+      ],
+      [
+        "מה מדגישה מילת המפתח, המדגישה את היציבות והנצחיות, בכל ארבעת הדברים הללו?",
+        "מילת המפתח \"עוֹלָם\" / \"לְעוֹלָם\" מדגישה שהמלכות, הישיבה בארץ, הברית והמקדש יהיו יציבים ונצחיים."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

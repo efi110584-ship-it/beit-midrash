@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="yonah-1-2-escape-room">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר יונה — חדר בריחה: נמלטים מבטן הדג</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר יונה</a>
+  <span class="sep">›</span>
+  <a href="yonah-1-2.html">פרקים א׳-ב׳</a>
+  <span class="sep">›</span>
+  <span class="current">חדר בריחה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>🔓 נמלטים מבטן הדג - חדר בריחה על פרק א׳</h1>
+    <p class="sub">פתחו שישה מנעולים לפי סדר העלילה בפרק, וגלו את המילה הסודית לפני שנגמר הזמן שלכם בבטן הדג!</p>
+  </header>
+
+  <div class="game-nav"><a href="yonah-1-2.html">→ חזרה לדף העבודה - פרקים א׳-ב׳</a></div>
+
+  <!-- INTRO -->
+  <section id="introScreen" class="screen active">
+    <div class="intro-card">
+      <div class="big-icon" aria-hidden="true">🐋🔒</div>
+      <p>יונה בורח מה׳, ומוצא את עצמו בבטן הדג. כדי לצאת משם צריך לפתוח שישה מנעולים - כל מנעול נפתח בתשובה נכונה על מה שקרה בפרק א׳. בכל פעם שתפתחו מנעול, תקבלו אות. בסוף - האותיות יגלו לכם מילה סודית!</p>
+      <div class="team-bar">
+        <label for="teamName">שם הקבוצה / שם התלמיד: </label>
+        <input type="text" id="teamName" placeholder="לדוגמה: קבוצה 1, או השם שלך">
+      </div>
+      <label class="no-timer-opt"><input type="checkbox" id="noTimer"> ⏱️ לשחק בלי שעון (בלי לחץ של זמן)</label>
+      <button class="start-btn" id="startBtn" type="button">🔓 התחילו לפתוח את המנעולים</button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="gameScreen" class="screen">
+    <div class="progress-row">
+      <div class="stopwatch">⏱️ <span id="timerText">00:00</span></div>
+      <button type="button" class="timer-toggle" id="timerToggle" aria-pressed="false">⏱️ בלי שעון</button>
+      <div class="door-dots" id="doorDots"></div>
+    </div>
+    <div class="letters-bar" id="lettersBar"></div>
+    <div class="door-card" id="doorCard">
+      <span class="door-tag" id="doorTag"></span>
+      <div class="door-question" id="doorQuestion"></div>
+      <div class="option-grid" id="optionGrid"></div>
+      <div class="feedback-line" id="feedbackLine" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- WIN -->
+  <section id="winScreen" class="screen">
+    <div class="trophy">🎉🔓🎉</div>
+    <h2 id="winTeamLine"></h2>
+    <p id="winTimeLine"></p>
+    <p>המילה הסודית שגיליתם:</p>
+    <div class="secret-word" id="secretWordDisplay"></div>
+    <div class="prize-box">🎁 יצאתם מבטן הדג - מקבלים פרס מהמורה!</div>
+    <div class="btn-row">
+      <button class="primary-btn" id="playAgainBtn" type="button">↺ עוד סיבוב</button>
+      <button class="secondary-btn" id="toReviewBtn" type="button">📖 בואו נלמד את זה ביחד</button>
+    </div>
+  </section>
+
+  <!-- REVIEW -->
+  <section id="reviewScreen" class="screen">
+    <h2 style="font-family:'Frank Ruhl Libre',serif; color:#fff; text-align:center;">כל שישה המנעולים - לומדים ביחד</h2>
+    <div id="reviewList"></div>
+    <div class="btn-row">
+      <button class="secondary-btn" id="backToWinBtn" type="button">→ חזרה למסך הניצחון</button>
+    </div>
+  </section>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר יונה · פרקים א׳-ב׳ · חדר בריחה כיתתי</footer>
+
+<script>
+const DOORS = [
+  {
+    tag: "מנעול 1 · מבוא",
+    q: "מי היה יונה בן אמיתי?",
+    options: ["כהן מירושלים", "נביא מהעיר גת החפר", "מלך נינווה", "חכם מבבל"],
+    correct: 1,
+    letter: "נ",
+    explain: "יונה בן אמיתי היה נביא מהעיר גת החפר, שפעל בתקופת המלך ירבעם בן יואש."
+  },
+  {
+    tag: "מנעול 2 · השליחות",
+    q: "למה ה׳ שולח את יונה לנינווה?",
+    options: ["ללמד אותם תורה", "להוכיח אותם, כי חטאיהם רבו", "לבנות שם מקדש", "לסחור עם אנשי העיר"],
+    correct: 1,
+    letter: "י",
+    explain: "ה׳ שולח את יונה לנינווה (עיר גדולה של גויים) להוכיח אותה, כי \"עלתה רעתם\" - המעשים הרעים שלה הגיעו לשיא."
+  },
+  {
+    tag: "מנעול 3 · הבריחה",
+    q: "מה עושה יונה במקום למלא את השליחות?",
+    options: ["הולך לנינווה מיד", "מסתתר בבית המדרש", "בורח לתרשיש, בכיוון הפוך", "מבקש עזרה מהמלך"],
+    correct: 2,
+    letter: "נ",
+    explain: "יונה בורח בכיוון ההפוך מנינווה - יורד ליפו ועולה על ספינה לתרשיש."
+  },
+  {
+    tag: "מנעול 4 · הסערה",
+    q: "מה עושים המלחים כדי לגלות מי אשם בסערה?",
+    options: ["שואלים את יונה ישירות", "מפילים גורל", "קוראים בכוכבים", "מחכים שהסערה תיפסק"],
+    correct: 1,
+    letter: "ו",
+    explain: "המלחים המבוהלים מפילים גורל, והגורל נופל על יונה - כך הם מגלים שהוא הגורם לסערה."
+  },
+  {
+    tag: "מנעול 5 · הניגוד",
+    q: "אילו שני שורשים חוזרים ומנוגדים בפרק - אצל המלחים ואצל יונה?",
+    options: ["אמונה מול ספק", "יראה (מלחים) מול ירידה (יונה)", "שמחה מול עצב", "אור מול חושך"],
+    correct: 1,
+    letter: "ו",
+    explain: "בתיאור המלחים חוזר השורש י־ר־א (יראה), ובתיאור יונה חוזר השורש י־ר־ד (יורד). בזמן שהמלחים מתקרבים לה׳ מתוך יראה, יונה יורד ומתרחק."
+  },
+  {
+    tag: "מנעול 6 · הסוף",
+    q: "מה קורה אחרי שיונה מושלך לים?",
+    options: ["הים ממשיך לסעור", "הים נרגע מיד, והמלחים יראים מה׳", "יונה טובע מיד", "הספינה שוקעת"],
+    correct: 1,
+    letter: "ה",
+    explain: "לבקשתו של יונה עצמו, המלחים משליכים אותו לים - והים נרגע מיד. המלחים יראים מה׳ יראה גדולה, זובחים זבח ונודרים נדרים."
+  },
+];
+
+let currentDoor = 0;
+let lastTeamName = "";
+let startTime = null;
+let elapsedAtWin = 0;
+let timerInterval = null;
+let locked = false;
+
+const introScreen = document.getElementById("introScreen");
+const gameScreen = document.getElementById("gameScreen");
+const winScreen = document.getElementById("winScreen");
+const reviewScreen = document.getElementById("reviewScreen");
+const teamNameInput = document.getElementById("teamName");
+const timerText = document.getElementById("timerText");
+const doorDots = document.getElementById("doorDots");
+const lettersBar = document.getElementById("lettersBar");
+const doorCard = document.getElementById("doorCard");
+const doorTag = document.getElementById("doorTag");
+const doorQuestion = document.getElementById("doorQuestion");
+const optionGrid = document.getElementById("optionGrid");
+const feedbackLine = document.getElementById("feedbackLine");
+
+function showScreen(el){
+  [introScreen, gameScreen, winScreen, reviewScreen].forEach(s => s.classList.remove("active"));
+  el.classList.add("active");
+  // מעבירים את הפוקוס לכותרת המסך החדש - אחרת משתמש מקלדת/קורא מסך נשאר על כפתור שנעלם
+  const heading = el.querySelector("h2");
+  if(heading){ heading.setAttribute("tabindex", "-1"); heading.focus(); }
+}
+
+function formatTime(ms){
+  const totalSec = Math.floor(ms / 1000);
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function renderDots(){
+  doorDots.innerHTML = "";
+  DOORS.forEach((d, i) => {
+    const dot = document.createElement("div");
+    dot.className = "door-dot" + (i < currentDoor ? " solved" : (i === currentDoor ? " current" : ""));
+    dot.textContent = i < currentDoor ? "✓" : String(i + 1);
+    doorDots.appendChild(dot);
+  });
+}
+
+function renderLetters(){
+  lettersBar.innerHTML = "";
+  DOORS.forEach((d, i) => {
+    const slot = document.createElement("div");
+    slot.className = "letter-slot" + (i < currentDoor ? " filled" : "");
+    slot.textContent = i < currentDoor ? d.letter : "";
+    lettersBar.appendChild(slot);
+  });
+}
+
+function renderDoor(){
+  locked = false;
+  const d = DOORS[currentDoor];
+  doorCard.classList.remove("shake");
+  doorTag.textContent = d.tag;
+  doorQuestion.textContent = d.q;
+  feedbackLine.textContent = "";
+  feedbackLine.className = "feedback-line";
+  optionGrid.innerHTML = "";
+  d.options.forEach((opt, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "option-btn";
+    btn.textContent = opt;
+    btn.addEventListener("click", () => selectOption(idx, btn));
+    optionGrid.appendChild(btn);
+  });
+  renderDots();
+  renderLetters();
+  // שאלה חדשה - הפוקוס עובר אליה, כדי שקורא המסך יקריא אותה ומקלדת תמשיך ממנה
+  doorQuestion.setAttribute("tabindex", "-1");
+  doorQuestion.focus();
+}
+
+function selectOption(idx, btn){
+  if(locked) return;
+  const d = DOORS[currentDoor];
+  if(idx === d.correct){
+    locked = true;
+    btn.classList.add("correct");
+    feedbackLine.textContent = "✓ נכון! המנעול נפתח - קיבלתם את האות \"" + d.letter + "\".";
+    feedbackLine.classList.add("ok");
+    Array.from(optionGrid.children).forEach(b => b.disabled = true);
+    setTimeout(() => {
+      currentDoor++;
+      if(currentDoor >= DOORS.length){
+        finishGame();
+      } else {
+        renderDoor();
+      }
+    }, 1100);
+  } else {
+    btn.classList.add("wrong");
+    doorCard.classList.remove("shake");
+    void doorCard.offsetWidth;
+    doorCard.classList.add("shake");
+    // מרוקנים ואז כותבים שוב, כדי שקורא המסך יכריז גם על ניסיון שגוי נוסף ברצף
+    feedbackLine.textContent = "";
+    setTimeout(() => { feedbackLine.textContent = "✗ לא בדיוק - נסו שוב."; }, 60);
+    feedbackLine.classList.remove("ok");
+    feedbackLine.classList.add("no");
+    setTimeout(() => { btn.classList.remove("wrong"); }, 500);
+  }
+}
+
+function tick(){
+  timerText.textContent = formatTime(Date.now() - startTime);
+}
+
+function startGame(){
+  lastTeamName = teamNameInput.value.trim();
+  currentDoor = 0;
+  startTime = Date.now();
+  clearInterval(timerInterval);
+  timerInterval = setInterval(tick, 500);
+  tick();
+  showScreen(gameScreen);
+  renderDoor();
+}
+
+function finishGame(){
+  clearInterval(timerInterval);
+  elapsedAtWin = Date.now() - startTime;
+  renderDots();
+  renderLetters();
+  const word = DOORS.map(d => d.letter).join("");
+  document.getElementById("winTeamLine").textContent = lastTeamName
+    ? lastTeamName + " - יצאתם החוצה!"
+    : "יצאתם החוצה!";
+  document.getElementById("winTimeLine").textContent = "פתחתם את כל המנעולים תוך " + formatTime(elapsedAtWin) + ".";
+  document.getElementById("secretWordDisplay").textContent = word;
+  showScreen(winScreen);
+}
+
+function showReview(){
+  const list = document.getElementById("reviewList");
+  list.innerHTML = "";
+  DOORS.forEach((d, i) => {
+    const card = document.createElement("div");
+    card.className = "review-card";
+    card.innerHTML =
+      '<div class="review-q">' + (i + 1) + '. ' + d.q + '</div>' +
+      '<div class="review-a"><b>✓ תשובה:</b> ' + d.options[d.correct] + ' - ' + d.explain + '</div>';
+    list.appendChild(card);
+  });
+  showScreen(reviewScreen);
+}
+
+document.getElementById("startBtn").addEventListener("click", startGame);
+document.getElementById("playAgainBtn").addEventListener("click", startGame);
+document.getElementById("toReviewBtn").addEventListener("click", showReview);
+document.getElementById("backToWinBtn").addEventListener("click", () => showScreen(winScreen));
+
+// מצב "בלי שעון" - הבחירה נשמרת במכשיר. השעון ממשיך לרוץ ברקע, אבל לא מוצג
+(function(){
+  var KEY = "bm-no-timer";
+  var box = document.getElementById("noTimer"), btn = document.getElementById("timerToggle");
+  function get(){ try{ return localStorage.getItem(KEY) === "1"; }catch(e){ return false; } }
+  function apply(on){
+    document.documentElement.classList.toggle("no-timer", on);
+    box.checked = on;
+    btn.setAttribute("aria-pressed", String(on));
+  }
+  function set(on){ try{ localStorage.setItem(KEY, on ? "1" : "0"); }catch(e){ /* אחסון חסום */ } apply(on); }
+  box.addEventListener("change", function(){ set(box.checked); });
+  btn.addEventListener("click", function(){ set(!get()); });
+  apply(get());
+})();
+
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

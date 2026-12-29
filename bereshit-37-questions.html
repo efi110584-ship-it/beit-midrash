@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר בראשית — שאלות ותשובות לחזרה (פרק ל&quot;ז)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר בראשית</a>
+  <span class="sep">›</span>
+  <a href="bereshit-37.html">פרק ל&quot;ז</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 ספר בראשית פרק ל&quot;ז — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="bereshit-37.html">→ חזרה לדף העבודה - פרק ל&quot;ז</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר בראשית · פרק ל&quot;ז · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "s1",
+    "name": "הרקע לשנאת האחים",
+    "icon": "🌾",
+    "color": "#1E2761",
+    "qa": [
+      [
+        "בן כמה היה יוסף, מה עשה עם אחיו, ומה סיפר לאביו? (פסוק ב')",
+        "בן שבע עשרה. הוא רעה את הצאן עם אחיו, בני בלהה ובני זלפה, והביא לאביו את ״דבתם רעה״."
+      ],
+      [
+        "גילו של יוסף כבר נאמר בפסוק ב'. לפי רש\"י, מה מלמדות המילים ״והוא נער״?",
+        "מתארות את התנהגותו: ״שהיה עושה מעשה נערות, מתקן בשערו ממשמש בעיניו, כדי שיהיה נראה יפה״."
+      ],
+      [
+        "לפי רש\"י, מה היה יחסו של יוסף לבני השפחות?",
+        "יוסף קירב אותם, אף שאחיו בני לאה ביזו אותם."
+      ],
+      [
+        "לפי רש\"י, מה סיפר יוסף לאביו על בני לאה?",
+        "״שהיו אוכלין אבר מן החי, ומזלזלין בבני השפחות לקרותן עבדים, וחשודים על העריות״."
+      ],
+      [
+        "לפי רש\"י, כיצד נענש יוסף מידה כנגד מידה על הדיבה שהביא?",
+        "על אבר מן החי - ״וישחטו שעיר עזים״ במכירתו. על ״עבדים״ - ״לעבד נמכר יוסף״. על העריות - ״ותשא אשת אדניו״."
+      ],
+      [
+        "מדוע אהב יעקב את יוסף מכל בניו, ומה עשה לו? (פסוק ג')",
+        "כי ״בן זקנים הוא לו״ - נולד לו לעת זקנתו. הוא עשה לו כתונת פסים."
+      ],
+      [
+        "מהם שלושת הפירושים של רש\"י ל״בן זקנים״?",
+        "בן שנולד לעת זקנתו של יעקב; ״בר חכים״ - יעקב מסר לו את כל מה שלמד; ״זיו איקונין שלו דומה לו״."
+      ],
+      [
+        "איזה לקח למדו חז\"ל מכתונת הפסים?",
+        "״צריך אדם שלא לשנות בין בניו״ - בגלל כתונת הפסים ״וישנאו אותו״."
+      ],
+      [
+        "לפי ספורנו, מה הייתה המטרה של כתונת הפסים?",
+        "״לאות שיהיה הוא [יוסף] המנהיג בבית ובשדה״."
+      ],
+      [
+        "מה מלמדים פסוקים ג'-ה' על היחסים בין יוסף לאחיו? הביאו ביטוי שמראה את עוצמת השנאה.",
+        "העדפת יוסף מעוררת שנאה: ״ולא יכלו דברו לשלום״. החלום מוסיף לשנאה."
+      ],
+      [
+        "מה משותף לשני החלומות של יוסף?",
+        "בשניהם משתחווים ליוסף - הוא ישלוט באחיו."
+      ],
+      [
+        "מה מוסיף החלום השני של יוסף על הראשון? הביאו שני דברים.",
+        "הסמלים הם צבא השמים (שמש, ירח, כוכבים) ולא אלומות; משתחווים לו גם ההורים; ובחלום השני יוסף מופיע בעצמו ולא כאלומה."
+      ],
+      [
+        "במה גער יעקב ביוסף אחרי החלום השני?",
+        "״הבוא נבוא אני ואמך ואחיך להשתחות לך ארצה?״"
+      ],
+      [
+        "לפי רש\"י, מדוע גער יעקב ביוסף?",
+        "״להוציא הדבר מלב בניו שלא יקנאוהו״."
+      ],
+      [
+        "לפי רש\"י, מה היה יחסו האמיתי של יעקב לחלומות של יוסף?",
+        "״ואביו שמר את הדבר״ - בליבו ״היה ממתין ומצפה מתי יבא״."
+      ]
+    ]
+  },
+  {
+    "key": "s2",
+    "name": "שליחת יוסף לאחיו",
+    "icon": "🧭",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "לאן הלכו האחים, ולמה שלח יעקב את יוסף אליהם? (פסוקים י\"ב-י\"ד)",
+        "האחים הלכו לרעות את צאן אביהם בשכם. יעקב שלח את יוסף לראות את שלום אחיו ואת שלום הצאן, ולהשיב לו דבר."
+      ],
+      [
+        "איזה שבח של יוסף לומד רש\"י מהמילה \"הִנֵּנִי\"?",
+        "ענווה וזריזות: מקיים את שליחות אביו למרות שנאת אחיו."
+      ]
+    ]
+  },
+  {
+    "key": "s3",
+    "name": "תכניות האחים ומעשיהם",
+    "icon": "🕳️",
+    "color": "#8B4A34",
+    "qa": [
+      [
+        "מה הייתה התוכנית המקורית של האחים כשראו את יוסף מרחוק?",
+        "להרוג אותו, להשליך אותו לאחד הבורות ולומר ״חיה רעה אכלתהו״."
+      ],
+      [
+        "מה מלמד הכינוי ״בעל החלמות״ שבפי האחים?",
+        "שהחלומות הם שורש השנאה: ״ונראה מה יהיו חלמתיו״."
+      ],
+      [
+        "לפי ספורנו, ממה חששו האחים מיוסף?",
+        "שיוסף בא להכשיל אותם או למצוא עליהם עלילה, כדי שאביהם יקלל אותם."
+      ],
+      [
+        "לפי ספורנו, מדוע לא התחרטו האחים על מעשיהם ביוסף?",
+        "כי ראו בו רודף, ולכן חשבו שמותר להם לפגוע בו."
+      ],
+      [
+        "מה הציע ראובן לאחים במקום להרוג את יוסף? (פסוקים כ\"א-כ\"ב)",
+        "״אל תשפכו דם״ - להשליך את יוסף לבור שבמדבר, בלי לפגוע בו בידיים."
+      ],
+      [
+        "מה ההבדל העקרוני בין הצעת ראובן להצעת האחים?",
+        "האחים רצו להרוג את יוסף. ראובן הציע להשליך אותו לבור בלי לשפוך דם, כדי להציל אותו ולהחזיר אותו לאביו."
+      ],
+      [
+        "לפי רש\"י, מי אומר את המילים ״למען הציל אתו מידם״ (פסוק כ\"ב)?",
+        "רוח הקודש: זו עדות הכתוב על כוונת ראובן, ולא דברי ראובן לאחים."
+      ],
+      [
+        "לפי רש\"י, מה היה המניע של ראובן להציל את יוסף?",
+        "״אמר: אני בכור וגדול שבכולן, לא יתלה הסירחון אלא בי״."
+      ],
+      [
+        "מה עשו האחים ליוסף כשהגיע אליהם? (פסוקים כ\"ג-כ\"ד)",
+        "הפשיטו ממנו את כתונת הפסים, והשליכו אותו לבור."
+      ],
+      [
+        "איזה ייתור יש בתיאור ״והבור רק אין בו מים״?",
+        "אם הבור ריק - ברור שאין בו מים."
+      ],
+      [
+        "מה לומד רש\"י מן המילים ״אין בו מים״?",
+        "״מים אין בו, אבל נחשים ועקרבים יש בו״ - גם ההשלכה לבור סיכנה את חייו של יוסף."
+      ],
+      [
+        "באילו נימוקים משכנע יהודה את אחיו למכור את יוסף?",
+        "״מה בצע כי נהרג את אחינו״ - אין רווח ברצח; ״כי אחינו בשרנו הוא״."
+      ],
+      [
+        "במה דומה הצעת יהודה להצעת ראובן, ובמה היא שונה?",
+        "שניהם מונעים הריגה. אבל ראובן רצה להחזיר את יוסף לאביו, ויהודה מציע למכור אותו לישמעאלים."
+      ],
+      [
+        "מה קרה ליוסף בפסוק כ\"ח? למי נמכר, בכמה, ולאן הובא?",
+        "סוחרים מדיינים משכו אותו מן הבור ומכרו אותו לישמעאלים בעשרים כסף, והם הביאו אותו מצרימה."
+      ],
+      [
+        "לפי מדרש תנחומא, כיצד נענשו השבטים על מכירת יוסף?",
+        "״במכירת יוסף לקו השבטים, ולא נתכפר להם עוונם עד שמתו״."
+      ],
+      [
+        "מה עושים האחים בכתונת של יוסף?",
+        "שוחטים שעיר עזים, טובלים את הכתונת בדם ושולחים אותה ליעקב: ״הכר נא הכתנת בנך היא אם לא״."
+      ],
+      [
+        "מה מסיק יעקב כשהוא רואה את הכתונת?",
+        "״חיה רעה אכלתהו, טרף טרף יוסף״."
+      ],
+      [
+        "כיצד מגיב יעקב לבשורה? הביאו שלושה ביטויים מהפסוקים.",
+        "״ויקרע יעקב שמלתיו״; ״וישם שק במתניו״; ״ויתאבל על בנו ימים רבים״. וגם: ״וימאן להתנחם״."
+      ],
+      [
+        "למי נמכר יוסף במצרים? (פסוק ל\"ו)",
+        "לפוטיפר, סריס פרעה ושר הטבחים."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

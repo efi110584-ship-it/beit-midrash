@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר בראשית — שאלות ותשובות לחזרה (פרקים ל&quot;ב-ל&quot;ג)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר בראשית</a>
+  <span class="sep">›</span>
+  <a href="bereshit-32.html">פרקים ל&quot;ב-ל&quot;ג</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 ספר בראשית פרקים ל&quot;ב-ל&quot;ג — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="bereshit-32.html">→ חזרה לדף העבודה - פרקים ל&quot;ב-ל&quot;ג</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר בראשית · פרקים ל&quot;ב-ל&quot;ג · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "s1",
+    "name": "יעקב והמלאכים במחנים",
+    "icon": "👼",
+    "color": "#1E2761",
+    "qa": [
+      [
+        "באילו שני פסוקים פוגש יעקב מלאכים - בצאתו מהארץ ובחזרתו אליה?",
+        "ביציאתו: ״והנה מלאכי אלהים עלים וירדים בו״ (כ״ח, י״ב). בחזרתו: ״ויפגעו בו מלאכי אלהים״ (ל״ב, ב׳)."
+      ],
+      [
+        "מה משמעות המפגש של יעקב עם המלאכים בחזרתו לארץ?",
+        "המפגש סוגר מעגל ומזכיר את הבטחת ה׳ בחלום - ״ושמרתיך בכל אשר תלך״: יעקב מוגן בצאתו ובחזרתו."
+      ]
+    ]
+  },
+  {
+    "key": "s2",
+    "name": "יעקב יוזם מפגש עם עשו",
+    "icon": "📨",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "מה הקושי בכך שיעקב שולח שליחים אל עשו?",
+        "יעקב אינו חייב לפגוש את עשו - מדוע הוא יוזם קשר עם אחיו שרצה להרוג אותו?"
+      ],
+      [
+        "לפי רמב\"ן, מדוע שלח יעקב שליחים אל עשו?",
+        "דרכו של יעקב לאביו עוברת קרוב לארץ אדום, ולכן חשש שעשו ישמע, והקדים לשלוח לו שליחים. לשון הכבוד (״אדני... עבדך״) נועדה ״להוציא המשטמה מלבו״."
+      ],
+      [
+        "מה הסיק יעקב מדברי השליחים בפסוק ז'?",
+        "שעשו בא אליו עם ארבע מאות איש למלחמה - ולכן ״ויירא יעקב מאד ויצר לו״."
+      ],
+      [
+        "לפי רשב\"ם, מדוע בא עשו עם ארבע מאות איש?",
+        "״לכבודך״ - כדי לכבד את יעקב. זהו לדעתו ״עיקר פשוטו״."
+      ]
+    ]
+  },
+  {
+    "key": "s3",
+    "name": "ההכנות למפגש: דורון, תפילה ומלחמה",
+    "icon": "🛡️",
+    "color": "#5B3F8C",
+    "qa": [
+      [
+        "לפי רש\"י, לאילו שלושה דברים התכונן יעקב לקראת המפגש עם עשו? הביאו ראיה לכל אחד.",
+        "דורון - ״ותעבר המנחה על פניו״. תפילה - ״אלהי אבי אברהם ואלהי אבי יצחק״. מלחמה - ״והיה המחנה הנשאר לפליטה״."
+      ],
+      [
+        "מה ניתן ללמוד מכך שיעקב התכונן לשלושה דברים לקראת המפגש עם עשו?",
+        "שיעקב נערך לכל האפשרויות, ולא סמך רק על דרך אחת."
+      ]
+    ]
+  },
+  {
+    "key": "s4",
+    "name": "מאבק יעקב והמלאך",
+    "icon": "🤼",
+    "color": "#8B4A34",
+    "qa": [
+      [
+        "הביאו ראיה מן הפסוקים לכך שה״איש״ שנאבק עם יעקב הוא שליח אלוקים.",
+        "״כי שרית עם אלהים ועם אנשים ותוכל״ (כ״ט), או ״כי ראיתי אלהים פנים אל פנים״ (ל״א)."
+      ],
+      [
+        "כיצד זוכרים ישראל לדורות את המאבק של יעקב והמלאך?",
+        "באיסור אכילת גיד הנשה: ״על כן לא יאכלו בני ישראל את גיד הנשה״."
+      ],
+      [
+        "מהו הנימוק שנותן האיש לשינוי השם מיעקב לישראל?",
+        "״כי שרית עם אלהים ועם אנשים ותוכל״ - יעקב נאבק וגבר. מכאן השם ״ישראל״."
+      ],
+      [
+        "לפי רמב\"ן, מה מסמל המאבק של יעקב עם המלאך, ומה מסמלת הפגיעה בירכו?",
+        "המאבק רומז לדורות: יהיו דורות שבהם עשו יתגבר על זרע יעקב. הפגיעה בירך מסמלת את סבל ישראל בדורות הבאים."
+      ],
+      [
+        "לפי רמב\"ן, מה מסמלות המילים ״ויבא יעקב שלם״?",
+        "״והכל סבלנו ועבר עלינו״ - עם ישראל יוצא מכל המאבקים שלם."
+      ]
+    ]
+  },
+  {
+    "key": "s5",
+    "name": "המפגש עם עשו",
+    "icon": "🤝",
+    "color": "#3F6E66",
+    "qa": [
+      [
+        "כיצד מחלק יעקב את משפחתו כשהוא רואה את עשו מגיע?",
+        "השפחות וילדיהן ראשונים, אחריהם לאה וילדיה, ואחרונים רחל ויוסף."
+      ],
+      [
+        "מה מבטא סדר החלוקה של משפחת יעקב לקראת עשו?",
+        "את חששו של יעקב מעשו: את היקרים לו ביותר הוא מרחיק מן הסכנה."
+      ],
+      [
+        "מה עושה יעקב, ומה עושה עשו, כשהם נפגשים (פסוקים ג'-ד')?",
+        "יעקב נוהג בכבוד - ״וישתחו ארצה שבע פעמים״. עשו מביע רגשות - ״וירץ... ויחבקהו ויפל על צוארו וישקהו״."
+      ],
+      [
+        "מה משותף ליעקב ולעשו בפגישה?",
+        "שניהם בוכים: ״ויבכו״."
+      ],
+      [
+        "לפי רש\"י, מה לומדים מן הנקודות שמעל המילה ״וישקהו״? הביאו את שתי הדעות.",
+        "דעה א׳: ״שלא נשקו בכל לבו״. דעה ב׳ (רשב״י): ״בידוע ששונא עשו ליעקב, אלא נהפכו רחמיו באותה שעה ונשקו בכל לבו״."
+      ],
+      [
+        "בדו-שיח בין יעקב לעשו (ל\"ג, ה'-ט\"ו), מי פותח את השיחה וקובע את נושאיה?",
+        "עשו."
+      ],
+      [
+        "באילו כינויים משתמש כל אחד מן האחים בדו-שיח ביניהם?",
+        "עשו קורא ליעקב ״אחי״. יעקב קורא לעצמו ״עבדך״ ולעשו ״אדני״."
+      ],
+      [
+        "מי מן האחים מזכיר את שם ה' בדו-שיח ביניהם?",
+        "יעקב (פסוקים ה׳, י׳, י״א). עשו אינו מזכיר את ה׳ כלל."
+      ],
+      [
+        "מהי מטרת סגנון לשונו של יעקב כלפי עשו (\"אֲדֹנִי\", \"עַבְדְּךָ\") לפי רמב\"ן?",
+        "כבוד לבכור כדי להרגיע את עשו ולהסיר את השנאה בעקבות מכירת הבכורה."
+      ],
+      [
+        "\"יְהִי לְךָ אֲשֶׁר לָךְ\" - מה לומדים מדברי עשו לפי המדרש שמביא רד\"ק?",
+        "עשו מאשר שהברכות שייכות ליעקב, למרות הדרך שבה התקבלו."
+      ]
+    ]
+  },
+  {
+    "key": "s6",
+    "name": "כניסת יעקב לארץ",
+    "icon": "🏕️",
+    "color": "#6B5B2E",
+    "qa": [
+      [
+        "כיצד נכנס יעקב לארץ (ל\"ג, י\"ז-כ')?",
+        "תחילה הוא מתעכב בסוכות, ממזרח לירדן. אחר כך הוא נכנס לארץ דרך שכם."
+      ],
+      [
+        "כתבו שני דברים שבהם כניסת יעקב לארץ דומה למעשי אברהם.",
+        "יעקב בונה מזבח בשכם, כמו אברהם בכניסתו לארץ, וקונה חלקת שדה ״במאה קשיטה״, כמו שאברהם קנה את מערת המכפלה."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

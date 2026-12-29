@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="questions">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ספר בראשית — שאלות ותשובות לחזרה (פרק י"ח)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@600;800&family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<nav class="breadcrumbs" aria-label="נתיב ניווט">
+  <a href="index.html">הכיתה הדיגיטלית</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">כיתה י"א</a>
+  <span class="sep">›</span>
+  <a href="index.html#tab-ya">ספר בראשית</a>
+  <span class="sep">›</span>
+  <a href="bereshit-18.html">פרק י"ח</a>
+  <span class="sep">›</span>
+  <span class="current">שאלות ותשובות לחזרה</span>
+</nav>
+
+<div class="wrap" id="main-content" role="main">
+
+  <header>
+    <h1>📝 בראשית פרק י"ח — שאלות ותשובות לחזרה</h1>
+    <p class="sub">לחצו על כרטיסייה כדי להפוך אותה ולראות את התשובה. אפשר לערבב את הסדר ולתרגל שוב ושוב.</p>
+  </header>
+
+  <div class="game-nav"><a href="bereshit-18.html">→ חזרה לדף העבודה - פרק י"ח</a></div>
+
+  <div class="controls">
+    <span class="revealed-stat"><span id="revealedCount">0</span> / <span id="totalCount">0</span> נחשפו</span>
+    <button class="ctrl-btn" id="shuffleBtn" type="button">🔀 ערבבו את הסדר</button>
+    <button class="ctrl-btn" id="resetBtn" type="button">↺ הפכו הכל בחזרה</button>
+  </div>
+
+  <div id="deckArea"></div>
+
+</div>
+
+<button id="toTopBtn" class="to-top-btn" aria-label="חזרה לראש העמוד" title="חזרה לראש העמוד" type="button">&#8593;</button>
+
+<footer class="site-footer">ספר בראשית · פרק י"ח · שאלות ותשובות לחזרה</footer>
+
+<script>
+const TOPICS = [
+  {
+    "key": "s1",
+    "name": "הכנסת האורחים",
+    "icon": "🍞",
+    "color": "#8A5C21",
+    "qa": [
+      [
+        "מה מציע אברהם לאורחים במילים?",
+        "מעט: ״יקח נא מעט מים״ ו״פת לחם״."
+      ],
+      [
+        "מה מגיש אברהם לאורחים בפועל, ומה זה מלמד?",
+        "סעודה עשירה: ״בן בקר רך וטוב״, חמאה, חלב ועוגות. ״אמור מעט ועשה הרבה״."
+      ],
+      [
+        "אילו פעלים חוזרים בקטע הכנסת האורחים?",
+        "״וירץ״, ״רץ״, ״וימהר״, ״מהרי״."
+      ],
+      [
+        "מה מדגישים הפעלים ״וירץ״ ו״וימהר״ בקטע הכנסת האורחים?",
+        "את זריזותו של אברהם בחסד. גם שרה והנער שותפים בהכנה."
+      ]
+    ]
+  },
+  {
+    "key": "s2",
+    "name": "בשורת יצחק וצחוקה של שרה",
+    "icon": "😊",
+    "color": "#3F6E66",
+    "qa": [
+      [
+        "מה מבטיח האורח לאברהם בפסוק י'?",
+        "״והנה בן לשרה״ - בעוד שנה תלד שרה בן."
+      ],
+      [
+        "מדוע מודגש ששרה שומעת את הבשורה מפתח האוהל?",
+        "כי הבשורה מכוונת בעיקר אליה (״איה שרה״). היא שומעת אך אינה רואה את הדוברים."
+      ],
+      [
+        "מדוע צחקה שרה כששמעה את הבשורה?",
+        "בגלל הזקנה: היא ואברהם זקנים, והיא הטילה ספק בכך שבגילם עוד תלד."
+      ],
+      [
+        "לפי הרמב\"ן, כיצד ייתכן שנביאה צדקת מכחישה את דבר ה'?",
+        "שרה חשבה שהבשורה היא דברי אנשים; לא ידעה שהאורחים מלאכים, ואולי כלל לא ראתה אותם."
+      ],
+      [
+        "השוו בין צחוק שרה כאן לצחוק אברהם בפרק י\"ז.",
+        "אברהם: שמחה ואמונה. שרה: ספק; לכן ה׳ שואל ״היפלא מה׳ דבר״."
+      ]
+    ]
+  },
+  {
+    "key": "s3",
+    "name": "ה' מגלה לאברהם את דין סדום",
+    "icon": "🗣️",
+    "color": "#1E2761",
+    "qa": [
+      [
+        "לפי רש\"י, מדוע מחליט ה' לגלות לאברהם את התכנית להשמיד את סדום?",
+        "סדום כלולה בארץ שניתנה לאברהם, והוא אב המון גויים; ראוי להודיע לאב לפני השמדת בניו."
+      ],
+      [
+        "לפי רש\"י, מה פירוש ״ידעתיו״ (פסוק י\"ט)?",
+        "לשון חיבה: ״שהמחבב את האדם מקרבו אצלו ויודעו״."
+      ],
+      [
+        "לפי פסוק י\"ט, מדוע נבחר אברהם?",
+        "כי הוא מצווה את בניו לשמור דרך ה׳ - ״לעשות צדקה ומשפט״."
+      ]
+    ]
+  },
+  {
+    "key": "s4",
+    "name": "חטאה המוסדי של סדום",
+    "icon": "⚖️",
+    "color": "#8B4A34",
+    "qa": [
+      [
+        "לפי רש\"י, מה פירוש ״עשו כלה, ואם לא אדעה״ (פסוק כ\"א)?",
+        "אם יעמדו במרדם - ה׳ יכלה אותם. ואם לא - ייפרע מהם בייסורים, בלי לכלות אותם."
+      ],
+      [
+        "ספרו בקצרה את סיפור פלוטית בת לוט.",
+        "בסדום הכריזו שכל הנותן פת לחם לעני יישרף. פלוטית האכילה עני בסתר, ונשרפה כשנתגלה הדבר."
+      ],
+      [
+        "מה מלמד סיפור פלוטית על החוק בסדום?",
+        "שהרשע בסדום היה החוק עצמו: החסד נאסר בחוק, והמסייע נענש במוות."
+      ],
+      [
+        "לפי נחמה ליבוביץ', מה ייחודי ברוע שבסדום?",
+        "בסדום הרוע הוא החוק הרשמי, ולא מעשה נסתר או מקרי."
+      ]
+    ]
+  },
+  {
+    "key": "s5",
+    "name": "תפילת אברהם על סדום",
+    "icon": "🙏",
+    "color": "#7A4A73",
+    "qa": [
+      [
+        "תארו את שיטת המיקוח של אברהם על סדום.",
+        "אברהם יורד בהדרגה: 50 ← 45 ← 40 ← 30 ← 20 ← 10 צדיקים, וה׳ מסכים בכל פעם."
+      ],
+      [
+        "באילו ביטויי ענווה משתמש אברהם בתפילתו על סדום?",
+        "״ואנכי עפר ואפר״, ״אל נא יחר לאדני״ והמילה החוזרת ״אולי״."
+      ],
+      [
+        "לפי רש\"י, באילו שלוש כוונות ניגש אברהם אל ה'?",
+        "לדבר קשות, לפייס ולהתפלל."
+      ],
+      [
+        "מהן שתי הבקשות של אברהם על סדום?",
+        "להציל את הצדיקים בלבד (״האף תספה צדיק עם רשע״), או להציל את כל העיר בזכותם (״ולא תשא למקום״)."
+      ],
+      [
+        "לאיזו מבקשות אברהם נענה ה'?",
+        "לבקשה הרחבה: ״ונשאתי לכל המקום בעבורם״."
+      ],
+      [
+        "דברי ה' בפסוקים י\"ז-כ\"א מחולקים לשניים. מה ההבדל בין \"וה' אמר\" ל\"ויאמר ה'\"?",
+        "י״ז–י״ט: ה׳ מדבר לעצמו או למלאכיו על גילוי התכנית. כ׳–כ״א: ה׳ מודיע לאברהם על סדום."
+      ]
+    ]
+  }
+];
+
+const deckArea = document.getElementById("deckArea");
+const revealedCountEl = document.getElementById("revealedCount");
+const totalCountEl = document.getElementById("totalCount");
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function updateRevealedCount(){
+  const total = document.querySelectorAll(".flip-card").length;
+  const revealed = document.querySelectorAll(".flip-card.flipped").length;
+  revealedCountEl.textContent = String(revealed);
+  totalCountEl.textContent = String(total);
+}
+
+// הכרזה לקורא מסך על התשובה, ברגע שהכרטיס מתהפך
+const flipLive = document.createElement("p");
+flipLive.className = "bm-sr-only";
+flipLive.setAttribute("aria-live", "polite");
+document.body.appendChild(flipLive);
+
+function plainText(html){
+  const tmp = document.createElement("span");
+  tmp.innerHTML = html;
+  return tmp.textContent.trim();
+}
+
+// השם הנגיש כולל תמיד את השאלה; את התשובה - רק אחרי שהכרטיס הפוך
+function setFlipped(card, flipped){
+  card.classList.toggle("flipped", flipped);
+  card.querySelector(".flip-back").setAttribute("aria-hidden", flipped ? "false" : "true");
+  card.setAttribute("aria-label", flipped
+    ? "שאלה: " + card.dataset.q + " — התשובה: " + card.dataset.a + ". לחצו כדי להסתיר את התשובה"
+    : "שאלה: " + card.dataset.q + " — לחצו כדי לראות את התשובה");
+}
+
+function makeCard(q, a){
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = "flip-card";
+  card.dataset.q = plainText(q);
+  card.dataset.a = plainText(a);
+  card.innerHTML =
+    '<span class="flip-inner">' +
+      '<span class="flip-front">' + q + '<span class="flip-hint" aria-hidden="true">לחצו להפוך</span></span>' +
+      '<span class="flip-back"><b>✓ </b>' + a + '</span>' +
+    '</span>';
+  setFlipped(card, false);
+  card.addEventListener("click", () => {
+    const flipped = !card.classList.contains("flipped");
+    setFlipped(card, flipped);
+    flipLive.textContent = flipped ? "התשובה: " + card.dataset.a : "";
+    updateRevealedCount();
+  });
+  return card;
+}
+
+function renderDeck(shuffled){
+  deckArea.innerHTML = "";
+  TOPICS.forEach(topic => {
+    const heading = document.createElement("div");
+    heading.className = "topic-heading";
+    heading.style.setProperty("--acc", topic.color);
+    heading.innerHTML = '<span class="icon" aria-hidden="true">' + topic.icon + '</span>' + topic.name;
+    deckArea.appendChild(heading);
+
+    const grid = document.createElement("div");
+    grid.className = "card-grid";
+    const pairs = shuffled ? shuffle(topic.qa) : topic.qa;
+    pairs.forEach(([q, a]) => grid.appendChild(makeCard(q, a)));
+    deckArea.appendChild(grid);
+  });
+  updateRevealedCount();
+}
+
+document.getElementById("shuffleBtn").addEventListener("click", () => renderDeck(true));
+document.getElementById("resetBtn").addEventListener("click", () => {
+  document.querySelectorAll(".flip-card.flipped").forEach(c => setFlipped(c, false));
+  updateRevealedCount();
+});
+
+renderDeck(false);
+</script>
+
+<script>
+(function(){
+  var btn = document.getElementById('toTopBtn');
+  if(!btn) return;
+  window.addEventListener('scroll', function(){
+    btn.classList.toggle('show', window.scrollY > 400);
+  }, { passive:true });
+  btn.addEventListener('click', function(){
+    window.scrollTo({ top:0, behavior: 'smooth' });
+  });
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>
