@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מצוות תלמוד תורה - ספר החינוך, מצוה תי"ט · דף עבודה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+<script src="assets/a11y.js"></script>
+<style>
+:root{--ws-ink:#1F3A4D;--ws-mute:#5E6B76;--ws-line:#DDD3BF;--ws-paper:#FFFDF8;--ws-bg:#F4EFE4;--ws-gold:#A9752E;--ws-ok:#2E7D4F;--ws-okb:#E3F2E8;--ws-bad:#B23B2E;--ws-badb:#FBE6E3;
+ --t1:#3F6E66;--t1b:#E6F0EE;--t2:#A9752E;--t2b:#F6EEDF;--t3:#8A3B2E;--t3b:#F7E8E4;--tb:#2C4F7A;--tbb:#E5EDF7}
+body{background:var(--ws-bg);color:var(--ws-ink);font-family:Heebo,Arial,sans-serif}
+.ws-wrap{max-width:900px;margin:0 auto;padding:18px 16px 60px}
+.ws-hero{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.ws-hero h1{font-family:"Frank Ruhl Libre",serif;font-size:1.8rem;margin:0;color:var(--ws-ink)}
+.ws-hero .ws-sub{color:var(--ws-mute);margin:.2rem 0 0;font-size:.95rem}
+.ws-who{display:flex;gap:10px;flex-wrap:wrap}
+.ws-who label{font-weight:600;font-size:.95rem}
+.ws-who input{font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 10px;width:11rem;background:#fff}
+.ws-map{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.ws-map a{flex:1 1 180px;text-decoration:none;color:inherit;background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:10px;padding:8px 12px;font-weight:600}
+.ws-map a small{display:block;color:var(--ws-mute);font-weight:400}
+.ws-howto{font-size:.92rem;color:var(--ws-mute);margin:6px 2px 0}
+.ws-topic{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:14px;margin-top:18px;overflow:hidden}
+.ws-th{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 16px;color:#fff}
+.ws-th h2{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.45rem;color:#fff}
+.ws-tn{background:rgba(255,255,255,.22);border-radius:99px;padding:2px 10px;font-size:.85rem;font-weight:700}
+.ws-rng{margin-inline-start:auto;font-size:.9rem;opacity:.95}
+.ws-t1 .ws-th{background:var(--t1)} .ws-t2 .ws-th{background:var(--t2)} .ws-t3 .ws-th{background:var(--t3)} .ws-bag .ws-th{background:var(--tb)}
+.ws-topic > :not(.ws-th){margin-inline:16px}
+.ws-step{display:flex;align-items:center;gap:8px;font-size:1.05rem;margin:16px 16px 8px;color:var(--ws-ink)}
+.ws-step span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ws-ink);color:#fff;font-size:.85rem}
+.ws-verses{display:grid;gap:6px}
+.ws-v{display:grid;grid-template-columns:34px 1fr;column-gap:8px;padding:6px 10px;border-radius:8px}
+.ws-t1 .ws-v{background:var(--t1b)} .ws-t2 .ws-v{background:var(--t2b)} .ws-t3 .ws-v{background:var(--t3b)}
+.ws-vn{grid-row:span 2;font-weight:700;color:var(--ws-gold);font-family:"Frank Ruhl Libre",serif;font-size:1.05rem;padding-top:2px}
+.ws-vt{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.28rem;line-height:1.65}
+.ws-vp{margin:0;font-size:.92rem;color:var(--ws-mute)}
+.ws-act{border:2px dashed var(--ws-line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.ws-act-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;margin-bottom:6px}
+.ws-help{margin:0 0 6px;font-size:.9rem;color:var(--ws-mute)}
+.ws-btn,.ws-sort-b button,.ws-seq-b button{font:inherit;border:1px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:8px;padding:4px 12px;cursor:pointer;min-height:34px}
+.ws-btn:hover,.ws-sort-b button:hover,.ws-seq-b button:hover{background:var(--ws-ink);color:#fff}
+.ws-btn:focus-visible,.ws-sort-b button:focus-visible,.ws-seq-b button:focus-visible{outline:3px solid var(--ws-gold);outline-offset:2px}
+.ws-quiz{width:100%;border-collapse:collapse}
+.ws-quiz th{text-align:right;font-size:.85rem;color:var(--ws-mute);padding:4px 6px;border-bottom:1px solid var(--ws-line)}
+.ws-quiz td{padding:6px;border-bottom:1px solid var(--ws-line);vertical-align:top}
+.ws-q{width:52%;font-weight:500}
+.ws-src{color:var(--ws-mute);font-size:.82rem;font-weight:400}
+.ws-in{width:100%;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:5px 8px;background:#fff}
+.ws-key[hidden]{display:none !important}
+.ws-key{display:block;margin-top:3px;font-size:.88rem;color:var(--ws-ok);font-weight:600}
+.ws-sort{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px}
+.ws-sort-i{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:6px 8px;background:#fff}
+.ws-sort-t{font-family:"Frank Ruhl Libre",serif;font-size:1.08rem}
+.ws-sort-b{display:flex;gap:4px;flex-shrink:0}
+.ws-sort-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-sort-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-sort-i.ok button.on{background:var(--ws-ok);color:#fff;border-color:var(--ws-ok)} .ws-sort-i.bad button.on{background:var(--ws-bad);color:#fff;border-color:var(--ws-bad)}
+.ws-score{font-size:.9rem;color:var(--ws-ok)}
+.ws-seq{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.ws-seq-i{display:flex;align-items:center;gap:8px;border:1px solid var(--ws-line);border-radius:10px;padding:5px 8px;background:#fff}
+.ws-seq-n{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:7px;background:var(--t3b);font-weight:700}
+.ws-seq-t{flex:1}
+.ws-seq-b{display:flex;gap:4px}
+.ws-seq-i.ok{background:var(--ws-okb);border-color:var(--ws-ok)} .ws-seq-i.bad{background:var(--ws-badb);border-color:var(--ws-bad)}
+.ws-seq-msg{margin:6px 0 0;font-weight:600;min-height:1.2em}
+.ws-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-bottom:16px}
+.ws-card{border:1px solid var(--ws-line);border-radius:12px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+.ws-card header{display:flex;justify-content:space-between;gap:6px;align-items:baseline;padding:7px 10px;background:var(--ws-bg);border-bottom:1px solid var(--ws-line)}
+.ws-card header b{font-family:"Frank Ruhl Libre",serif;font-size:1.15rem}
+.ws-card header span{font-size:.82rem;color:var(--ws-mute)}
+.ws-ctext{margin:8px 10px 0;font-family:"Frank Ruhl Libre",serif;font-size:1.02rem;line-height:1.6;border-inline-start:3px solid var(--ws-gold);padding-inline-start:8px}
+.ws-cq{margin:8px 10px 4px;font-weight:600}
+.ws-ta{display:block;width:calc(100% - 20px);margin:0 10px 10px;font:inherit;border:1px solid var(--ws-line);border-radius:8px;padding:6px 8px;resize:vertical;margin-top:auto}
+.ws-bqs{list-style:none;margin:12px 0 16px;padding:0;display:grid;gap:10px}
+.ws-bq{border:1px solid var(--ws-line);border-radius:10px;background:#fff;padding:8px 10px}
+.ws-bq-h{font-weight:700} .ws-bq-h span{font-weight:400;color:var(--ws-mute);font-size:.88rem}
+.ws-bq p{margin:3px 0 6px}
+.ws-bq .ws-ta{width:100%;margin:0}
+
+.ws-res{display:flex;gap:8px;flex-wrap:wrap;margin:6px 2px 0;font-size:.92rem}
+.ws-res a{color:var(--ws-ink);background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:99px;padding:3px 12px;text-decoration:none}
+.ws-chnav{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
+.ws-chnav a{color:var(--ws-ink);font-weight:600}
+.ws-note{background:transparent !important;border:1px dashed var(--ws-line)}
+.ws-note .ws-vp{font-style:italic}
+.ws-cwho{margin:8px 10px 0;font-weight:700;font-family:"Frank Ruhl Libre",serif}
+.ws-cwho + .ws-ctext{margin-top:2px}
+.ws-wide{grid-column:1 / -1}
+.ws-sort3 .ws-sort-i{flex-wrap:wrap}
+.ws-bq-y{font-weight:700;color:var(--tb);margin-top:6px}
+.ws-bq-intro{color:var(--ws-mute);font-size:.95rem}
+.ws-v.ws-kv{background:#FFF0C2 !important;box-shadow:inset -4px 0 0 #D49A1E}
+.ws-v.ws-kv .ws-vt{font-weight:700}
+.ws-star{display:block;font-size:.8rem;line-height:1}
+.ws-legend{margin:0 0 6px;font-size:.88rem;color:var(--ws-mute);display:flex;align-items:center;gap:6px}
+.ws-legend-sw{display:inline-block;width:18px;height:12px;border-radius:3px;background:#FFF0C2;box-shadow:inset -3px 0 0 #D49A1E}
+.ws-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+@media (max-width:600px){.ws-q{width:auto}.ws-quiz,.ws-quiz tbody,.ws-quiz tr,.ws-quiz td{display:block;width:100%}.ws-quiz thead{display:none}.ws-quiz td{border:0;padding:3px 0}.ws-quiz tr{border-bottom:1px solid var(--ws-line);padding:6px 0}.ws-vt{font-size:1.18rem}}
+.ws-map a.on{background:var(--ws-ink);color:#fff;border-color:var(--ws-ink)}.ws-map a.on small{color:#E8EEF3}
+.ws-topic[hidden]{display:none}
+.ws-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 16px 16px;padding-top:12px;border-top:1px solid var(--ws-line)}
+.ws-pager button{font:inherit;font-weight:700;font-size:1.02rem;border:2px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:12px;padding:8px 16px;cursor:pointer}
+.ws-pager button.next{background:var(--ws-ink);color:#fff}
+.ws-pager button:focus-visible{outline:3px solid #F0B44C;outline-offset:2px}
+.ws-pg{color:var(--ws-mute);font-weight:600}
+@media print{.ws-topic[hidden]{display:block !important}.ws-pager{display:none}.ws-topic + .ws-topic{break-before:page}}
+@media print{
+ @page{size:A4;margin:7mm 8mm}
+ body{background:#fff;font-size:10pt}
+ .ws-wrap{max-width:none;padding:0}
+ .ws-map,.ws-howto,.ws-tools,.bm-send-panel,.bm-save-info,.ws-btn,.ws-score,.ws-help,.ws-seq-b,.ws-seq-msg,.ws-key,nav,.bm-skip-link{display:none !important}
+ .ws-hero{border:0;padding:0 0 4px;border-bottom:2px solid var(--ws-ink);border-radius:0}
+ .ws-hero h1{font-size:15pt}
+ .ws-who input{border:0;border-bottom:1px solid #999;border-radius:0;width:8rem}
+ .ws-topic{break-before:page;border:0;border-radius:0;margin-top:0}
+ .ws-t1{break-before:auto;margin-top:6px}
+ .ws-th{padding:4px 10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-th h2{font-size:13pt}
+ .ws-topic > :not(.ws-th){margin-inline:0}
+ .ws-step{margin:4px 0 2px;font-size:10pt}
+ .ws-step span{width:18px;height:18px;font-size:8pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-verses{display:block;column-count:2;column-gap:10px}
+ .ws-v{break-inside:avoid;margin-bottom:2px}
+ .ws-v{padding:2px 6px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-vt{font-size:10.5pt;line-height:1.35}
+ .ws-vp{font-size:8pt;line-height:1.25}
+ .ws-act{padding:5px 8px;margin-top:5px;border-width:1px}
+ .ws-act-h{margin-bottom:2px;font-size:10pt}
+ .ws-quiz td{padding:2px 4px}
+ .ws-in{border:0;border-bottom:1px dotted #888;border-radius:0;padding:2px 0}
+ .ws-sort{grid-template-columns:repeat(3,1fr);gap:3px}
+ .ws-sort-i{padding:2px 6px}
+ .ws-sort-t{font-size:10pt}
+ .ws-sort-b button{min-height:0;padding:0 6px;font-size:8.5pt;border-radius:99px;background:#fff !important;color:var(--ws-ink) !important}
+ .ws-sort-i.ok,.ws-sort-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(4,auto);gap:2px 8px}
+ .ws-seq-i.ok,.ws-seq-i.bad{background:#fff;border-color:var(--ws-line)}
+ .ws-seq-i{padding:2px 6px}
+ .ws-seq-n{min-width:22px;height:20px;background:#fff;border:1px solid #888;color:transparent}
+ .ws-cards{grid-template-columns:1fr 1fr;gap:6px;margin-bottom:0}
+ .ws-card{break-inside:avoid}
+ .ws-card header{padding:3px 8px}
+ .ws-card header b{font-size:10.5pt}
+ .ws-ctext{font-size:8.5pt;line-height:1.3;margin:2px 8px 0}
+ .ws-cq{margin:4px 8px 2px;font-size:9.5pt}
+ .ws-ta{border:0;border-bottom:1px dotted #888;border-radius:0;height:2.3em !important;min-height:0;resize:none;margin-bottom:3px}
+ ::placeholder{color:transparent !important}
+ .ws-cards.c3{grid-template-columns:repeat(3,1fr)}
+ .ws-in{height:1.45em}
+ .ws-quiz td,.ws-quiz th{font-size:9.3pt;padding:1px 4px}
+ .ws-bq{break-inside:avoid;padding:5px 8px}
+ .ws-bq .ws-ta{height:2.6em !important}
+ .ws-bq{padding:3px 8px}
+ .ws-bq p{margin:1px 0 2px;font-size:9.5pt}
+ .ws-bqs{gap:5px;margin-top:6px}
+ .ws-res,.ws-chnav{display:none !important}
+ .ws-v.ws-kv,.ws-legend-sw{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .ws-legend{font-size:8pt;margin:0 0 2px}
+ .ws-star{font-size:7pt}
+ .ws-cwho{margin:3px 8px 0;font-size:9.5pt}
+ .ws-bq-y{margin-top:2px;font-size:10pt}
+ .ws-sort3{grid-template-columns:1fr 1fr}
+
+}
+
+.sp-part[hidden]{display:none}
+.sp-map{position:sticky;top:0;z-index:3;background:var(--ws-bg);padding:6px 0}
+.sp-map a{display:flex;flex-direction:column;opacity:.75}
+.sp-map a small{font-weight:500;font-size:.85rem;opacity:.95}
+.sp-map a.on{opacity:1;box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ws-ink)}
+.sp-map a.m0{background:#B07A2B}
+.sp-t0 .sp-ph{background:#B07A2B}
+.sp-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 10px;padding-top:12px;border-top:2px solid var(--ws-line)}
+.sp-pager button{font:inherit;font-weight:800;font-size:1.1rem;border:2px solid var(--ws-ink);background:#fff;color:var(--ws-ink);border-radius:12px;padding:10px 18px;cursor:pointer}
+.sp-pager button.next{background:var(--ws-ink);color:#fff}
+.sp-pager button:focus-visible{outline:3px solid #F0B44C;outline-offset:2px}
+.sp-pg{color:var(--ws-mute);font-weight:700}
+@media print{.sp-part[hidden]{display:block !important}.sp-pager,.sp-map{display:none}.sp-part + .sp-part{break-before:page}}
+.sp-four{margin:0 0 8px;font-size:1.08rem}
+.sp-st ul{margin:4px 0 0;padding-inline-start:20px}.sp-st li{margin:2px 0;line-height:1.55;font-size:1.02rem}
+.sp-sth{margin:0}.sp-eq{color:var(--ws-mute);font-weight:600}
+.sp-ask{margin:4px 0 0;font-size:.95rem;color:var(--ws-mute)}
+.sp-in{margin:6px 0 0;font-size:.85rem;color:var(--ws-mute)}
+.sp-st.sp-def{border:2px solid #3F6E66;background:#EEF6F4}.sp-st.sp-root{border:2px solid #B07A2B;background:#FBF3E4}
+.sp-st.sp-law{border:2px solid #5B6B8A;background:#EEF1F7}.sp-st.sp-who{border:2px solid #8A3B2E;background:#F8ECE9}
+.sp-tip{margin:10px 0 0;font-size:1.1rem;background:#FFF6D6;border-radius:10px;padding:8px 12px}
+.sp-tagp{margin-inline-start:auto;font-size:.85rem;font-weight:700;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.sp-tagp.sp-star{background:#FFF0B8;color:#6A4A00}.sp-tagp.sp-def{background:#E1EFEC;color:#2C5A52}.sp-tagp.sp-root{background:#F6E8CF;color:#7A5417}.sp-tagp.sp-law{background:#E4E9F2;color:#3D4C6B}.sp-tagp.sp-who{background:#F3E0DB;color:#7A2E22}
+.sp-ch{flex-wrap:wrap}
+@media print{.sp-st{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+.sp-sum{background:#fff;border:2px solid #E2C26A;border-radius:16px;padding:12px 16px;margin:14px 0 0}
+.sp-sum h2{margin:0 0 6px;font-family:"Frank Ruhl Libre",serif;font-size:1.5rem;color:var(--ws-ink)}
+.sp-one{margin:0 0 10px;font-size:1.15rem;background:#FFF6D6;border-radius:10px;padding:8px 12px}
+.sp-sumg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.sp-st{background:var(--ws-paper);border:1px solid var(--ws-line);border-radius:12px;padding:8px 12px}
+.sp-st b{font-size:1.1rem}.sp-st p{margin:4px 0 0;font-size:1.02rem;line-height:1.6}
+.sp-si{font-size:1.4rem;margin-inline-end:6px}
+.sp-wrap{max-width:820px}
+.sp-intro{background:#fff;border:1px solid var(--ws-line);border-radius:14px;padding:12px 16px;margin:12px 0 0;font-size:1.05rem}
+.sp-intro ol{margin:6px 0 0;padding-inline-start:22px}.sp-intro li{margin:3px 0}
+.sp-map{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 0}
+.sp-map a{flex:1 1 160px;text-decoration:none;color:#fff;border-radius:10px;padding:10px 12px;font-weight:700;font-size:1.02rem}
+.sp-map a.m1{background:var(--t1)}.sp-map a.m2{background:var(--t2)}.sp-map a.m3{background:var(--t3)}.sp-map a.mb{background:var(--tb)}
+.sp-part{margin-top:22px}
+.sp-ph{font-family:"Frank Ruhl Libre",serif;font-size:1.55rem;color:#fff;margin:0 0 10px;padding:10px 16px;border-radius:12px}
+.sp-t1 .sp-ph{background:var(--t1)}.sp-t2 .sp-ph{background:var(--t2)}.sp-t3 .sp-ph{background:var(--t3)}.sp-bag .sp-ph{background:var(--tb)}
+.sp-card{background:var(--ws-paper);border:2px solid var(--ws-line);border-radius:16px;margin:0 0 16px;overflow:hidden}
+.sp-t1 .sp-card{border-color:#BFD6D1}.sp-t2 .sp-card{border-color:#E7D3B0}.sp-t3 .sp-card{border-color:#E8C6BE}
+.sp-ch{display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--ws-line)}
+.sp-ch h3{margin:0;font-size:1.3rem;color:var(--ws-ink)}
+.sp-n{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;color:#fff;font-weight:800;font-size:1.05rem}
+.sp-t1 .sp-n{background:var(--t1)}.sp-t2 .sp-n{background:var(--t2)}.sp-t3 .sp-n{background:var(--t3)}
+.sp-row{padding:10px 16px}
+.sp-row + .sp-row{border-top:1px dashed var(--ws-line)}
+.sp-lab{margin:0 0 4px;font-weight:800;font-size:.95rem;color:var(--ws-mute)}
+.sp-text{margin:0;font-family:"Frank Ruhl Libre",serif;font-size:1.45rem;line-height:1.85;color:#14212B}
+.sp-plain p:last-child{margin:0;font-size:1.15rem;line-height:1.7}
+.sp-plain{background:#F3F8F6}
+.sp-q{background:#FFFBEF}
+.sp-qt{margin:0 0 4px;font-size:1.2rem;font-weight:700}
+.sp-start{margin:0 0 6px;color:var(--ws-mute)}
+.sp-ta{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;line-height:1.6;border:2px solid var(--ws-line);border-radius:10px;padding:8px 10px;background:#fff;min-height:3.4em}
+.sp-ta:focus{outline:3px solid #F0B44C;border-color:#F0B44C}
+.sp-hint{margin-top:8px;font:inherit;font-size:.95rem;font-weight:700;border:2px solid #E2C26A;background:#fff;border-radius:10px;padding:6px 12px;cursor:pointer;color:#6A4A00}
+.sp-hint:focus-visible{outline:3px solid var(--ws-ink);outline-offset:2px}
+.sp-card.show-hint .sp-ans{background:#FFE37A;border-radius:4px;box-shadow:0 0 0 3px #FFE37A;font-weight:700}
+.sp-card.show-hint .sp-hint{background:#FFE37A}
+.sp-bagnote{margin:0 0 8px;font-size:1.05rem}
+.sp-bqs{list-style:none;margin:0;padding:0}
+.sp-by{font-weight:800;color:var(--tb);margin:14px 0 6px;font-size:1.1rem}
+.sp-bq{background:var(--ws-paper);border:2px solid #C9D6E8;border-radius:14px;padding:10px 14px;margin:0 0 10px}
+.sp-bqt{margin:0 0 6px;font-size:1.1rem;line-height:1.65}
+.sp-where{margin:0 0 6px;font-weight:700;color:var(--tb)}
+.sp-where a{display:inline-block;margin-inline-start:4px;background:#E5EDF7;border-radius:99px;padding:1px 10px;color:var(--tb);text-decoration:none}
+@media (max-width:600px){.sp-text{font-size:1.25rem}}
+@media print{.sp-hint,.sp-map,.sp-intro{display:none}.sp-card,.sp-bq{break-inside:avoid}.sp-text{font-size:1.15rem;line-height:1.6}.sp-ph{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+<main id="main-content" class="ws-wrap sp-wrap">
+<header class="ws-hero">
+ <div><h1>מצוות תלמוד תורה</h1><p class="ws-sub">ספר החינוך, מצוה תי"ט · לקט מצוות</p></div>
+ <div class="ws-who" id="printHeader">
+  <label>שם: <input type="text" id="studentName" data-bm-persist="ws-bereshit" autocomplete="off"></label>
+  <label>כיתה: <input type="text" id="studentClass" data-bm-persist="ws-bereshit" autocomplete="off" style="width:6rem"></label>
+ </div>
+</header>
+<nav class="sp-map" aria-label="עמודי הדף"><a class="m0" href="#t0">📌 תקציר<small>מה צריך לדעת</small></a><a class="m1" href="#t1">📜 חלק א<small>כרטיסים 1 עד 5</small></a><a class="m2" href="#t2">👶 חלק ב<small>כרטיסים 6 עד 12</small></a><a class="m3" href="#t3">⏳ חלק ג<small>כרטיסים 13 עד 19</small></a><a class="mb" href="#bagrut">🎓 בגרות<small>שאלות מבחינות</small></a></nav><section class="sp-part sp-t0" id="t0"><h2 class="sp-ph">📌 לפני שמתחילים</h2><section class="sp-sum" aria-labelledby="sumH"><h2 id="sumH">📌 תקציר המצווה</h2><p class="sp-one"><b>במשפט אחד:</b> כל יהודי חייב ללמוד תורה וללמד אותה, כל החיים - כי רק כך יודעים איך לקיים את המצוות.</p><p class="sp-four">בספר החינוך, לכל מצווה יש <b>4 חלקים</b>. בבגרות שואלים על כל חלק בנפרד - צריך לדעת מה שייך לאיזה חלק:</p><div class="sp-sumg"><div class="sp-st sp-def"><p class="sp-sth"><span class="sp-si" aria-hidden="true">📜</span><b>הגדרת המצווה</b> <span class="sp-eq">= מה המצווה?</span></p><p class="sp-ask">כששואלים &quot;מה המצווה?&quot; או &quot;מהי הגדרת המצווה?&quot; - עונים:</p><ul><li>ללמוד תורה <b>וגם ללמד</b> אותה - כדי לדעת איך עושים את המצוות, וממה צריך להישמר.</li><li>"ושננתם לבניך": "בניך" - אלו התלמידים. "ושננתם" - לדעת היטב, ולענות מיד בלי לגמגם.</li></ul><p class="sp-in">כרטיסים 1-3</p></div><div class="sp-st sp-root"><p class="sp-sth"><span class="sp-si" aria-hidden="true">💡</span><b>שורש המצווה</b> <span class="sp-eq">= למה יש מצווה כזו?</span></p><p class="sp-ask">כששואלים &quot;מהו שורש המצווה?&quot; או &quot;למה?&quot; - עונים:</p><ul><li>רק <b>בלימוד</b> האדם מכיר את דרכי ה'. בלי לימוד - לא יודע ולא מבין, "ונחשב כבהמה".</li></ul><p class="sp-in">כרטיס 4</p></div><div class="sp-st sp-law"><p class="sp-sth"><span class="sp-si" aria-hidden="true">⚖️</span><b>דיני המצווה</b> <span class="sp-eq">= הפרטים: מתי, מי, כמה?</span></p><p class="sp-ask">כששואלים על &quot;דיני המצווה&quot; - עונים:</p><ul><li>מתחילים כשהילד מתחיל לדבר, ולא מכבידים על ילד קטן.</li><li>לומדים עד יום המוות. כולם חייבים - עני ועשיר, בריא וחולה.</li><li>מחלקים את הזמן לשלושה: תורה שבכתב, תורה שבעל פה, להבין לעומק. ולא אומרים "לכשאפנה אשנה".</li></ul><p class="sp-in">כרטיסים 6-18</p></div><div class="sp-st sp-who"><p class="sp-sth"><span class="sp-si" aria-hidden="true">📍</span><b>על מי? (ונוהגת)</b> <span class="sp-eq">= איפה, מתי ועל מי?</span></p><p class="sp-ask">כששואלים &quot;על מי המצווה?&quot; - עונים:</p><ul><li>בכל מקום ובכל זמן, על גברים - "בניכם" ולא בנותיכם.</li></ul><p class="sp-in">כרטיס 19</p></div></div><p class="sp-tip">⭐ <b>חשוב לבגרות:</b> "הַמִּצְוָה הַזֹּאת הִיא אֵם לְכֻלָּן" (כרטיס 5) = לימוד התורה הוא <b>הבסיס</b> של כל המצוות.</p><p class="sp-tip">💡 <b>איך לא להתבלבל?</b> <b>הגדרה</b> = <b>מה</b> עושים. <b>שורש</b> = <b>למה</b> עושים.</p></section><div class="sp-intro"><b>איך עובדים בדף?</b> בכל כרטיס יש 3 שלבים:<ol><li><b>📖 קוראים</b> את הטקסט מספר החינוך.</li><li><b>💬 מה כתוב כאן?</b> - קוראים את ההסבר הפשוט.</li><li><b>✏️ שאלה</b> - עונים. אפשר להתחיל במילים שכתובות, ואם קשה - לוחצים על <b>💡 רמז</b>, והתשובה תסומן בצהוב בטקסט.</li></ol><p style="margin:6px 0 0">הכול נשמר לבד במכשיר.</p></div></section>
+<section class="sp-part sp-t1" id="t1"><h2 class="sp-ph">📜 חלק א: מהי המצווה, ולמה?</h2><article class="sp-card" id="c1"><header class="sp-ch"><span class="sp-n">1</span><h3>📜 מה המצווה?</h3><span class="sp-tagp sp-def">📜 הגדרת המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">מצות עשה <span class="sp-ans">ללמוד חכמת התורה וללמדה</span>, כלומר כיצד נעשה המצוות, ונשמר ממה שמנענו האל ממנו, ולדעת גם כן משפטי התורה על כיוון האמת.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>המצווה היא ללמוד תורה וגם ללמד אותה. למה? כדי לדעת איך עושים את המצוות, וממה צריך להישמר.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q1">מה המצווה?</label></p><p class="sp-start">מתחילים כך: <b>המצווה היא ללמוד תורה ו...</b></p><textarea class="answer sp-ta" id="f-q1" data-id="q1" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c2"><header class="sp-ch"><span class="sp-n">2</span><h3>👨‍👦 מי הם &quot;בניך&quot;?</h3><span class="sp-tagp sp-def">📜 הגדרת המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ועל כל זה נאמר &quot;ושננתם לבניך&quot; (דברים ו, ז), ואמרו רבותינו זכרונם לברכה: <span class="sp-ans">בניך — אלו תלמידיך</span>, וכן אתה מוצא שהתלמידים קרויים בנים, שנאמר &quot;ויצאו בני הנביאים&quot; (מלכים ב ב, ג).</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>התורה אומרת &quot;ושננתם לבניך&quot; - ללמד את הבנים. חז&quot;ל אומרים: &quot;בניך&quot; הם גם התלמידים. גם התלמידים של הנביאים נקראו &quot;בני הנביאים&quot;.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q2">לפי חז&quot;ל, מי הם &quot;בניך&quot;?</label></p><p class="sp-start">מתחילים כך: <b>&quot;בניך&quot; הם...</b></p><textarea class="answer sp-ta" id="f-q2" data-id="q2" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c3"><header class="sp-ch"><span class="sp-n">3</span><h3>🗣️ מה זה &quot;ושננתם&quot;?</h3><span class="sp-tagp sp-def">📜 הגדרת המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ושם נאמר &quot;ושננתם&quot; — <span class="sp-ans">שיהיו מסודרים בתוך פיך</span>, כשאדם שואלך דבר אל תהא מגמגם לו, אלא <span class="sp-ans">תהא אומר לו מיד</span>.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>&quot;ושננתם&quot; = לחזור על התורה הרבה פעמים, עד שהיא מסודרת לך בפה. כשמישהו שואל אותך - עונים מיד, בלי לגמגם.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q3">מה פירוש המילה &quot;ושננתם&quot;?</label></p><p class="sp-start">מתחילים כך: <b>&quot;ושננתם&quot; פירושו שהדברים יהיו... וכששואלים אותי, אני...</b></p><textarea class="answer sp-ta" id="f-q3" data-id="q3" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c4"><header class="sp-ch"><span class="sp-n">4</span><h3>💡 למה צריך ללמוד?</h3><span class="sp-tagp sp-root">💡 שורש המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">שרש מצוה זו ידוע: כי <span class="sp-ans">בלימוד ידע האדם דרכי השם יתברך</span>, וזולתו לא ידע ולא יבין, ונחשב כבהמה.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>למה יש מצווה ללמוד? כי רק כשלומדים - מכירים את הדרכים של ה&#x27;. מי שלא לומד - לא יודע ולא מבין.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q4">למה חשוב ללמוד תורה?</label></p><p class="sp-start">מתחילים כך: <b>כי בלימוד האדם...</b></p><textarea class="answer sp-ta" id="f-q4" data-id="q4" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c5"><header class="sp-ch"><span class="sp-n">5</span><h3>🌳 &quot;אם לכולן&quot;</h3><span class="sp-tagp sp-star">⭐ חשוב לבגרות</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">והעובר על זה ולא למד את בנו תורה, עד שידע לקרות בספר תורה ויבין פירוש הכתובים כפשטן, בטל עשה זה. וכן כל מי שיש סיפק בידו ללמד בשום צד, הוא בכלל עשה זה, וענשו גדול מאד אם לא יקימנו, <span class="sp-ans">כי המצווה הזאת היא אם לכולן</span>.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>מי שלא לימד את בנו תורה - ביטל מצווה. מי שיכול ללמד ולא מלמד - העונש שלו גדול מאוד. למה? כי המצווה הזאת היא &quot;אם&quot; (=אמא, הבסיס) של כל המצוות: בלי ללמוד, לא יודעים איך לקיים אותן.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q5">למה לימוד תורה הוא &quot;אם&quot; (=הבסיס) לכל המצוות?</label></p><p class="sp-start">מתחילים כך: <b>כי בלי ללמוד, אי אפשר...</b></p><textarea class="answer sp-ta" id="f-q5" data-id="q5" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article></section><section class="sp-part sp-t2" id="t2"><h2 class="sp-ph">👶 חלק ב: מלמדים את הילדים</h2><article class="sp-card" id="c6"><header class="sp-ch"><span class="sp-n">6</span><h3>👶 מתי מתחילים ללמד ילד?</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">מאימתי מתחיל האב ללמד את בנו תורה? <span class="sp-ans">משיתחיל לדבר</span> — מלמדו &quot;תורה צוה לנו משה&quot; (דברים לג, ד) ופסוק ראשון מקריאת שמע, שהוא &quot;שמע ישראל&quot;</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>האבא מתחיל ללמד את הילד כשהילד מתחיל לדבר. הוא מלמד אותו שני פסוקים: &quot;תורה צוה לנו משה&quot; ו&quot;שמע ישראל&quot;.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q6">מתי האב מתחיל ללמד את בנו תורה?</label></p><p class="sp-start">מתחילים כך: <b>כשהילד מתחיל...</b></p><textarea class="answer sp-ta" id="f-q6" data-id="q6" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c7"><header class="sp-ch"><span class="sp-n">7</span><h3>🏫 מתי הולכים למורה?</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ואחר כך מלמדו מעט מעט מפסוקי התורה עד שיהא <span class="sp-ans">בן שש או בן שבע</span>, שמוליכו אצל מלמדי תינוקות.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>אחר כך האבא מלמד את הילד עוד פסוקים, מעט מעט. בגיל שש או שבע - הוא מביא אותו למורה (מלמד תינוקות).</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q7">באיזה גיל מביאים את הילד למורה?</label></p><p class="sp-start">מתחילים כך: <b>בגיל...</b></p><textarea class="answer sp-ta" id="f-q7" data-id="q7" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c8"><header class="sp-ch"><span class="sp-n">8</span><h3>🪶 לא להכביד על ילד קטן</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">וראוי לכל בן דעת, שיתן לבו <span class="sp-ans">שלא להכביד על הילד</span> בלימוד בעודנו <span class="sp-ans">רך האברים ורך הלבב</span>, עד שיגדל ויתחזק כח לבו ותקף אבריו...</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>לא מעמיסים הרבה לימוד על ילד קטן. למה? כי הגוף שלו והלב שלו עוד רכים וחלשים.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q8">למה לא מעמיסים הרבה לימוד על ילד קטן?</label></p><p class="sp-start">מתחילים כך: <b>כי הילד עדיין...</b></p><textarea class="answer sp-ta" id="f-q8" data-id="q8" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c9"><header class="sp-ch"><span class="sp-n">9</span><h3>💪 כשהילד גדל</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ואולם, אחר התחזק כוחו ויאורו עיניו להבין לקול מוריו, אז ראוי וכשר הדבר ומחייב <span class="sp-ans">להביא צווארו בעולה של תורה</span>.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>כשהילד מתחזק ומתחיל להבין את המורים - צריך ללמוד איתו ברצינות. &quot;עולה של תורה&quot; = ללמוד ברצינות ובהתמדה.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q9">מה עושים כשהילד מתחזק ומבין?</label></p><p class="sp-start">מתחילים כך: <b>כשהילד מתחזק, צריך...</b></p><textarea class="answer sp-ta" id="f-q9" data-id="q9" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c10"><header class="sp-ch"><span class="sp-n">10</span><h3>📚 מה לימד הסבא את זבולון?</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">עד היכן חייב אדם ללמד את בנו תורה? אמר רב יהודה אמר שמואל: כגון זבולון בן דן — אדם שהיה בדורם ששמו כן, שלמדו אבי אביו <span class="sp-ans">מקרא, משנה, תלמוד, הלכות, ואגדות</span>.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>זבולון בן דן היה אדם שהסבא שלו (אבא של אבא) לימד אותו הרבה: מקרא, משנה, תלמוד, הלכות ואגדות. החובה הבסיסית היא ללמד את הבן מקרא - ומי שמלמד יותר, תבוא עליו ברכה.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q10">מה לימד הסבא את זבולון בן דן?</label></p><p class="sp-start">מתחילים כך: <b>הוא לימד אותו מקרא, ...</b></p><textarea class="answer sp-ta" id="f-q10" data-id="q10" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c11"><header class="sp-ch"><span class="sp-n">11</span><h3>🧑 מי שלא לימדו אותו</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ומי שלא למדו אותו אבותיו שהם חייבין בזה, כגון אביו ואבי אביו, <span class="sp-ans">חייב ללמד עצמו</span> כשיהיה גדול ויכיר בדבר.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>אם האבא והסבא לא לימדו אותו תורה - כשהוא גדל, הוא חייב ללמוד לבד.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q11">מה צריך לעשות מי שאבא שלו לא לימד אותו תורה?</label></p><p class="sp-start">מתחילים כך: <b>הוא חייב...</b></p><textarea class="answer sp-ta" id="f-q11" data-id="q11" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c12"><header class="sp-ch"><span class="sp-n">12</span><h3>🏘️ מורים בכל עיר</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">שחייב הצבור שבכל מקום ומקום <span class="sp-ans">להושיב מלמדי תינוקות</span>, ועיר שאין בה תינוקות של בית רבן תחרב, ועשרים וחמשה תינוקות מושיבין אצל מלמד אחד.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>כל עיר חייבת לדאוג שיהיו מורים לילדים. מורה אחד - לעשרים וחמישה ילדים.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q12">מה חייבת לעשות כל עיר?</label></p><p class="sp-start">מתחילים כך: <b>כל עיר חייבת...</b></p><textarea class="answer sp-ta" id="f-q12" data-id="q12" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article></section><section class="sp-part sp-t3" id="t3"><h2 class="sp-ph">⏳ חלק ג: לומדים כל החיים</h2><article class="sp-card" id="c13"><header class="sp-ch"><span class="sp-n">13</span><h3>⏳ עד מתי לומדים?</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ועד אימתי חייב כל אדם ללמד תורה? <span class="sp-ans">עד יום מותו</span>, שנאמר &quot;ופן יסורו מלבבך כל ימי חייך&quot; (דברים ד, ט).</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>לומדים תורה כל החיים - עד היום האחרון.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q13">עד מתי חייב אדם ללמוד תורה?</label></p><p class="sp-start">מתחילים כך: <b>עד...</b></p><textarea class="answer sp-ta" id="f-q13" data-id="q13" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c14"><header class="sp-ch"><span class="sp-n">14</span><h3>🤝 מי חייב ללמוד?</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">וכל אחד מישראל חייב בתלמוד תורה (יומא לה:), <span class="sp-ans">בין עני בין עשיר, בין בריא בין בעל ייסורין</span>.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>כל אחד חייב ללמוד: עני ועשיר, בריא וחולה. &quot;בעל ייסורין&quot; = אדם שסובל, חולה.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q14">מי חייב ללמוד תורה? כתבו שתי דוגמאות.</label></p><p class="sp-start">מתחילים כך: <b>כל אחד חייב: גם עני וגם...</b></p><textarea class="answer sp-ta" id="f-q14" data-id="q14" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c15"><header class="sp-ch"><span class="sp-n">15</span><h3>🕒 שלושה חלקים</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">שחייב אדם לחלק זמנו לשלשה חלקים: שליש בעסק <span class="sp-ans">תורה שבכתב</span>, ושליש בעסק <span class="sp-ans">תורה שבעל פה</span> — כלומר להיות בקי בגרסת המשניות והבריתות, ושליש <span class="sp-ans">להבין העניינים משורש</span>.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>מחלקים את זמן הלימוד לשלושה חלקים: 1. תורה שבכתב. 2. תורה שבעל פה (משניות). 3. להבין את הדברים לעומק.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q15">לאילו שלושה חלקים מחלקים את זמן הלימוד?</label></p><p class="sp-start">מתחילים כך: <b>1. תורה שבכתב. 2. ... 3. ...</b></p><textarea class="answer sp-ta" id="f-q15" data-id="q15" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c16"><header class="sp-ch"><span class="sp-n">16</span><h3>⏰ &quot;לכשאפנה אשנה&quot;</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">שלא יאמר אדם: &quot;לכשאפנה אשנה&quot; <span class="sp-ans">שמא לא יפנה לעולם</span>, כי לא ידע האדם מה ילד יום...</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>&quot;לכשאפנה אשנה&quot; = כשיהיה לי זמן פנוי - אלמד. אסור לחשוב כך, כי אולי אף פעם לא יהיה זמן פנוי.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q16">למה אסור לומר &quot;כשיהיה לי זמן - אלמד&quot;?</label></p><p class="sp-start">מתחילים כך: <b>כי אולי...</b></p><textarea class="answer sp-ta" id="f-q16" data-id="q16" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c17"><header class="sp-ch"><span class="sp-n">17</span><h3>🙏 עזרה מן השמים</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">וכל שעושה כן וחפץ בברכה, <span class="sp-ans">מן השמים מסייעין אותו</span> ומקילין מעליו טרדות העולם המבהילות.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>מי שלומד גם כשהוא עסוק - ה&#x27; עוזר לו, והטרדות שלו נעשות קלות יותר.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q17">מה מקבל מי שלומד גם כשהוא עסוק?</label></p><p class="sp-start">מתחילים כך: <b>מן השמים...</b></p><textarea class="answer sp-ta" id="f-q17" data-id="q17" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c18"><header class="sp-ch"><span class="sp-n">18</span><h3>💧 התורה דומה למים</h3><span class="sp-tagp sp-law">⚖️ דיני המצווה</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ותחילת דינו של אדם אחר המוות, הוא על שנתבטל מן הלמוד, וכמו שדרשו זכרונם לברכה (קידושין מ:) מדכתיב: &quot;פוטר מים ראשית מדון&quot; (משלי יז, יד), כלומר, מי שפוטר עצמו מן המים, ראשית קטטה הוא לנפשו אחר שימות. (ואין מים אלא תורה, שנאמר &quot;הוי כל צמא לכו למים&quot; (ישעיהו נה, א), ונמשלו דברי תורה למים, לפי שאין התורה מתקיימת, אלא <span class="sp-ans">באיש דכא ושפל רוח, ולא בגבה לב</span>, כמו שהמים גם כן <span class="sp-ans">אין עומדין בהרים, אלא בעמקים</span> (תענית ז.).)</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>אחרי המוות, שואלים את האדם קודם כל: למה לא למדת? &quot;מים&quot; = תורה. המשל: מים לא נשארים על ההרים הגבוהים - הם יורדים ונשארים בעמקים הנמוכים. הנמשל: כך התורה נשארת אצל אדם עניו וצנוע (&quot;שפל רוח&quot;), ולא אצל אדם גאוותן (&quot;גבה לב&quot;).</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q18">מה המשל ומה הנמשל?</label></p><p class="sp-start">מתחילים כך: <b>המשל: המים לא עומדים ב... אלא ב... הנמשל: התורה מתקיימת באדם...</b></p><textarea class="answer sp-ta" id="f-q18" data-id="q18" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article><article class="sp-card" id="c19"><header class="sp-ch"><span class="sp-n">19</span><h3>👦 על מי המצווה?</h3><span class="sp-tagp sp-who">📍 על מי (ונוהגת)</span></header><div class="sp-row sp-read"><p class="sp-lab">📖 קוראים</p><blockquote class="sp-text">ונוהגת מצוה זו בכל מקום ובכל זמן, <span class="sp-ans">בזכרים אבל לא בנקבות</span>, שנאמר &quot;בניכם&quot; (דברים יא, יט) - ולא בנותיכם.</blockquote></div><div class="sp-row sp-plain"><p class="sp-lab">💬 מה כתוב כאן?</p><p>המצווה בכל מקום ובכל זמן, על גברים: &quot;בניכם&quot; - ולא בנותיכם. לכן גם אישה לא חייבת ללמד את בנה.</p></div><div class="sp-row sp-q"><p class="sp-lab">✏️ שאלה</p><p class="sp-qt"><label for="f-q19">על מי חלה המצווה?</label></p><p class="sp-start">מתחילים כך: <b>המצווה חלה על...</b></p><textarea class="answer sp-ta" id="f-q19" data-id="q19" rows="2"></textarea><button type="button" class="sp-hint" data-hint aria-pressed="false">💡 רמז: איפה התשובה בטקסט?</button></div></article></section><section class="sp-part sp-bag" id="bagrut"><h2 class="sp-ph">🎓 שאלות בגרות</h2><p class="sp-bagnote">אלה השאלות מהבגרות. ליד כל שאלה כתוב באיזה כרטיס נמצאת התשובה.</p><ol class="sp-bqs"><li class="sp-by">📅 תשע&quot;ט (2019) · שאלה 5</li><li class="sp-bq"><p class="sp-bqt"><b>1.</b> א. 1. על פי בעל ספר החינוך, כיצד על המלמד להתייחס לתלמיד בן שש שנמצא בתחילת דרכו בלימוד התורה? 2. על פי בעל ספר החינוך, כיצד על המלמד להתייחס לתלמיד זמן מה לאחר שהתחיל התלמיד ללמוד, ומדוע היחס לתלמיד משתנה בזמן זה?</p><p class="sp-where">📍 איפה התשובה? <a href="#c8">כרטיס 8</a> <a href="#c9">כרטיס 9</a></p><textarea class="answer sp-ta" id="f-b1" data-id="b1" rows="3" aria-label="תשובה לשאלת בגרות 1"></textarea></li><li class="sp-bq"><p class="sp-bqt"><b>2.</b> ב. 1. &quot;ואל תאמר לכשאפנה אשנה...&quot; (אבות, פרק ב&#x27;, משנה ד&#x27;). על פי בעל ספר החינוך, הסבר מהו החשש העולה ממשנה זו בנוגע לקיום מצוות תלמוד תורה. 2. מהי ההדרכה של בעל ספר החינוך בנוגע לחשש זה?</p><p class="sp-where">📍 איפה התשובה? <a href="#c16">כרטיס 16</a> <a href="#c17">כרטיס 17</a></p><textarea class="answer sp-ta" id="f-b2" data-id="b2" rows="3" aria-label="תשובה לשאלת בגרות 2"></textarea></li><li class="sp-by">📅 תש&quot;ף (2020) · שאלה 6</li><li class="sp-bq"><p class="sp-bqt"><b>3.</b> א. 1. &quot;ושננתם לבניך&quot; (דברים, ו&#x27;, ז&#x27;). לפי דרשת חז&quot;ל, מי הם &quot;בניך&quot;, ומהו פירוש המילה &quot;ושננתם&quot;? 2. מדוע אישה אינה חייבת ללמד את בנה תורה?</p><p class="sp-where">📍 איפה התשובה? <a href="#c2">כרטיס 2</a> <a href="#c3">כרטיס 3</a> <a href="#c19">כרטיס 19</a></p><textarea class="answer sp-ta" id="f-b3" data-id="b3" rows="3" aria-label="תשובה לשאלת בגרות 3"></textarea></li><li class="sp-bq"><p class="sp-bqt"><b>4.</b> ב. בעל ספר החינוך כתב: &quot;ונמשלו דברי תורה למים&quot;. הסבר את המשל ואת הנמשל.</p><p class="sp-where">📍 איפה התשובה? <a href="#c18">כרטיס 18</a></p><textarea class="answer sp-ta" id="f-b4" data-id="b4" rows="3" aria-label="תשובה לשאלת בגרות 4"></textarea></li><li class="sp-by">📅 תשפ&quot;ב (2022) · שאלה 5</li><li class="sp-bq"><p class="sp-bqt"><b>5.</b> א. בספר החינוך מובאת שאלת הגמרא: &quot;עד היכן חייב אדם ללמד את בנו תורה?&quot;. הסבירו בלשונכם את תשובת הגמרא על שאלה זו. בתשובתכם פרטו מהו תוכן הלימוד ועל מי מוטל החיוב ללמד.</p><p class="sp-where">📍 איפה התשובה? <a href="#c10">כרטיס 10</a></p><textarea class="answer sp-ta" id="f-b5" data-id="b5" rows="3" aria-label="תשובה לשאלת בגרות 5"></textarea></li><li class="sp-bq"><p class="sp-bqt"><b>6.</b> ב. 1. על פי חז&quot;ל, אדם חייב לחלק את זמן הלימוד שלו &quot;לשלושה חלקים&quot;. מה הם שלושת החלקים? 2. על פי חז&quot;ל, לא יאמר אדם &quot;לכשאפנה אשנה&quot; – הסבירו מדוע.</p><p class="sp-where">📍 איפה התשובה? <a href="#c15">כרטיס 15</a> <a href="#c16">כרטיס 16</a></p><textarea class="answer sp-ta" id="f-b6" data-id="b6" rows="3" aria-label="תשובה לשאלת בגרות 6"></textarea></li><li class="sp-bq"><p class="sp-bqt"><b>7.</b> ג. בעל ספר החינוך כתב: &quot;המצווה הזאת היא אם לכולן&quot; – הסבירו את הכוונה במילים המודגשות בקו.</p><p class="sp-where">📍 איפה התשובה? <a href="#c5">כרטיס 5</a></p><textarea class="answer sp-ta" id="f-b7" data-id="b7" rows="3" aria-label="תשובה לשאלת בגרות 7"></textarea></li><li class="sp-by">📅 תשפ&quot;ה (2025) · שאלה 4</li><li class="sp-bq"><p class="sp-bqt"><b>8.</b> א. &quot;ושננתם לבניך&quot; (דברים ו&#x27;, ז&#x27;). על פי דרשת חז&quot;ל, מהו פירוש המילה &quot;ושננתם&quot;, ומי הם &quot;בניך&quot;?</p><p class="sp-where">📍 איפה התשובה? <a href="#c2">כרטיס 2</a> <a href="#c3">כרטיס 3</a></p><textarea class="answer sp-ta" id="f-b8" data-id="b8" rows="3" aria-label="תשובה לשאלת בגרות 8"></textarea></li><li class="sp-bq"><p class="sp-bqt"><b>9.</b> ב. 1. על פי בעל ספר החינוך, ממתי האב צריך להתחיל ללמד את בנו תורה? 2. על פי בעל ספר החינוך, כיצד על המלמד להתייחס לתלמיד בן שש שנמצא בתחילת דרכו בלימוד התורה? 3. באיזה שלב המלמד צריך לשנות את היחס כלפי תלמידו, וכיצד ינהג כלפיו בשלב זה?</p><p class="sp-where">📍 איפה התשובה? <a href="#c6">כרטיס 6</a> <a href="#c8">כרטיס 8</a> <a href="#c9">כרטיס 9</a></p><textarea class="answer sp-ta" id="f-b9" data-id="b9" rows="3" aria-label="תשובה לשאלת בגרות 9"></textarea></li><li class="sp-bq"><p class="sp-bqt"><b>10.</b> ג. מה יעשה אדם שאבותיו לא לימדו אותו תורה?</p><p class="sp-where">📍 איפה התשובה? <a href="#c11">כרטיס 11</a></p><textarea class="answer sp-ta" id="f-b10" data-id="b10" rows="3" aria-label="תשובה לשאלת בגרות 10"></textarea></li></ol></section>
+<div class="ws-tools toolbar">
+ <button class="btn primary bm-send-btn" type="button" id="sendToTeacherBtn" data-assignment="תלמוד תורה" aria-controls="bmSendPanel" aria-expanded="false">📤 שלחו למורה</button>
+ <button class="btn" type="button" id="printBtn">🖨️ הדפסה</button>
+ <button class="btn danger" type="button" id="clearBtn">נקו את כל התשובות</button>
+</div>
+<div class="bm-send-panel" id="bmSendPanel" role="region" aria-label="שליחה למורה" hidden></div>
+<p class="bm-send-last" id="bmSendLast" hidden></p>
+<nav class="ws-chnav" aria-label="ניווט"><span></span><a href="leket-mitzvot-hub.html">↺ חזרה ללקט מצוות</a><span></span></nav>
+</main>
+<script>
+(function(){
+  var KEY='bm-ws:talmud-torah-sp';
+  var data={}; try{data=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){}
+  function save(){ try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){} }
+  /* תשובות כתובות */
+  document.querySelectorAll('.answer[data-id]').forEach(function(f){
+    var id=f.getAttribute('data-id'); if(data[id]!=null) f.value=data[id];
+    f.addEventListener('input',function(){ data[id]=f.value; save(); });
+  });
+  /* בדיקת שאלות ההבנה: מציג תשובה מוצעת מתחת לכל שורה */
+  document.querySelectorAll('[data-check]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var keys=b.closest('.ws-act').querySelectorAll('.ws-key'), show=keys.length && keys[0].hidden;
+      keys.forEach(function(k){ k.hidden=!show; });
+      b.textContent=show?'הסתרת התשובות':'בדיקה';
+    });
+  });
+  /* עשו או יעקב */
+  document.querySelectorAll('.ws-sort').forEach(function(ul,si){
+    var items=ul.querySelectorAll('.ws-sort-i'), score=ul.closest('.ws-act').querySelector('[data-score]');
+    function paint(){
+      var ok=0,done=0;
+      items.forEach(function(li,i){
+        var p=data['sort'+si+'_'+i]; li.classList.remove('ok','bad');
+        li.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b.getAttribute('data-pick')===p); b.setAttribute('aria-pressed',b.getAttribute('data-pick')===p?'true':'false'); });
+        if(p){ done++; if(p===li.getAttribute('data-ans')){ok++;li.classList.add('ok');} else li.classList.add('bad'); }
+      });
+      score.textContent=done?('✓ '+ok+' מתוך '+items.length+' נכונים'):'';
+    }
+    items.forEach(function(li,i){
+      li.querySelectorAll('button').forEach(function(b){ b.addEventListener('click',function(){ data['sort'+si+'_'+i]=b.getAttribute('data-pick'); save(); paint(); }); });
+    });
+    paint();
+  });
+  /* סידור אירועים */
+  document.querySelectorAll('.ws-seq').forEach(function(ol,qi){
+    var msg=ol.parentNode.querySelector('[data-seqmsg]');
+    var saved=data['seq'+qi];
+    if(Array.isArray(saved)) saved.forEach(function(p){ var li=ol.querySelector('[data-pos="'+p+'"]'); if(li) ol.appendChild(li); });
+    function num(){ ol.querySelectorAll('.ws-seq-i').forEach(function(li,i){ li.querySelector('.ws-seq-n').textContent=i+1; li.classList.remove('ok','bad'); }); msg.textContent=''; }
+    function store(){ data['seq'+qi]=Array.prototype.map.call(ol.children,function(li){return li.getAttribute('data-pos');}); save(); }
+    ol.addEventListener('click',function(e){
+      var b=e.target.closest('button'); if(!b) return; var li=b.closest('.ws-seq-i');
+      if(b.hasAttribute('data-up') && li.previousElementSibling) ol.insertBefore(li,li.previousElementSibling);
+      if(b.hasAttribute('data-down') && li.nextElementSibling) ol.insertBefore(li.nextElementSibling,li);
+      num(); store(); b.focus();
+    });
+    ol.parentNode.querySelector('[data-seqcheck]').addEventListener('click',function(){
+      var ok=0, all=ol.children.length;
+      Array.prototype.forEach.call(ol.children,function(li,i){ var good=String(i)===li.getAttribute('data-pos'); li.classList.toggle('ok',good); li.classList.toggle('bad',!good); if(good) ok++; });
+      msg.textContent= ok===all ? '🎉 כל הכבוד! הכול מסודר נכון.' : ok+' מתוך '+all+' במקום הנכון. האדומים צריכים לזוז.';
+    });
+    num();
+  });
+  document.getElementById('printBtn').addEventListener('click',function(){ window.print(); });
+  /* חלוקה לעמודים: כל נושא בעמוד משלו, והעמוד האחרון - שאלות הבגרות. הכרטיסים למעלה הם הלשוניות */
+  (function(){
+    var pages=[].slice.call(document.querySelectorAll('main .ws-topic'));
+    if(pages.length<2) return;
+    var tabs=[].slice.call(document.querySelectorAll('.ws-map a')), KP=KEY+':page';
+    function idx(id){ for(var i=0;i<pages.length;i++) if(pages[i].id===id) return i; return -1; }
+    pages.forEach(function(p,i){
+      var nav=document.createElement('div'); nav.className='ws-pager';
+      nav.innerHTML=(i>0?'<button type="button" data-go="'+(i-1)+'">→ לעמוד הקודם</button>':'<span></span>')+
+        '<span class="ws-pg">עמוד '+(i+1)+' מתוך '+pages.length+'</span>'+
+        (i<pages.length-1?'<button type="button" class="next" data-go="'+(i+1)+'">לעמוד הבא ←</button>':'<span></span>');
+      p.appendChild(nav);
+    });
+    function show(i,scroll){
+      i=Math.max(0,Math.min(pages.length-1,i||0));
+      pages.forEach(function(p,k){ p.hidden=(k!==i); });
+      tabs.forEach(function(t,k){ t.classList.toggle('on',k===i); if(k===i) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
+      try{ localStorage.setItem(KP,String(i)); }catch(e){}
+      if(scroll){ var top=document.querySelector('.ws-map')||pages[i]; top.scrollIntoView({behavior:'smooth',block:'start'}); }
+    }
+    function go(i){ show(i,true); try{ history.replaceState(null,'','#'+pages[Math.max(0,Math.min(pages.length-1,i))].id); }catch(e){} }
+    tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+    document.addEventListener('click',function(e){ var b=e.target.closest && e.target.closest('[data-go]'); if(b) go(+b.getAttribute('data-go')); });
+    window.addEventListener('hashchange',function(){ var i=idx(location.hash.slice(1)); if(i>=0) show(i,false); });
+    var start=idx(location.hash.slice(1));
+    if(start<0){ try{ start=+(localStorage.getItem(KP)||0); }catch(e){ start=0; } }
+    show(start,false);
+  })();
+  document.getElementById('clearBtn').addEventListener('click',function(){
+    if(!confirm('למחוק את כל התשובות בדף?')) return;
+    data={}; save(); location.reload();
+  });
+})();
+</script>
+<script>
+document.querySelectorAll('[data-hint]').forEach(function(b){
+  b.addEventListener('click',function(){ var c=b.closest('.sp-card'), on=!c.classList.contains('show-hint'); c.classList.toggle('show-hint',on); b.setAttribute('aria-pressed',on?'true':'false'); b.textContent=on?'💡 הסתרת הרמז':'💡 רמז: איפה התשובה בטקסט?'; });
+});
+
+(function(){
+  var pages=[].slice.call(document.querySelectorAll('main .sp-part'));
+  if(pages.length<2) return;
+  var tabs=[].slice.call(document.querySelectorAll('.sp-map a')), KP='bm-ws:talmud-torah-sp:page';
+  function idx(id){ for(var i=0;i<pages.length;i++) if(pages[i].id===id) return i; return -1; }
+  var NEXT=['להתחיל - חלק א','לחלק ב','לחלק ג','לשאלות הבגרות'];
+  pages.forEach(function(p,i){
+    var nav=document.createElement('div'); nav.className='sp-pager';
+    nav.innerHTML=(i>0?'<button type="button" data-go="'+(i-1)+'">→ חזרה</button>':'<span></span>')+
+      '<span class="sp-pg">עמוד '+(i+1)+' מתוך '+pages.length+'</span>'+
+      (i<pages.length-1?'<button type="button" class="next" data-go="'+(i+1)+'">'+(NEXT[i]||'לעמוד הבא')+' ←</button>':'<span></span>');
+    p.appendChild(nav);
+  });
+  function show(i){
+    i=Math.max(0,Math.min(pages.length-1,i||0));
+    pages.forEach(function(p,k){ p.hidden=(k!==i); });
+    tabs.forEach(function(t,k){ t.classList.toggle('on',k===i); if(k===i) t.setAttribute('aria-current','page'); else t.removeAttribute('aria-current'); });
+    try{ localStorage.setItem(KP,String(i)); }catch(e){}
+    return i;
+  }
+  function top(){ var m=document.querySelector('.sp-map'); if(m) m.scrollIntoView({behavior:'smooth',block:'start'}); }
+  function go(i){ i=show(i); top(); try{ history.replaceState(null,'','#'+pages[i].id); }catch(e){} }
+  /* קישור לכרטיס (למשל "📍 כרטיס 8" בשאלות הבגרות) - פותח את העמוד שלו וגולל אליו */
+  function toCard(id){ var c=document.getElementById(id); if(!c) return false; var p=c.closest('.sp-part'); if(!p) return false; show(idx(p.id)); setTimeout(function(){ c.scrollIntoView({behavior:'smooth',block:'start'}); },30); return true; }
+  tabs.forEach(function(t,k){ t.addEventListener('click',function(e){ e.preventDefault(); go(k); }); });
+  document.addEventListener('click',function(e){
+    var b=e.target.closest && e.target.closest('[data-go]'); if(b){ go(+b.getAttribute('data-go')); return; }
+    var a=e.target.closest && e.target.closest('a[href^="#c"]'); if(a && toCard(a.getAttribute('href').slice(1))) e.preventDefault();
+  });
+  window.addEventListener('hashchange',function(){ var h=location.hash.slice(1), i=idx(h); if(i>=0) show(i); else toCard(h); });
+  var h=location.hash.slice(1), start=idx(h);
+  if(start<0 && /^c\d+$/.test(h)){ toCard(h); return; }
+  if(start<0){ try{ start=+(localStorage.getItem(KP)||0); }catch(e){ start=0; } }
+  show(start);
+})();
+</script>
+<script src="assets/progress-tracker.js"></script>
+<script src="assets/units-data.js"></script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/direct-submit.js?v=3"></script>
+<script src="assets/send-to-teacher.js?v=6"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>

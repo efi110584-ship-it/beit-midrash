@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-css="תבנית-דף-עבודה-אינטראקטיבי--1">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>דף עבודה אינטראקטיבי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css?v=45">
+
+<script src="assets/a11y.js"></script>
+</head>
+<body>
+<a class="bm-skip-link" href="#main-content">דלג לתוכן הראשי</a>
+
+<header class="top">
+  <div class="top-inner">
+    <p class="eyebrow">הכיתה הדיגיטלית &middot; דף עבודה אינטראקטיבי</p>
+    <h1 id="ws-title">ספר יונה - פרק א׳: המפגש הראשון</h1>
+    <p class="top-sub" id="ws-subtitle">ענו על השאלות ישירות בדף. התשובות נשמרות אוטומטית בדפדפן שלכם.</p>
+  </div>
+</header>
+
+<main id="main-content">
+
+  <div class="name-card">
+    <label for="student-name">שם התלמיד/ה:</label>
+    <input type="text" id="student-name" placeholder="הקלידו כאן את שמכם המלא" autocomplete="off">
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label"><span>התקדמות במילוי</span><span id="progress-text">0%</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <p class="save-indicator" id="save-indicator" role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- ============ שאלות לדוגמה - יש להחליף בתוכן האמיתי של דף העבודה ============ -->
+
+  <div class="question">
+    <h3><span class="q-num">1.</span> מה גרם ליונה לברוח מהמשימה שה' הטיל עליו?</h3>
+    <textarea data-field="q1" placeholder="כתבו את תשובתכם כאן..."></textarea>
+  </div>
+
+  <div class="question">
+    <h3><span class="q-num">2.</span> לאן יונה ניסה לברוח, ולמה דווקא לשם?</h3>
+    <input type="text" data-field="q2" placeholder="תשובה קצרה...">
+  </div>
+
+  <div class="question">
+    <h3><span class="q-num">3.</span> איזה מהמאפיינים הבאים הכי בולט בהתנהגות יונה בפרק זה?</h3>
+    <div class="choice-list">
+      <label><input type="radio" name="q3" value="a" data-field="q3"> פחד</label>
+      <label><input type="radio" name="q3" value="b" data-field="q3"> עקשנות</label>
+      <label><input type="radio" name="q3" value="c" data-field="q3"> אחריות</label>
+      <label><input type="radio" name="q3" value="d" data-field="q3"> ענווה</label>
+    </div>
+  </div>
+
+  <div class="question">
+    <h3><span class="q-num">4.</span> נמקו את בחירתכם בשאלה הקודמת בהתבסס על הפסוקים.</h3>
+    <textarea data-field="q4" placeholder="כתבו את נימוקכם כאן..."></textarea>
+  </div>
+
+  <!-- ============ סוף אזור השאלות ============ -->
+
+  <div class="action-row">
+    <button class="btn btn-primary" id="export-pdf">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 2v5h5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      שמירה כ-PDF להגשה
+    </button>
+    <button class="btn btn-reset" id="reset-answers">איפוס תשובות</button>
+  </div>
+
+  <section class="submit-section">
+    <h2>הגשת המשימה</h2>
+    <p>אחרי שמירת הדף כ-PDF (הכפתור למעלה), בחרו איך להגיש למורה:</p>
+    <div class="submit-options">
+      <div class="submit-card">
+        <h4>הגשה בטופס</h4>
+        <p>לחיצה תפתח טופס הגשה מקוון. העלו אליו את קובץ ה-PDF ששמרתם.</p>
+        <a class="btn btn-outline" id="submit-form-link" href="#" target="_blank" rel="noopener">פתיחת טופס הגשה</a>
+      </div>
+      <div class="submit-card">
+        <h4>הגשה במייל</h4>
+        <p>לחיצה תפתח הודעת מייל מוכנה למורה. יש לצרף אליה את קובץ ה-PDF.</p>
+        <a class="btn btn-outline" id="submit-email-link" href="#">שליחה במייל</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ הגדרות - ערכו כאן לכל דף עבודה חדש ============ */
+  var WORKSHEET_ID = "yonah-perek-1";                 // מזהה ייחודי - שנו לכל דף עבודה חדש
+  var TEACHER_EMAIL = "your-email@example.com";       // כתובת המייל שלך
+  var GOOGLE_FORM_URL = "";                            // קישור לטופס הגשה ב-Google Forms (השאירו ריק אם אין עדיין)
+  /* ============================================================= */
+
+  var STORAGE_KEY = "worksheet-answers-" + WORKSHEET_ID;
+  var fields = document.querySelectorAll("[data-field]");
+  var nameInput = document.getElementById("student-name");
+  var saveIndicator = document.getElementById("save-indicator");
+  var progressFill = document.getElementById("progress-fill");
+  var progressText = document.getElementById("progress-text");
+
+  function getAnswers(){
+    var data = {};
+    fields.forEach(function(el){
+      var key = el.getAttribute("data-field");
+      if(el.type === "radio"){
+        if(el.checked) data[key] = el.value;
+      } else {
+        data[key] = el.value;
+      }
+    });
+    data._studentName = nameInput.value;
+    return data;
+  }
+
+  function saveAnswers(){
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(getAnswers()));
+      saveIndicator.textContent = "✓ נשמר אוטומטית";
+      setTimeout(function(){ saveIndicator.textContent = ""; }, 2000);
+    }catch(e){ /* localStorage לא זמין - ממשיכים בלי שמירה */ }
+    updateProgress();
+  }
+
+  function restoreAnswers(){
+    var raw;
+    try{ raw = localStorage.getItem(STORAGE_KEY); }catch(e){ return; }
+    if(!raw) return;
+    var data;
+    try{ data = JSON.parse(raw); }catch(e){ return; }
+    fields.forEach(function(el){
+      var key = el.getAttribute("data-field");
+      if(!(key in data)) return;
+      if(el.type === "radio"){
+        el.checked = (el.value === data[key]);
+      } else {
+        el.value = data[key];
+      }
+    });
+    if(data._studentName) nameInput.value = data._studentName;
+    updateProgress();
+  }
+
+  function updateProgress(){
+    var uniqueKeys = {};
+    fields.forEach(function(el){ uniqueKeys[el.getAttribute("data-field")] = true; });
+    var total = Object.keys(uniqueKeys).length;
+    var answers = getAnswers();
+    var filled = 0;
+    Object.keys(uniqueKeys).forEach(function(k){
+      if(answers[k] && String(answers[k]).trim()) filled++;
+    });
+    var pct = total ? Math.round((filled/total)*100) : 0;
+    progressFill.style.width = pct + "%";
+    progressText.textContent = pct + "%";
+  }
+
+  fields.forEach(function(el){
+    el.addEventListener("input", saveAnswers);
+    el.addEventListener("change", saveAnswers);
+  });
+  nameInput.addEventListener("input", saveAnswers);
+
+  document.getElementById("reset-answers").addEventListener("click", function(){
+    if(!confirm("לאפס את כל התשובות שמילאתם? לא ניתן לשחזר לאחר מכן.")) return;
+    fields.forEach(function(el){
+      if(el.type === "radio"){ el.checked = false; } else { el.value = ""; }
+    });
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+    updateProgress();
+  });
+
+  document.getElementById("export-pdf").addEventListener("click", function(){
+    window.print();
+  });
+
+  /* קישורי הגשה */
+  var formLink = document.getElementById("submit-form-link");
+  if(GOOGLE_FORM_URL){
+    formLink.href = GOOGLE_FORM_URL;
+  } else {
+    formLink.addEventListener("click", function(e){
+      e.preventDefault();
+      alert("טרם הוגדר טופס הגשה עבור דף זה. אפשר להגיש כרגע במייל.");
+    });
+  }
+
+  var emailLink = document.getElementById("submit-email-link");
+  emailLink.addEventListener("click", function(e){
+    e.preventDefault();
+    var title = document.getElementById("ws-title").textContent.trim();
+    var name = nameInput.value.trim() || "(לא הוזן שם)";
+    var subject = encodeURIComponent("הגשת מטלה: " + title + " - " + name);
+    var body = encodeURIComponent(
+      "שלום,\n\nמצורף בזאת דף העבודה שמילאתי: " + title + "\nשם: " + name +
+      "\n\n[נא לצרף כאן את קובץ ה-PDF ששמרתם לפני השליחה]"
+    );
+    window.location.href = "mailto:" + TEACHER_EMAIL + "?subject=" + subject + "&body=" + body;
+  });
+
+  restoreAnswers();
+})();
+</script>
+<script src="assets/bm-api.js"></script>
+<script src="assets/lesson-mode.js?v=20"></script>
+<script src="assets/class-dock.js?v=16"></script>
+</body>
+</html>
