@@ -665,7 +665,14 @@
       var on = t.id === "board" ? !!state.board : t.id === at;
       return '<button type="button" class="bmd-tool' + (on ? ' is-on' : '') + '" data-open-tool="' + t.id + '"' + (on ? ' title="פתוח עכשיו לתלמידים"' : '') + '>' +
         '<span aria-hidden="true">' + t.ico + '</span><span>' + t.label + '</span></button>';
-    }).join("") + '</div>';
+    }).join("") + '</div>' +
+      '<div class="bmd-btns"><button type="button" class="bmd-btn" data-open-key style="flex:1" title="נפתח בחלון נפרד. לא נשלח לתלמידים">🗝️ תשובות לדף הזה (רק אצלי)</button></div>';
+  }
+  /* המחוון של הדף הזה בחלון נפרד (mechvonim.html מבקש אותו מהשרת עם הכניסה של המורה). אין כאן תשובות.
+     בלי noopener - כדי שהחלון יקבל את הכניסה של המורה מהלשונית הזאת */
+  function openKeyWindow(){
+    var w = window.open(BASE + "../mechvonim.html?p=" + encodeURIComponent(page) + "&key=1", "bmKey", "popup,width=560,height=820");
+    if(w) w.focus(); else alert("הדפדפן חסם את החלון. אשרו חלונות קופצים לאתר הזה ונסו שוב.");
   }
   function renderLive(res){
     var LM = window.BM_LIVEMON;
@@ -1050,6 +1057,7 @@
         var again = body.querySelector('.bmd-av[data-av="' + k.replace(/["\\]/g, "") + '"]'); if(again) again.focus();
         return;
       }
+      if(e.target.closest && e.target.closest("[data-open-key]")){ openKeyWindow(); return; }
       var ot = e.target.closest && e.target.closest("[data-open-tool]");
       if(ot){ openPanel(ot.getAttribute("data-open-tool")); return; }
       var li = e.target.closest && e.target.closest("li[data-sid]");
