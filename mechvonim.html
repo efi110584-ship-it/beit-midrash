@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>מחוונים למורה</title>
+<style>
+body{margin:0;background:#EEF3FB;color:#0E1B33;font:17px/1.6 Arial,sans-serif}main{max-width:1000px;margin:0 auto;padding:1.5rem 1rem}h1{margin:0 0 .3rem}
+.box,section{background:#fff;border-radius:14px;padding:1rem 1.2rem;margin:1rem 0}h2{font-size:1.15rem;margin:0 0 .4rem}ul{margin:0;padding-inline-start:1.2rem;columns:2 300px}a{color:#123A78}
+input{font:inherit;padding:.5rem;border:1px solid #9DB0CF;border-radius:8px}button{font:inherit;font-weight:700;padding:.5rem 1.2rem;border:0;border-radius:8px;background:#123A78;color:#fff;cursor:pointer}button:disabled{opacity:.5}
+#msg{font-weight:700;min-height:1.6em}.err{color:#B42318}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p><a href="index.html#tab-teacher">→ לאזור האישי</a></p>
+<h1>🗝️ מחוונים למורה</h1>
+<form class="box" id="f" hidden><label>סיסמת האזור האישי: <input id="pw" type="password" autocomplete="current-password"></label> <button id="go">כניסה</button></form>
+<p id="msg" role="status" aria-live="polite"></p>
+<div id="list"></div>
+</main>
+<script src="assets/bm-api.js"></script>
+<script>
+/* אין כאן תשובות. הדף מבקש את המחוון מהשרת עם סיסמת המורה (apps-script: keyFilesGet), והשרת קורא אותו מתיקייה פרטית בדרייב. */
+(function(){
+  "use strict";
+  var qs = new URLSearchParams(location.search), P = qs.get("p") || "", TK = "bm-teacher-token";
+  var $ = function(i){ return document.getElementById(i); };
+  function say(t, err){ $("msg").textContent = t; $("msg").className = err ? "err" : ""; }
+  function tok(){ try{ return sessionStorage.getItem(TK) || ""; }catch(e){ return ""; } }
+  function setTok(v){ try{ if(v){ sessionStorage.setItem(TK, v); sessionStorage.setItem("teacherAreaUnlocked", "1"); } else sessionStorage.removeItem(TK); }catch(e){} }
+  function post(b){ return fetch(window.BM_API_URL, { method:"POST", headers:{ "Content-Type":"text/plain;charset=utf-8" }, body:JSON.stringify(b) }).then(function(r){ return r.json(); }); }
+  function ask(t, err){ $("f").hidden = false; say(t || "", err); $("pw").focus(); }
+  function get(names){
+    return post({ action:"keyFilesGet", password:tok(), names:names }).then(function(r){
+      if(r && r.ok) return r.files;
+      if(r && r.auth === false){ setTok(""); var e = new Error("auth"); e.auth = true; throw e; }
+      throw new Error((r && r.error) || "השרת לא ענה");
+    });
+  }
+  function fail(e){ if(e.auth) ask("הסיסמה שגויה או כבר לא בתוקף. הקלידו אותה שוב.", true); else say("לא הצלחתי לפתוח: " + e.message, true); }
+  function keyUrl(u){ var m = /^([\w.-]+\.html)(?:\?([^#]*))?(#.*)?$/.exec(u); return m ? "mechvonim.html?p=" + m[1] + (m[2] ? "&" + m[2] : "") + (m[3] || "") : u; }
+
+  function showList(){
+    say("טוען את הרשימה…");
+    get(["index.json"]).then(function(f){
+      if(!f["index.json"]) throw new Error("המחוונים עוד לא הועלו לשרת");
+      JSON.parse(f["index.json"]).forEach(function(g){
+        var s = document.createElement("section"), h = document.createElement("h2"), u = document.createElement("ul");
+        h.textContent = g[0];
+        g[1].forEach(function(x){ var li = document.createElement("li"), a = document.createElement("a"); a.textContent = x[0]; a.href = keyUrl(x[1]); li.appendChild(a); u.appendChild(li); });
+        s.appendChild(h); s.appendChild(u); $("list").appendChild(s);
+      });
+      say("");
+    }).catch(fail);
+  }
+
+  /* רץ בתוך דף המחוון: מגיש לו את הקבצים המוצפנים ואת הקוד שלהם מהשרת, בלי לשאול שוב */
+  function runtime(){
+    var F = window.MK_FETCH || (window.MK_FETCH = window.fetch);
+    window.fetch = function(u, o){
+      var m = String((u && u.url) || u).match(/assets\/exam-keys\/[^?#]+/);
+      if(m) return Promise.resolve(window.MK_KEYS[m[0]] ? new Response(window.MK_KEYS[m[0]], { status:200 }) : new Response("", { status:404 }));
+      return F.call(window, u, o);
+    };
+    var pr = window.MK_PROMPT || (window.MK_PROMPT = window.prompt);
+    window.prompt = function(t, d){ return /קוד/.test(String(t)) && window.MK_CODE ? window.MK_CODE : pr.call(window, t, d); };
+    document.addEventListener("DOMContentLoaded", function(){
+      var f = document.getElementById("kgForm"), i = document.getElementById("kgCode"), o = document.getElementById("open");
+      setTimeout(function(){
+        if(f && i && window.BM_KEY_PAGE && !window.MK_TRIED){ window.MK_TRIED = 1; i.value = window.MK_CODE; f.requestSubmit(); }
+        else if(o && document.getElementById("gate")) o.click();
+      }, 50);
+    });
+  }
+  function openKey(){
+    say("פותח את המחוון…");
+    get(["p_" + P, "k_" + P + ".json", "runtime.json", "code.txt"]).then(function(f){
+      var h = f["p_" + P]; if(!h) throw new Error("המחוון הזה לא נמצא בשרת");
+      var js = JSON.parse(f["runtime.json"]).js, end = "<\/script>";
+      window.MK_KEYS = JSON.parse(f["k_" + P + ".json"] || "{}"); window.MK_CODE = String(f["code.txt"] || "").trim(); window.MK_PAGE = P;
+      var safe = function(s){ return s.replace(/<\/script/g, "<\\/script").replace(/location\.pathname/g, '("/"+window.MK_PAGE)'); };
+      window.MKX = function(t){
+        t = t.replace(/<script[^>]*src="assets\/(class-dock|lesson-mode|teacher-key-link|direct-submit|send-to-teacher|code-check|exam-keys)\.js[^"]*"[^>]*>\s*<\/script>/g, "");
+        t = t.replace(/<script[^>]*src="assets\/([\w.-]+\.js)[^"]*"[^>]*>\s*<\/script>/g, function(a, n){ return js[n] ? "<script>" + safe(js[n]) + end : a; });
+        t = t.replace(/href="([\w.-]+\.html)(\?[^"#]*)?(#[^"]*)?"/g, function(a, n, s, k){ return /[?&;]key=1/.test(s || "") || /answers|moreh|review-tables/.test(n) ? 'href="' + keyUrl(n + (s || "") + (k || "")) + '"' : a; });
+        return t.replace(/<head[^>]*>/i, function(a){ return a + "<script>(" + runtime.toString().replace(/<\/script/g, "<\\/script") + ")();" + safe(js["code-check.js"]) + safe(js["exam-keys.js"]) + end; });
+      };
+      h = window.MKX(h);
+      document.open(); document.write(h); document.close();
+    }).catch(fail);
+  }
+  function start(){ $("f").hidden = true; if(/^[\w.-]+\.html$/.test(P)) openKey(); else showList(); }
+  $("f").addEventListener("submit", function(e){
+    e.preventDefault(); var v = $("pw").value.trim(); if(!v) return;
+    $("go").disabled = true; say("בודק…");
+    post({ action:"login", password:v }).then(function(r){ if(r && r.ok){ $("pw").value = ""; setTok(v); start(); } else ask((r && r.error) || "הסיסמה שגויה.", true); })
+      .catch(function(){ say("אין חיבור לשרת. נסו שוב.", true); }).then(function(){ $("go").disabled = false; });
+  });
+  if(tok()) start(); else ask("");
+})();
+</script>
+</body>
+</html>
