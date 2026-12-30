@@ -10,7 +10,7 @@ window.BM_TOPIC_CATS = {
     ['🎯 מיקוד תשפ״ז', ['ivrit-focus-2027-verbs-a.html','ivrit-focus-2027-verbs-b.html','ivrit-focus-2027-names.html'], /^מיקוד תשפ[״"]ז\s*[—–-]\s*/],
     ['📖 הבנת הנקרא וכתיבה ממזגת', ['ivrit-ktiva-memazeget.html','ivrit-focus-2027-reading.html']],
     ['✏️ דפי עבודה (בדיקה עצמית)', ['ivrit-daf-tzurot-1.html','ivrit-daf-tzurot-2.html','ivrit-daf-tzurot-3.html','ivrit-daf-tzurot-4.html','ivrit-tetzura-practice.html','ivrit-shem-sikum-1-5.html']],
-    ['🎯 שאלות בגרות לפי נושא', ['ivrit-bagrut-kvutza-1.html','ivrit-bagrut-kvutza-2.html','ivrit-bagrut-kvutza-3.html','ivrit-bagrut-kvutza-4.html','ivrit-bagrut-kvutza-5.html','ivrit-bagrut-kvutza-6.html','ivrit-bagrut-kvutza-7.html','ivrit-bagrut-kvutza-8.html'], /^בגרות לפי נושא\s*/],
+    ['🎯 שאלות בגרות לפי נושא', ['ivrit-bagrut-kvutzot.html','ivrit-bagrut-kvutza-1.html','ivrit-bagrut-kvutza-2.html','ivrit-bagrut-kvutza-3.html','ivrit-bagrut-kvutza-4.html','ivrit-bagrut-kvutza-5.html','ivrit-bagrut-kvutza-6.html','ivrit-bagrut-kvutza-7.html','ivrit-bagrut-kvutza-8.html'], /^בגרות לפי נושא\s*/],
     ['🔁 חזרה לבגרות ולמבחנים', ['ivrit-chazara-bagrut-1.html','ivrit-chazara-bagrut-2.html','ivrit-chazara-bagrut-3.html','ivrit-verbs-review.html']],
     ['🎓 מבחני בגרות (שאלון 11281)', ['ivrit-bagrut-11281-kayitz-2026.html','ivrit-bagrut-11281-choref-2026.html','ivrit-bagrut-11281-choref-2023.html','ivrit-bagrut-11281-a.html','ivrit-bagrut-11281-b.html','ivrit-bagrut-exam.html','ivrit-bagrut-prep.html']],
     ['📝 מבחנים בכיתה', ['ivrit-verbs-exam.html','ivrit-tetzura-exam.html','ivrit-bagrut-tzurat-hashem.html','ivrit-mishkalim-final-test.html','ivrit-gzarot-final-test.html']]
